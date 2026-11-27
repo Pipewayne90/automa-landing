@@ -1,0 +1,171 @@
+
+/* ============================================================
+   21 · SITE V2 — multi-page additions. Everything above is the
+   original one-page system, unchanged; these rules only add the
+   blocks and page shells that did not exist before.
+============================================================ */
+
+/* Page h1 that keeps the section-heading look (subpages). */
+h1.h-section { font-size: clamp(2.25rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.015em; max-width: 17ch; }
+.casos-head h1.h-section { max-width: none; }
+.band h1 { color: var(--on-dark); }
+/* First section of a subpage sits closer to the nav, like the hero. */
+section.page-top { padding-top: 80px; }
+main > #casos:first-child { padding-top: 24px; }
+main > #casos:last-child { padding-bottom: 24px; }
+/* Pages that end without a band get a hairline above the footer. */
+main.ruled + .footer { border-top: 1px solid var(--line); }
+/* h2 that keeps the h3 look (case titles, founder name on subpages). */
+h2.h3 { font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; max-width: none; }
+.case h2.h3 { font-size: 1.5rem; margin-bottom: 16px; letter-spacing: -0.015em; }
+
+/* Steps on a white section: the connector node matches the background. */
+section:not(.soft) .step:not(:last-child)::after { background: var(--bg); }
+
+/* Text links on the dark band. */
+.band .link { color: var(--on-dark); text-decoration-color: var(--dark-accent); }
+.band .link:hover { color: var(--dark-accent); }
+.link-row { display: flex; flex-wrap: wrap; gap: 4px 32px; }
+
+/* Footer: Contacto and Síguenos share the right column. */
+.footer-contact .footer-h + .footer-links + .footer-h { margin-top: 24px; }
+
+/* ---------- Inicio · Tres caminos ---------- */
+.paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.path { display: flex; flex-direction: column; padding-top: 32px; border-top: 1px solid var(--line); }
+.path .tile { margin-bottom: 20px; }
+.path h3 { margin-bottom: 8px; }
+.path .body { flex: 1 0 auto; }
+.path .link { margin-top: 16px; align-self: flex-start; }
+
+/* ---------- Inicio · Prueba corta (dark band on desktop) ---------- */
+.proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; }
+.proof-item .tile { margin-bottom: 20px; }
+.proof-item .case-cat { margin: 0 0 8px; }
+.proof-item .body { color: var(--on-dark); }
+.proof-foot { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--dark-line); }
+
+/* ---------- Inicio · Cómo trabajamos resumido ---------- */
+.steps-compact .step h3 { margin-bottom: 0; }
+.proc-foot { margin-top: 48px; }
+
+/* ---------- Inicio · Fundador breve ---------- */
+.brief-left { grid-column: 1 / 6; }
+.brief-right { grid-column: 7 / 13; align-self: center; }
+.brief-right .founder-id { margin-bottom: 20px; }
+.brief-right .link { margin-top: 8px; }
+
+/* ---------- /asesoria ---------- */
+.adv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: stretch; }
+.adv-card { display: flex; flex-direction: column; scroll-margin-top: 96px; }
+.adv-card .tile { margin-bottom: 24px; }
+.adv-title { font-family: var(--font-display); font-weight: 400; font-size: 2.25rem; line-height: 1.05; letter-spacing: -0.015em; color: var(--ink); max-width: none; }
+.adv-q { margin-top: 8px; font-size: 1.0625rem; font-weight: 600; color: var(--accent-strong); }
+.adv-label { margin: 28px 0 10px; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.adv-card .body { max-width: none; }
+.adv-card .price-list { margin-top: 0; padding-top: 0; border-top: 0; }
+.adv-foot { margin-top: auto; padding-top: 32px; }
+.adv-foot p { padding-top: 20px; border-top: 1px solid var(--line); font-weight: 500; color: var(--ink); }
+.steps-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.adv-links { margin-top: 48px; }
+
+/* ---------- /soluciones, /casos, /precios: page links ---------- */
+.page-links { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); }
+.band .page-links { border-top-color: var(--dark-line); }
+.price-adv { margin-top: 56px; }
+.price-adv .body a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.price-adv .body a:hover { color: var(--accent-strong); }
+
+/* ---------- /casos · case 4 (second feature, mockup on the right) ---------- */
+.case-feature + .case-pair + .case-feature { margin-top: 96px; }
+.case-feature.flip .case-visual { order: 1; }
+.mail-mock { max-width: 420px; }
+.mail-row { display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 14px; background: var(--dark-2); border: 1px solid var(--dark-line); border-radius: 14px; }
+.mail-ico { width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: rgba(16,185,129,.14); border: 1px solid rgba(16,185,129,.3); }
+.mail-ico svg { width: 18px; height: 18px; stroke: var(--dark-accent); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.mail-meta { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mail-from { font-weight: 600; font-size: 13px; color: var(--on-dark); line-height: 1.4; }
+.mail-subj { font-size: 12.5px; color: var(--on-dark-2); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mail-file { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 3px 10px 3px 8px; border-radius: 8px; background: var(--dark); border: 1px solid var(--dark-line); font-size: 11.5px; color: var(--on-dark-2); line-height: 1.5; align-self: flex-start; }
+.mail-file svg { width: 13px; height: 13px; stroke: var(--on-dark-3); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.mail-row .act-time { margin-left: auto; align-self: flex-start; }
+.extract-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.extract-title { font-weight: 600; font-size: 13px; color: var(--on-dark); }
+.parts-table th, .parts-table td { text-align: left; padding-right: 10px; }
+.parts-table th:last-child, .parts-table td:last-child { text-align: right; padding-right: 0; }
+.parts-table .skel { width: 52px; }
+.parts-table td:nth-child(2) .skel { width: 76px; }
+.parts-table td:nth-child(3) .skel { width: 40px; }
+.parts-table td:last-child .skel { width: 22px; }
+.parts-table tr:nth-child(2) td:nth-child(2) .skel { width: 60px; }
+.parts-table tr:nth-child(3) td:nth-child(1) .skel { width: 44px; }
+.parts-table tr:nth-child(4) td:nth-child(2) .skel { width: 84px; }
+
+/* ---------- 404 ---------- */
+.nf .lead { margin-top: 24px; }
+.nf .link-row { margin-top: 32px; }
+.nf .btn { margin-top: 40px; }
+
+@media (max-width: 1023px) {
+  section.page-top { padding-top: 56px; }
+  main > #casos.band-wrap:first-child, main > #casos.band-wrap:last-child { padding-top: 0; padding-bottom: 0; }
+  .paths { gap: 32px; }
+  .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Casos (home strip and /casos) is light below 1024px: tiles and links go light too. */
+  #casos h1 { color: var(--ink); }
+  #casos .band .tile { background: var(--accent-tint); border-color: var(--accent-line); color: var(--accent-strong); }
+  #casos .band .link { color: var(--ink); text-decoration-color: var(--accent); }
+  #casos .band .link:hover { color: var(--accent-strong); }
+  #casos .proof-item .body { color: var(--ink-2); }
+  #casos .proof-foot, #casos .band .page-links { border-top-color: var(--line); }
+  .brief-left, .brief-right { grid-column: 1 / -1; }
+  .brief-right { margin-top: 32px; }
+  .adv-grid { grid-template-columns: 1fr; max-width: 640px; }
+  .steps-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .steps-3 .step:nth-child(2)::before, .steps-3 .step:nth-child(2)::after { display: block; }
+  /* Four case tabs: a 2×2 grid on phones, one row on tablets. */
+  #casos.tabs-on .case-tabs.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #casos.tabs-on .case-feature.flip .case-visual { order: 0; }
+  #casos.tabs-on .case-feature + .case-pair + .case-feature { margin-top: 0; }
+  .case-feature + .case-pair + .case-feature { margin-top: 72px; padding-top: 56px; border-top: 1px solid var(--line); }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  #casos.tabs-on .case-tabs.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .brief-left { grid-column: 1 / 6; }
+  .brief-right { grid-column: 7 / 13; margin-top: 0; }
+}
+@media (max-width: 767px) {
+  section.page-top { padding-top: 32px; }
+  h1.h-section { font-size: clamp(2.1rem, 8.5vw, 2.4rem); line-height: 1.08; }
+  .paths { grid-template-columns: 1fr; gap: 0; border-bottom: 1px solid var(--line); }
+  .path { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; padding: 20px 0; }
+  .path .tile { grid-row: 1 / span 3; margin: 0; }
+  .path h3 { margin-bottom: 4px; font-size: 1.0625rem; }
+  .path .link { margin-top: 4px; }
+  .proof-grid { grid-template-columns: 1fr; gap: 20px; }
+  .proof-item { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; }
+  .proof-item .tile { grid-row: 1 / span 2; margin: 0; }
+  .proof-item .case-cat { margin: 0 0 2px; }
+  .proof-foot { margin-top: 32px; padding-top: 16px; }
+  .proc-foot { margin-top: 32px; }
+  .adv-title { font-size: 2rem; }
+  .adv-label { margin-top: 24px; }
+  .adv-foot { padding-top: 24px; }
+  .steps-3 { grid-template-columns: 1fr; gap: 28px; }
+  .steps-3 .step:nth-child(2)::before { display: block; }
+  .page-links { margin-top: 40px; }
+  .link-row { flex-direction: column; gap: 0; }
+  .price-adv { margin-top: 40px; }
+  .case-feature + .case-pair + .case-feature { margin-top: 64px; padding-top: 48px; }
+  .mail-mock { padding: 16px; }
+}
+
+/* Contacto continues the background of the section above it. */
+section:not(.soft) + #contacto { background: var(--bg); }
+@media (max-width: 767px) {
+  /* Home summary: the four step titles in a 2×2 grid, no timeline. */
+  .steps-compact:not(.steps-3) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .steps-compact:not(.steps-3) .step::before, .steps-compact:not(.steps-3) .step::after { display: none !important; }
+  .steps-compact:not(.steps-3) .step { column-gap: 12px; }
+  .steps-compact:not(.steps-3) .step h3 { font-size: 1rem; }
+}

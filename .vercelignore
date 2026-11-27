@@ -1,2 +1,6 @@
 # Material interno de marca: no se publica en flowautoma.com
 brand/
+
+# Generador y verificaciones: no se publican
+tools/
+automa-review/
