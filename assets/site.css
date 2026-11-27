@@ -1401,3 +1401,20 @@ section.soft + section.closing { padding-top: var(--s-compact); }
   .doc-preview { display: none; }
 }
 .adv-top h1.h-section { max-width: none; }
+
+/* ---------- Casos · header: project index instead of the collage ---------- */
+.casos-top { display: block; margin-bottom: var(--s-standard); }
+.casos-intro { max-width: 680px; }
+.case-index { margin-top: var(--gap-head); border-top: 1px solid var(--line); }
+.case-index a { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) 24px; align-items: center; column-gap: 32px; min-height: 64px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--ink); transition: color .2s var(--ease), background .2s var(--ease); }
+.ci-sector { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); line-height: 1.4; }
+.ci-title { font-size: 1.125rem; font-weight: 500; line-height: 1.4; }
+.case-index svg { width: 18px; height: 18px; justify-self: end; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); transition: transform .25s var(--ease); }
+.case-index a:hover { color: var(--accent-strong); }
+.case-index a:hover svg { transform: rotate(90deg) translateX(3px); }
+.case-row { scroll-margin-top: 104px; }
+
+@media (max-width: 1023px) {
+  .case-index { display: none; }
+  .casos-top { margin-bottom: 40px; }
+}

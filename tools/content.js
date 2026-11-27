@@ -232,10 +232,10 @@ ${STEPS4.map(([i, num, t, b]) => `          <li class="step reveal">${tile(i)}<s
       body: 'Un asistente de WhatsApp entiende el pedido, confirma disponibilidad y calcula el total. Después verifica el comprobante de pago y manda la comanda a cocina. El restaurante solo cocina.',
       made: 'WhatsApp Business, Claude, n8n y Supabase', mock: () => MOCK_WA, kind: 'chat' },
     { tab: 'Fondo inmobiliario', sector: 'Fondo de inversión inmobiliario', title: 'La posición de cada socio, al día y en un solo lugar',
-      body: 'Cinco socios entran a una sola plataforma que consolida el estado del fondo. Registra cada compra y venta de inmuebles y muestra la posición de cada socio en tiempo real. Se acabaron los Excel desactualizados.',
+      body: 'Cinco socios entran a una sola plataforma que consolida el estado del fondo. Registra cada compra y venta de inmuebles y muestra la posición de cada socio en tiempo real. Se acabaron los archivos de Excel desactualizados.',
       made: 'React, Supabase y Claude', mock: () => MOCK_FUND, kind: 'dash' },
     { tab: 'Fondo de inversión', sector: 'Fondo de inversión', title: 'Nueve socios, cada fondo con sus datos aparte',
-      body: 'Un segundo fondo, un cliente distinto. Nueve socios sobre una arquitectura que mantiene los datos de cada fondo totalmente separados. El mismo sistema, escalado para otra operación.',
+      body: 'Un segundo fondo, un cliente distinto. Nueve socios sobre una plataforma que mantiene los datos de cada fondo totalmente separados. El mismo sistema, adaptado a otra operación.',
       made: 'React y Supabase, con importación desde Excel', mock: () => MOCK_MULTI, kind: 'dash' },
     { tab: 'Repuestos', sector: 'Distribuidor de repuestos diésel', title: 'Análisis de importaciones que llega solo por correo',
       body: 'El cliente envía por correo el archivo de importaciones y exportaciones. El sistema lo recibe, extrae solo la información que necesita, como referencia, descripción, marca y cantidad, y le devuelve el análisis listo para trabajar.',
@@ -259,11 +259,11 @@ ${c.mock().replace(/^/gm, '  ')}
           </article>`;
 
   const casosPage = () => `    <!-- ============================================================
-         CASOS — light page: header with collage, editorial rows
+         CASOS — light page: header with a project index, editorial rows
     ============================================================ -->
     <section id="casos" class="page-top casos-page">
       <div class="container">
-        <div class="casos-top grid12">
+        <div class="casos-top">
           <div class="casos-intro reveal">
             <p class="eyebrow">Proyectos entregados</p>
             <h1 class="h-section">Algunos de los proyectos <em class="accent wraps">que hemos entregado.</em></h1>
@@ -272,7 +272,10 @@ ${c.mock().replace(/^/gm, '  ')}
               ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHead" data-wa-inline')}
             </div>
           </div>
-${collage('casos-collage')}
+          <!-- Index of the four projects (desktop). Below 1024px the tabs do this job. -->
+          <nav class="case-index reveal" aria-label="Índice de proyectos">
+${CASES.map((c, i) => `            <a href="#case${i + 1}"><span class="ci-sector">${c.sector}</span><span class="ci-title">${c.title}</span>${arrow}</a>`).join('\n')}
+          </nav>
         </div>
 
         <!-- Below 1024px the four cases become tabs; on desktop the tablist is hidden. -->

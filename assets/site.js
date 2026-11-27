@@ -318,6 +318,21 @@
     });
     if (mqTabs.addEventListener) mqTabs.addEventListener('change', applyTabs); else mqTabs.addListener(applyTabs);
     applyTabs();
+    // /casos#caseN (links from the home index): with tabs on, open that tab and bring the tabs into view.
+    var fromHash = function () {
+      if (!mqTabs.matches) return;
+      for (var j = 0; j < casePanels.length; j++) {
+        if ('#' + casePanels[j].id === location.hash) {
+          selectCase(j, false);
+          casos.querySelector('.case-tabs').scrollIntoView({ block: 'start' });
+          return;
+        }
+      }
+    };
+    fromHash();
+    // The browser's own anchor scroll runs after this script: scroll again once loaded.
+    addEventListener('load', function () { setTimeout(fromHash, 0); });
+    addEventListener('hashchange', fromHash);
   }
 
   /* ---------- Nosotros: "Leer más" (phones only; desktop shows it all) ---------- */
