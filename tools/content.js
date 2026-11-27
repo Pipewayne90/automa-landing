@@ -12,13 +12,13 @@ module.exports = ({ waBtn, link, arrow, ext, contactBand, faqBlock, closing }) =
   const FAMILIES = [
     ['Atender', 'Que nadie quede sin respuesta.', [
       ['Atención y ventas por WhatsApp', 'Responde preguntas, toma pedidos y agenda citas. A las once de la noche igual que a las diez de la mañana.'],
-      ['Agendamiento y recordatorios', 'Confirmaciones y recordatorios que salen solos. Menos citas perdidas, cero llamadas manuales.']
+      ['Agendamiento y recordatorios', 'Confirmaciones y recordatorios que salen solos. Menos citas perdidas y sin llamar a cada cliente.']
     ]],
     ['Organizar', 'Todo en un solo lugar.', [
       ['Plataformas de gestión a la medida', 'La información de tu negocio en un solo lugar, al día y sin archivos sueltos.'],
       ['Reportes automáticos', 'Los números que importan llegan a tu celular cada mañana, listos para decidir.']
     ]],
-    ['Crecer', 'Que lleguen clientes y ninguno se pierda.', [
+    ['Crecer', 'Más clientes, ninguno perdido.', [
       ['Seguimiento automático de clientes', 'Contacta a quien quedó sin respuesta en el momento correcto y registra cada interacción.'],
       ['Campañas y automatización', 'Pauta en Meta y Google para atraer clientes, y un sistema que los califica y les hace seguimiento.']
     ]]
@@ -58,8 +58,8 @@ ${items.map(([t, b]) => `              <div class="svc-row"><h3>${t}</h3><p clas
 
   const STEPS4 = [
     ['i-step1', '01', 'Conversación', 'Nos cuentas qué te consume el día. Sin formularios largos ni propuestas antes de entender el problema.'],
-    ['i-step2', '02', 'Propuesta clara', 'Qué vamos a automatizar, cómo funciona, cuánto cuesta y cuánto tarda. En español, sin tecnicismos.'],
-    ['i-step3', '03', 'Construcción', 'Lo probamos con datos reales de tu negocio. Lo ves funcionando antes de pagar el saldo.'],
+    ['i-step2', '02', 'Propuesta clara', 'Qué vamos a automatizar, cómo funciona, cuánto cuesta y cómo se divide por etapas. En español, sin tecnicismos.'],
+    ['i-step3', '03', 'Construcción', 'Lo probamos con datos reales de tu negocio. Lo ves funcionando antes del pago final.'],
     ['i-step4', '04', 'Entrega y soporte', 'Queda entregado, funcionando y monitoreado. Si tu negocio cambia, lo ajustamos.']
   ];
 
@@ -71,7 +71,7 @@ ${items.map(([t, b]) => `              <div class="svc-row"><h3>${t}</h3><p clas
         <div class="section-head reveal">
           <p class="eyebrow">Cómo trabajamos</p>
           <h2>Cuatro pasos. <em class="accent">Cero sorpresas.</em></h2>
-          <p class="lead">Sabes qué pasa en cada etapa, cuánto cuesta y cuándo termina. Y la IA trabaja con reglas que no se negocian.</p>
+          <p class="lead">Sabes qué pasa en cada etapa, cuánto cuesta y qué necesitamos de ti. Y la IA trabaja con reglas que no se negocian.</p>
         </div>
 
         <ol class="steps">
