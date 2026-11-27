@@ -277,6 +277,76 @@
     });
   });
 
+  /* ---------- Generic ARIA tabs ----------
+     tabs/panels: arrays; mq: MediaQueryList (tabs only while it matches) or null
+     (always); cls: class put on root while active; pushHash: clicking a tab
+     writes #panelId into history (back/forward then switch tabs). A URL hash
+     that names a panel opens it, and scrolls to `scrollTo` once loaded. */
+  function tabset(o) {
+    var idx = 0;
+    var on = function () { return !o.mq || o.mq.matches; };
+    var select = function (i, opt) {
+      opt = opt || {};
+      idx = (i + o.tabs.length) % o.tabs.length;
+      o.tabs.forEach(function (t, j) {
+        var sel = j === idx;
+        t.setAttribute('aria-selected', sel ? 'true' : 'false');
+        t.tabIndex = sel ? 0 : -1;
+        o.panels[j].toggleAttribute('data-inactive', !sel);
+      });
+      if (opt.focus) o.tabs[idx].focus();
+      if (opt.push && o.pushHash && location.hash !== '#' + o.panels[idx].id) history.pushState(null, '', '#' + o.panels[idx].id);
+      if (o.onSelect) o.onSelect(idx, opt);
+    };
+    var apply = function () {
+      var act = on();
+      o.root.classList.toggle(o.cls, act);
+      o.panels.forEach(function (p, j) {
+        if (act) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', o.tabs[j].id); p.tabIndex = 0; }
+        else { p.removeAttribute('role'); p.removeAttribute('aria-labelledby'); p.removeAttribute('tabindex'); p.removeAttribute('data-inactive'); }
+      });
+      if (act) select(idx);
+    };
+    var fromHash = function (scroll) {
+      for (var j = 0; j < o.panels.length; j++) {
+        if ('#' + o.panels[j].id === location.hash) {
+          if (!on()) return;
+          select(j);
+          if (scroll && o.scrollTo) o.scrollTo.scrollIntoView({ block: 'start' });
+          return;
+        }
+      }
+      if (location.hash === '' && o.pushHash && on()) select(0);
+    };
+    o.tabs.forEach(function (t, j) { t.addEventListener('click', function () { select(j, { push: true }); }); });
+    o.tabs[0].parentNode.addEventListener('keydown', function (e) {
+      var k = e.key, next = null;
+      if (k === 'ArrowRight' || k === 'ArrowDown') next = idx + 1; else if (k === 'ArrowLeft' || k === 'ArrowUp') next = idx - 1;
+      else if (k === 'Home') next = 0; else if (k === 'End') next = o.tabs.length - 1;
+      if (next === null) return;
+      e.preventDefault(); select(next, { focus: true, push: true });
+    });
+    if (o.mq) { if (o.mq.addEventListener) o.mq.addEventListener('change', apply); else o.mq.addListener(apply); }
+    apply();
+    fromHash(false);
+    // The browser's own anchor scroll runs after this script: scroll again once loaded.
+    addEventListener('load', function () { setTimeout(function () { fromHash(true); }, 0); });
+    addEventListener('popstate', function () { fromHash(false); });
+    addEventListener('hashchange', function () { fromHash(true); });
+    return { select: select };
+  }
+
+  /* ---------- Asesoría: segmented control below 768px ---------- */
+  var compare = document.getElementById('formatos');
+  if (compare) {
+    tabset({
+      root: compare, cls: 'switch-on', mq: window.matchMedia('(max-width: 767px)'),
+      tabs: Array.prototype.slice.call(compare.querySelectorAll('.cmp-tab')),
+      panels: Array.prototype.slice.call(compare.querySelectorAll('.cmp-col')),
+      scrollTo: compare
+    });
+  }
+
   /* ---------- Casos: tabs below 1024px (ARIA tabs, arrows, swipe) ---------- */
   var casos = document.getElementById('casos');
   var caseTabs = casos ? Array.prototype.slice.call(casos.querySelectorAll('.case-tab')) : [];

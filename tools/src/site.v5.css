@@ -74,3 +74,34 @@ footer { padding: 72px 0 40px; }
   .contact-founder .link { min-height: 36px; justify-self: start; }
   .contact-founder p { font-size: .9375rem; }
 }
+
+/* ---------- Asesoría · comparison (rows align across both columns) ---------- */
+.compare-switch { display: none; }
+.compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); background: #fff; border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: var(--shadow-card); }
+.cmp-col { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; padding: 0 40px; scroll-margin-top: 96px; }
+.cmp-col + .cmp-col { border-left: 1px solid var(--line); }
+h2.cmp-head { padding: 36px 0 28px; font-size: clamp(2rem, 2.6vw, 2.25rem); line-height: 1.1; max-width: none; }
+.cmp-head .accent { display: block; }
+.cmp-cell { padding: 22px 0; border-top: 1px solid var(--line); }
+.cmp-label { margin-bottom: 8px; font-size: .75rem; font-weight: 600; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cmp-cell .body { max-width: none; }
+.cmp-cta { padding: 12px 0 40px; align-self: end; }
+.cmp-cta .btn { width: 100%; }
+.cmp-col:focus-visible { outline-offset: -4px; }
+
+@media (max-width: 1023px) {
+  .cmp-col { padding: 0 28px; }
+}
+@media (max-width: 767px) {
+  .compare.switch-on .compare-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; margin-bottom: 16px; background: #E6ECEA; border-radius: 14px; }
+  .cmp-tab { min-height: 48px; padding: 6px 8px; border-radius: 10px; font-size: .9375rem; font-weight: 600; line-height: 1.25; color: var(--muted); cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease); }
+  .cmp-tab[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(11,18,32,.08), 0 4px 12px rgba(11,18,32,.06); }
+  .compare-grid { grid-template-columns: 1fr; grid-template-rows: none; }
+  .cmp-col { display: block; grid-row: auto; padding: 0 20px; }
+  .cmp-col + .cmp-col { border-left: 0; border-top: 1px solid var(--line); }
+  .compare.switch-on .cmp-col[data-inactive] { display: none; }
+  .compare.switch-on .cmp-col + .cmp-col { border-top: 0; }
+  h2.cmp-head { padding: 28px 0 20px; font-size: 1.875rem; }
+  .cmp-cell { padding: 18px 0; }
+  .cmp-cta { padding: 8px 0 28px; }
+}

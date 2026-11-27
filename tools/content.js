@@ -460,17 +460,40 @@ ${contactBand()}
     ['Confirmación de citas', 'Automatizar primero', 'is-first', 30, 88],
     ['Respuestas frecuentes', 'Automatizar primero', 'is-first', 40, 76],
     ['Seguimiento a clientes', 'Automatizar después', 'is-later', 68, 60],
-    ['Reporte semanal', 'No vale la pena', 'is-skip', 56, 22]
+    ['Negociación con proveedores', 'No vale la pena', 'is-skip', 56, 22]
   ];
-  const advCard = (id, name, q, who, label, items) => `          <article class="format reveal" id="${id}">
-            <h2 class="format-title">${name}<em class="accent wraps">${q}</em></h2>
-            <p class="format-label">Para quién</p>
-            <p class="body">${who}</p>
-            <p class="format-label">${label}</p>
-            <ul class="format-list">
-${items.map(t => `              <li>${chk}${t}</li>`).join('\n')}
-            </ul>
-          </article>`;
+  // Comparison: two columns whose rows line up (subgrid). Three text styles: serif, label, body.
+  const FORMATS = [
+    { id: 'diagnostico', tab: 'Diagnóstico', name: 'Diagnóstico', q: '¿No sabes qué automatizar?',
+      who: 'Dueños de negocio que sienten que pierden tiempo, pero no saben por dónde empezar o les preocupa cambiar su forma de trabajar.',
+      label: 'Qué recibes', items: [
+        'Una conversación para entender tu operación',
+        'Un mapa de los procesos que más tiempo consumen',
+        'Qué automatizar primero y qué no vale la pena',
+        'Opciones de cómo hacerlo, con distintas herramientas y niveles de inversión',
+        'Un documento claro, en español y sin tecnicismos'],
+      format: 'Conversación, revisión de tu operación y documento final.',
+      cta: 'Quiero un diagnóstico', msg: 'diagnostico' },
+    { id: 'acompanamiento', tab: 'Acompañamiento', name: 'Acompañamiento con IA', q: '¿Ya usas IA?',
+      who: 'Personas y equipos que ya usan herramientas de inteligencia artificial y quieren sacarles más provecho en su negocio.',
+      label: 'Qué incluye', items: [
+        'Sesiones de trabajo sobre tus casos reales',
+        'Cómo organizar tus flujos de trabajo con IA',
+        'Buenas prácticas para manejar información sensible',
+        'Recomendaciones de herramientas según lo que haces'],
+      format: 'Sesiones de trabajo sobre tus casos reales.',
+      cta: 'Quiero acompañamiento', msg: 'acompanamiento' }
+  ];
+  const cmpCol = (f, i) => `            <article class="cmp-col" id="${f.id}">
+              <h2 class="cmp-head">${f.name}<em class="accent wraps">${f.q}</em></h2>
+              <div class="cmp-cell"><p class="cmp-label">Para quién</p><p class="body">${f.who}</p></div>
+              <div class="cmp-cell"><p class="cmp-label">${f.label}</p><ul class="format-list">
+${f.items.map(t => `                <li>${chk}${t}</li>`).join('\n')}
+              </ul></div>
+              <div class="cmp-cell"><p class="cmp-label">Formato</p><p class="body">${f.format}</p></div>
+              <div class="cmp-cell"><p class="cmp-label">Inversión</p><p class="body">Se cotiza según el tamaño de tu operación.</p></div>
+              <div class="cmp-cta">${waBtn('btn-primary', f.cta, ` data-wa-msg="${f.msg}" data-wa-inline="bar"`)}</div>
+            </article>`;
 
   const asesoria = {
     title: 'Asesoría en automatización e IA | Automa',
@@ -507,26 +530,15 @@ ${DOC_ROWS.map(([p, tag, cls, eff, imp]) => `              <div class="doc-row" 
           </figure>
         </div>
 
-        <div class="formats">
-${advCard('diagnostico', 'Diagnóstico', '¿No sabes qué automatizar?',
-  'Dueños de negocio que sienten que pierden tiempo, pero no saben por dónde empezar o les preocupa cambiar su forma de trabajar.',
-  'Qué recibes', [
-    'Una conversación para entender tu operación',
-    'Un mapa de los procesos que más tiempo consumen',
-    'Qué automatizar primero y qué no vale la pena',
-    'Opciones de cómo hacerlo, con distintas herramientas y niveles de inversión',
-    'Un documento claro, en español y sin tecnicismos'
-  ])}
-${advCard('acompanamiento', 'Acompañamiento con IA', '¿Ya usas IA?',
-  'Personas y equipos que ya usan herramientas de inteligencia artificial y quieren sacarles más provecho en su negocio.',
-  'Qué incluye', [
-    'Sesiones de trabajo sobre tus casos reales',
-    'Cómo organizar tus flujos de trabajo con IA',
-    'Buenas prácticas para manejar información sensible',
-    'Recomendaciones de herramientas según lo que haces'
-  ])}
+        <!-- Two formats compared row by row. Below 768px a segmented control shows one column at a time. -->
+        <div class="compare reveal" id="formatos">
+          <div class="compare-switch" role="tablist" aria-label="Formatos de asesoría">
+${FORMATS.map((f, i) => `            <button type="button" class="cmp-tab" role="tab" id="cmpTab${i + 1}" aria-controls="${f.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${f.tab}</button>`).join('\n')}
+          </div>
+          <div class="compare-grid">
+${FORMATS.map(cmpCol).join('\n')}
+          </div>
         </div>
-        <p class="formats-note reveal">Ambos formatos se cotizan según el tamaño de tu operación.</p>
       </div>
     </section>
 
