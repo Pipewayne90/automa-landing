@@ -1115,3 +1115,38 @@ section.founder-strip { padding: 88px 0; }
 @media (min-width: 400px) and (max-width: 767px) {
   .collage-wrap { --k: .66; }
 }
+
+/* ---------- Page header in one column (asesoría, soluciones, precios) ---------- */
+.page-head { max-width: 680px; margin-bottom: 72px; }
+.page-head .lead { margin-top: 24px; }
+.page-head > .link { margin-top: 20px; }
+.head-actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+
+/* ---------- Asesoría · two formats, identical structure, equal height ---------- */
+.formats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: stretch; }
+.format { display: flex; flex-direction: column; padding: 40px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: var(--shadow-card); scroll-margin-top: 96px; }
+.format-title { font-size: clamp(2rem, 2.6vw, 2.25rem); line-height: 1.1; max-width: none; }
+.format-title .accent { display: block; }
+.format-label { margin: 32px 0 10px; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.format .body { max-width: none; }
+.format-list { display: grid; gap: 12px; }
+.format-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 1rem; line-height: 1.55; color: var(--muted); }
+.format-list .ico-check { margin-top: 4px; }
+.format-foot { margin-top: auto; padding-top: 32px; }
+.format-foot::before { content: ""; display: block; height: 1px; background: var(--line); margin-bottom: 20px; }
+
+@media (max-width: 1023px) {
+  .formats { grid-template-columns: 1fr; max-width: 640px; }
+}
+@media (max-width: 767px) {
+  .page-head { margin-bottom: 48px; }
+  .head-actions { flex-direction: column; align-items: stretch; gap: 8px; }
+  .head-actions .btn { width: 100%; }
+  .head-actions .link { align-self: flex-start; }
+  .format { padding: 28px 24px; }
+  .format-label { margin-top: 24px; }
+  .format-foot { padding-top: 24px; }
+}
+
+/* Two-line h2 whose accent sits on its own line: let the accent line run long. */
+h2:has(> .accent.line) { max-width: none; }

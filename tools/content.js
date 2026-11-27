@@ -1,6 +1,6 @@
 // Page content for site-v2. Moved blocks are copied verbatim from the
 // one-page index (main @ f0c0254); new blocks use only approved copy.
-module.exports = ({ waBtn, link, arrow, ext, contactBand, faqBlock }) => {
+module.exports = ({ waBtn, link, arrow, ext, contactBand, faqBlock, closing }) => {
   const chk = '<svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>';
   const tile = id => `<span class="tile" aria-hidden="true"><svg><use href="#${id}"/></svg></span>`;
 
@@ -507,17 +507,16 @@ ${contactBand()}
     ['¿Después tengo que implementar con ustedes?', 'No. Te damos las opciones, incluidas las que puedes hacer por tu cuenta. Si quieres que lo construyamos nosotros, lo cotizamos aparte.'],
     ['¿Esto sirve si ya uso ChatGPT o Claude?', 'Sí. Para eso está el acompañamiento: usar mejor lo que ya tienes, con tus casos reales.']
   ];
-  const advCard = (id, icon, name, q, who, label, items) => `          <article class="price-card adv-card reveal" id="${id}">
-            ${tile(icon)}
-            <h2 class="adv-title">${name}</h2>
-            <p class="adv-q">${q}</p>
-            <p class="adv-label">Para quién</p>
+  // Three text styles per card: serif (title + hook), small label, body.
+  const advCard = (id, name, q, who, label, items) => `          <article class="format reveal" id="${id}">
+            <h2 class="format-title">${name}<em class="accent wraps">${q}</em></h2>
+            <p class="format-label">Para quién</p>
             <p class="body">${who}</p>
-            <p class="adv-label">${label}</p>
-            <ul class="price-list">
+            <p class="format-label">${label}</p>
+            <ul class="format-list">
 ${items.map(t => `              <li>${chk}${t}</li>`).join('\n')}
             </ul>
-            <div class="adv-foot"><p>Se cotiza según el tamaño de tu operación.</p></div>
+            <p class="body format-foot">Se cotiza según el tamaño de tu operación.</p>
           </article>`;
 
   const asesoria = {
@@ -525,28 +524,25 @@ ${items.map(t => `              <li>${chk}${t}</li>`).join('\n')}
     desc: 'Diagnóstico de tu operación y acompañamiento para usar mejor la inteligencia artificial en tu negocio. Te decimos qué automatizar, cómo y con qué herramientas.',
     ogTitle: 'Automa — Asesoría en automatización e IA',
     faq: advFaq,
-    main: `  <main id="main">
+    main: `  <main id="main" class="ruled">
 
     <!-- ============================================================
-         ASESORÍA — encabezado y formatos
+         ASESORÍA — encabezado en una columna y formatos
     ============================================================ -->
     <section id="asesoria" class="page-top">
       <div class="container">
-        <div class="section-head split reveal">
-          <div class="head-left">
-            <p class="eyebrow">Asesoría</p>
-            <h1 class="h-section">Antes de construir, <em class="accent wraps">sabes qué vale la pena.</em></h1>
-          </div>
-          <div class="head-right">
-            <p class="lead">No necesitas tener nada construido. Revisamos tu operación con calma y te decimos qué automatizar, cómo hacerlo y con qué herramientas, incluidas las opciones que puedes hacer por tu cuenta.</p>
-            <div class="hero-ctas head-cta">
-              ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHead" data-wa-inline')}
-            </div>
+        <div class="page-head reveal">
+          <p class="eyebrow">Asesoría</p>
+          <h1 class="h-section">Antes de construir, <em class="accent wraps">sabes qué vale la pena.</em></h1>
+          <p class="lead">No necesitas tener nada construido. Revisamos tu operación con calma y te decimos qué automatizar, cómo hacerlo y con qué herramientas, incluidas las opciones que puedes hacer por tu cuenta.</p>
+          <div class="head-actions">
+            ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHead" data-wa-inline')}
+            ${link('/soluciones', '¿Ya sabes qué necesitas? Mira lo que construimos')}
           </div>
         </div>
 
-        <div class="adv-grid">
-${advCard('diagnostico', 'i-search', 'Diagnóstico', '¿No sabes qué automatizar?',
+        <div class="formats">
+${advCard('diagnostico', 'Diagnóstico', '¿No sabes qué automatizar?',
   'Dueños de negocio que saben que pierden tiempo, pero no saben por dónde empezar o les preocupa cambiar cómo trabajan.',
   'Qué recibes', [
     'Una conversación para entender tu operación',
@@ -555,7 +551,7 @@ ${advCard('diagnostico', 'i-search', 'Diagnóstico', '¿No sabes qué automatiza
     'Opciones de cómo hacerlo, con distintas herramientas y niveles de inversión',
     'Un documento claro, en español y sin tecnicismos'
   ])}
-${advCard('acompanamiento', 'i-sparkles', 'Acompañamiento con IA', '¿Ya usas IA?',
+${advCard('acompanamiento', 'Acompañamiento con IA', '¿Ya usas IA?',
   'Personas y equipos que ya usan herramientas de inteligencia artificial y quieren sacarles más provecho en su negocio.',
   'Qué incluye', [
     'Sesiones de trabajo sobre tus casos reales',
@@ -563,11 +559,6 @@ ${advCard('acompanamiento', 'i-sparkles', 'Acompañamiento con IA', '¿Ya usas I
     'Buenas prácticas para manejar información sensible',
     'Recomendaciones de herramientas según lo que haces'
   ])}
-        </div>
-
-        <div class="page-links link-row reveal">
-          ${link('/soluciones', '¿Ya sabes qué necesitas? Mira lo que construimos')}
-          ${link('/precios', 'Ver precios de implementación')}
         </div>
       </div>
     </section>
@@ -591,7 +582,7 @@ ${advCard('acompanamiento', 'i-sparkles', 'Acompañamiento con IA', '¿Ya usas I
     </section>
 
 ${faqBlock(advFaq, false)}
-${contactBand('La conversación inicial no tiene costo.')}
+${closing('Cuéntanos qué te está <em class="accent">quitando tiempo.</em>')}
   </main>
 `
   };
