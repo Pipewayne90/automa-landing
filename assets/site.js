@@ -336,6 +336,40 @@
     return { select: select };
   }
 
+  /* ---------- Soluciones: the journey ----------
+     The stage crossing the middle of the screen becomes active: its node lights
+     up, the line fills down to it and the desktop panel crossfades to its
+     mockup. Driven by IntersectionObserver, no scroll listeners. With reduced
+     motion the line is drawn in full and nothing animates. */
+  var journey = document.getElementById('recorrido');
+  if (journey && 'IntersectionObserver' in window) {
+    var stages = Array.prototype.slice.call(journey.querySelectorAll('.stage'));
+    var jpItems = Array.prototype.slice.call(journey.querySelectorAll('.jp-item'));
+    var track = journey.querySelector('.journey-track');
+    var nodeY = function (s) { var n = s.querySelector('.stage-node'); return s.offsetTop + n.offsetTop + n.offsetHeight / 2; };
+    // The track runs exactly from the first node to the last one.
+    var fitTrack = function () {
+      var top = nodeY(stages[0]), bottom = nodeY(stages[stages.length - 1]);
+      track.style.top = top + 'px'; track.style.bottom = 'auto'; track.style.height = (bottom - top) + 'px';
+    };
+    var current = 0;
+    var setStage = function (i) {
+      current = i;
+      stages.forEach(function (s, j) { s.classList.toggle('is-active', j === i); s.classList.toggle('is-passed', j < i); });
+      jpItems.forEach(function (it, j) { it.classList.toggle('is-on', j === i); });
+      var h = track.offsetHeight || 1;
+      journey.style.setProperty('--jp', Math.max(0, Math.min(1, (nodeY(stages[i]) - track.offsetTop) / h)).toFixed(3));
+    };
+    fitTrack();
+    if (!reduceMotion) journey.classList.add('is-live');
+    setStage(0);
+    var stageObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setStage(+en.target.getAttribute('data-stage')); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    stages.forEach(function (s) { stageObs.observe(s); });
+    addEventListener('resize', function () { fitTrack(); setStage(current); });
+  }
+
   /* ---------- Asesoría: segmented control below 768px ---------- */
   var compare = document.getElementById('formatos');
   if (compare) {

@@ -128,48 +128,157 @@
   <main id="main" class="ruled">
 
     <!-- ============================================================
-         SERVICIOS
+         SOLUCIONES — the customer journey (line draws as you scroll)
     ============================================================ -->
     <section id="servicios" class="page-top">
       <div class="container">
         <div class="page-head reveal">
           <p class="eyebrow">Qué construimos</p>
-          <h1 class="h-section">Sistemas hechos sobre <em class="accent wraps">tu forma de trabajar.</em></h1>
-          <p class="lead">Cada negocio pierde tiempo en un lugar distinto. Empezamos por encontrar el tuyo.</p>
+          <h1 class="h-section">Sistemas que acompañan a tu cliente. <em class="accent wraps line">De principio a fin.</em></h1>
+          <p class="lead">Cada negocio pierde tiempo en un lugar distinto. Así se ve el recorrido de tu cliente cuando el sistema hace la parte repetitiva.</p>
           <a class="link" href="/asesoria">¿No sabes cuál necesitas? Conoce la asesoría<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
         </div>
 
-        <!-- Three families, editorial two-column rows, no icons. -->
-        <div class="families">
-          <div class="family reveal">
-            <div class="family-head"><p class="eyebrow">Atender</p><h2 class="family-title">Que nadie quede sin respuesta.</h2></div>
-            <div class="family-list">
-              <div class="svc-row"><h3>Atención y ventas por WhatsApp</h3><p class="body">Responde preguntas, toma pedidos y agenda citas. A las once de la noche igual que a las diez de la mañana.</p></div>
-              <div class="svc-row"><h3>Agendamiento y recordatorios</h3><p class="body">Confirmaciones y recordatorios que salen solos. Menos citas perdidas y sin llamar a cada cliente.</p></div>
-            </div>
+        <div class="journey" id="recorrido">
+          <div class="journey-steps">
+            <span class="journey-track" aria-hidden="true"><i></i></span>
+            <ol class="stages">
+              <li class="stage" id="etapa-1" data-stage="0">
+                <span class="stage-node" aria-hidden="true"></span>
+                <p class="eyebrow">1 · Te encuentra</p>
+                <h2 class="stage-title">Alguien busca <em class="accent">lo que vendes.</em></h2>
+                <p class="body">Tu anuncio aparece en Meta o Google frente a quien puede comprarte. Cuando alguien muestra interés, el sistema lo registra y te dice a quién atender primero.</p>
+                <ul class="stage-svc">
+                  <li><span>Campañas y automatización</span></li>
+                </ul>
+              </li>
+              <li class="stage" id="etapa-2" data-stage="1">
+                <span class="stage-node" aria-hidden="true"></span>
+                <p class="eyebrow">2 · Te escribe</p>
+                <h2 class="stage-title">Pregunta y <em class="accent">recibe respuesta.</em></h2>
+                <p class="body">Pregunta por precios, horarios o disponibilidad y le responden enseguida, también de noche o en fin de semana. Si la conversación necesita criterio, pasa a ti o a tu equipo.</p>
+                <ul class="stage-svc">
+                  <li><a href="/casos#case1">Atención y ventas por WhatsApp<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                </ul>
+              </li>
+              <li class="stage" id="etapa-3" data-stage="2">
+                <span class="stage-node" aria-hidden="true"></span>
+                <p class="eyebrow">3 · Agenda o compra</p>
+                <h2 class="stage-title">Reserva o compra <em class="accent">sin vueltas.</em></h2>
+                <p class="body">La cita queda en tu agenda o el pedido llega a tu equipo. Antes de la fecha, el cliente recibe la confirmación y un recordatorio, sin que nadie tenga que llamar.</p>
+                <ul class="stage-svc">
+                  <li><span>Agendamiento y recordatorios</span></li>
+                </ul>
+              </li>
+              <li class="stage" id="etapa-4" data-stage="3">
+                <span class="stage-node" aria-hidden="true"></span>
+                <p class="eyebrow">4 · Vuelve</p>
+                <h2 class="stage-title">Nadie se queda <em class="accent">en el olvido.</em></h2>
+                <p class="body">Si alguien preguntó y no compró, o hace tiempo no vuelve, el sistema le escribe en el momento indicado. Cada conversación queda registrada.</p>
+                <ul class="stage-svc">
+                  <li><span>Seguimiento automático de clientes</span></li>
+                </ul>
+              </li>
+              <li class="stage" id="etapa-5" data-stage="4">
+                <span class="stage-node" aria-hidden="true"></span>
+                <p class="eyebrow">5 · Detrás, tu operación en orden</p>
+                <h2 class="stage-title">Tú ves todo <em class="accent">en un solo lugar.</em></h2>
+                <p class="body">Pedidos, clientes y números quedan en una plataforma hecha a tu medida. Cada mañana te llega un resumen con lo que importa para decidir.</p>
+                <ul class="stage-svc">
+                  <li><a href="/casos#case2">Plataformas de gestión a la medida<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                  <li><a href="/casos#case4">Reportes automáticos<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+                </ul>
+              </li>
+            </ol>
           </div>
-          <div class="family reveal">
-            <div class="family-head"><p class="eyebrow">Organizar</p><h2 class="family-title">Todo en un solo lugar.</h2></div>
-            <div class="family-list">
-              <div class="svc-row"><h3>Plataformas de gestión a la medida</h3><p class="body">La información de tu negocio en un solo lugar, al día y sin archivos sueltos.</p></div>
-              <div class="svc-row"><h3>Reportes automáticos</h3><p class="body">Los números que importan llegan a tu celular cada mañana, listos para decidir.</p></div>
-            </div>
+          <!-- Desktop only: sticky panel with the mockup of the stage in view. -->
+          <div class="journey-panel" aria-hidden="true">
+            <div class="jp-sticky">
+              <div class="jp-frame">
+                <div class="jp-item jp-leads is-on" data-stage="0">
+          <div class="dash mini-mock">
+            <div class="dash-top"><span class="dash-name">Interesados de la campaña</span><span class="mini-src">Meta · Google</span></div>
+            <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:96px"></span><span class="mini-src">Meta</span><span class="ok-pill">Calificado</span></div>
+            <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:72px"></span><span class="mini-src">Google</span><span class="ok-pill">Calificado</span></div>
+            <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:84px"></span><span class="mini-src">Meta</span><span class="mini-pill">Por revisar</span></div>
+            <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:64px"></span><span class="mini-src">Google</span><span class="ok-pill">Calificado</span></div>
+            <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:90px"></span><span class="mini-src">Meta</span><span class="mini-pill">Por revisar</span></div>
           </div>
-          <div class="family reveal">
-            <div class="family-head"><p class="eyebrow">Crecer</p><h2 class="family-title">Más clientes, ninguno perdido.</h2></div>
-            <div class="family-list">
-              <div class="svc-row"><h3>Seguimiento automático de clientes</h3><p class="body">Contacta a quien quedó sin respuesta en el momento correcto y registra cada interacción.</p></div>
-              <div class="svc-row"><h3>Campañas y automatización</h3><p class="body">Pauta en Meta y Google para atraer clientes, y un sistema que los califica y les hace seguimiento.</p></div>
-            </div>
+                </div>
+                <div class="jp-item jp-chat" data-stage="1">
+          <div class="wa-mock" data-mock>
+  <div class="wa-head">
+    <span class="wa-avatar" aria-hidden="true">R</span>
+    <span><span class="wa-name">Restaurante</span><span class="wa-status">en línea</span></span>
+  </div>
+  <p class="bubble in">Buenas, quiero 2 bandejas paisas a domicilio<time>7:42 p. m.</time></p>
+  <p class="bubble out">Claro. 2 bandejas paisas $56.000 más $5.000 de domicilio. Total $61.000. ¿Te la enviamos a la dirección de siempre?<time>7:42 p. m.</time></p>
+  <p class="bubble in">Sí, la misma<time>7:43 p. m.</time></p>
+  <p class="bubble out">Perfecto. Puedes pagar por Nequi y me envías el comprobante.<time>7:43 p. m.</time></p>
+  <div class="bubble in">
+    <span class="img-bubble" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M5 2h14v20l-2.3-1.6-2.4 1.6-2.3-1.6L9.7 22l-2.4-1.6L5 22z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+      <small>comprobante.jpg</small>
+    </span>
+    <time>7:45 p. m.</time>
+  </div>
+  <p class="bubble out"><svg class="inline-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Pago verificado. Tu pedido ya está en cocina. Llega en 35 minutos.<time>7:45 p. m.</time></p>
+</div>
+                </div>
+                <div class="jp-item jp-agenda" data-stage="2">
+          <div class="dash mini-mock">
+            <div class="dash-top"><span class="dash-name">Agenda de mañana</span><span class="mini-src">Confirmaciones</span></div>
+            <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:88px"></span><span class="mini-src">Cita</span><span class="ok-pill">Confirmada</span></div>
+            <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:70px"></span><span class="mini-src">Cita</span><span class="ok-pill">Recordatorio enviado</span></div>
+            <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:96px"></span><span class="mini-src">Pedido</span><span class="ok-pill">Confirmada</span></div>
+            <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:62px"></span><span class="mini-src">Cita</span><span class="ok-pill">Recordatorio enviado</span></div>
           </div>
-          <div class="family family-foot reveal">
-            <div class="family-head"><p class="eyebrow">Ya operando en</p></div>
-            <div class="family-list">
-              <p class="body">Restaurantes, fondos de inversión inmobiliaria y distribución de repuestos diésel. Podemos construir sistemas para salud y bienestar, ecommerce, servicios profesionales, inmobiliarias, concesionarios y educación.</p>
-              <a class="link" href="/casos">Ver los proyectos<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+                </div>
+                <div class="jp-item jp-follow" data-stage="3">
+          <div class="dash mini-mock">
+            <div class="dash-top"><span class="dash-name">Seguimiento</span><span class="mini-src">Automático</span></div>
+            <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:90px"></span><span class="mini-src">Sin respuesta</span><span class="ok-pill">Mensaje enviado</span></div>
+            <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:72px"></span><span class="mini-src">Cliente inactivo</span><span class="ok-pill">Mensaje enviado</span></div>
+            <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:84px"></span><span class="mini-src">Sin respuesta</span><span class="ok-pill">Respondió</span></div>
+            <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:66px"></span><span class="mini-src">Cliente inactivo</span><span class="ok-pill">Mensaje enviado</span></div>
+          </div>
+                </div>
+                <div class="jp-item jp-fund" data-stage="4">
+          <div class="dash" data-mock role="img" aria-label="Plataforma del fondo de inversión inmobiliario: estado del fondo, 5 socios y actividad reciente">
+  <div class="dash-top" aria-hidden="true">
+    <span class="dash-name">Fondo inmobiliario</span>
+    <span class="avatars">
+      <i style="background:#047857"></i><i style="background:#374151"></i><i style="background:#1F2937"></i>
+      <span class="plus-chip">+2</span>
+    </span>
+  </div>
+  <div class="stats" aria-hidden="true">
+    <div class="stat"><p class="stat-label">Capital</p><span class="skel"></span></div>
+    <div class="stat"><p class="stat-label">Propiedades</p><span class="skel" style="width:48%"></span></div>
+    <div class="stat"><p class="stat-label">Socios</p><p class="stat-val">5</p></div>
+  </div>
+  <div class="chart" aria-hidden="true">
+    <span class="bar" style="height:58%"></span>
+    <span class="bar" style="height:80%"></span>
+    <span class="bar" style="height:46%"></span>
+    <span class="bar" style="height:70%"></span>
+    <span class="bar" style="height:52%"></span>
+    <span class="bar" style="height:64%"></span>
+  </div>
+  <div class="chart-axis" aria-hidden="true"></div>
+  <div class="chart-labels" aria-hidden="true"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span></div>
+  <div class="act-row" aria-hidden="true"><span class="act-left"><i style="background:#10B981"></i>Operación registrada</span><span class="act-time">hace 2 h</span></div>
+  <div class="act-row" aria-hidden="true"><span class="act-left"><i style="background:#8B95A7"></i>Reporte generado</span><span class="act-time">hace 1 d</span></div>
+  <div class="act-row" aria-hidden="true"><span class="act-left"><i style="background:#374151"></i>Nuevo inmueble</span><span class="act-time">hace 3 d</span></div>
+</div>
+                </div>
+              </div>
+              <p class="caption">Ejemplo ilustrativo</p>
             </div>
           </div>
         </div>
+
+        <p class="sol-operating reveal">Ya operando en restaurantes, fondos de inversión inmobiliaria y distribución de repuestos diésel. <a href="/casos">Ver los proyectos<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></p>
       </div>
     </section>
 

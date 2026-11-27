@@ -9,49 +9,86 @@ module.exports = ({ waBtn, link, arrow, ext, contactBand, faqBlock, nextStep }) 
 
   /* ======================= shared section bodies ======================= */
 
-  const FAMILIES = [
-    ['Atender', 'Que nadie quede sin respuesta.', [
-      ['Atención y ventas por WhatsApp', 'Responde preguntas, toma pedidos y agenda citas. A las once de la noche igual que a las diez de la mañana.'],
-      ['Agendamiento y recordatorios', 'Confirmaciones y recordatorios que salen solos. Menos citas perdidas y sin llamar a cada cliente.']
-    ]],
-    ['Organizar', 'Todo en un solo lugar.', [
-      ['Plataformas de gestión a la medida', 'La información de tu negocio en un solo lugar, al día y sin archivos sueltos.'],
-      ['Reportes automáticos', 'Los números que importan llegan a tu celular cada mañana, listos para decidir.']
-    ]],
-    ['Crecer', 'Más clientes, ninguno perdido.', [
-      ['Seguimiento automático de clientes', 'Contacta a quien quedó sin respuesta en el momento correcto y registra cada interacción.'],
-      ['Campañas y automatización', 'Pauta en Meta y Google para atraer clientes, y un sistema que los califica y les hace seguimiento.']
-    ]]
+  /* ---------------- Soluciones: the customer journey ---------------- */
+  // Each stage: label, serif title (accent part), narrative, services ([name, href|null]), panel mockup key.
+  const JOURNEY = [
+    ['1 · Te encuentra', 'Alguien busca', 'lo que vendes.',
+      'Tu anuncio aparece en Meta o Google frente a quien puede comprarte. Cuando alguien muestra interés, el sistema lo registra y te dice a quién atender primero.',
+      [['Campañas y automatización', null]], 'leads'],
+    ['2 · Te escribe', 'Pregunta y', 'recibe respuesta.',
+      'Pregunta por precios, horarios o disponibilidad y le responden enseguida, también de noche o en fin de semana. Si la conversación necesita criterio, pasa a ti o a tu equipo.',
+      [['Atención y ventas por WhatsApp', '/casos#case1']], 'chat'],
+    ['3 · Agenda o compra', 'Reserva o compra', 'sin vueltas.',
+      'La cita queda en tu agenda o el pedido llega a tu equipo. Antes de la fecha, el cliente recibe la confirmación y un recordatorio, sin que nadie tenga que llamar.',
+      [['Agendamiento y recordatorios', null]], 'agenda'],
+    ['4 · Vuelve', 'Nadie se queda', 'en el olvido.',
+      'Si alguien preguntó y no compró, o hace tiempo no vuelve, el sistema le escribe en el momento indicado. Cada conversación queda registrada.',
+      [['Seguimiento automático de clientes', null]], 'follow'],
+    ['5 · Detrás, tu operación en orden', 'Tú ves todo', 'en un solo lugar.',
+      'Pedidos, clientes y números quedan en una plataforma hecha a tu medida. Cada mañana te llega un resumen con lo que importa para decidir.',
+      [['Plataformas de gestión a la medida', '/casos#case2'], ['Reportes automáticos', '/casos#case4']], 'fund']
   ];
 
+  // Small illustrative mockups for the journey panel (dark, like the case mockups; no numbers).
+  const miniRows = rows => rows.map(([a, b, ok]) => `            <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:${a}px"></span><span class="mini-src">${b}</span><span class="${ok ? 'ok-pill' : 'mini-pill'}">${ok || 'Por revisar'}</span></div>`).join('\n');
+  const MINI = {
+    leads: () => `<div class="dash mini-mock">
+            <div class="dash-top"><span class="dash-name">Interesados de la campaña</span><span class="mini-src">Meta · Google</span></div>
+${miniRows([[96, 'Meta', 'Calificado'], [72, 'Google', 'Calificado'], [84, 'Meta', ''], [64, 'Google', 'Calificado'], [90, 'Meta', '']])}
+          </div>`,
+    agenda: () => `<div class="dash mini-mock">
+            <div class="dash-top"><span class="dash-name">Agenda de mañana</span><span class="mini-src">Confirmaciones</span></div>
+${miniRows([[88, 'Cita', 'Confirmada'], [70, 'Cita', 'Recordatorio enviado'], [96, 'Pedido', 'Confirmada'], [62, 'Cita', 'Recordatorio enviado']])}
+          </div>`,
+    follow: () => `<div class="dash mini-mock">
+            <div class="dash-top"><span class="dash-name">Seguimiento</span><span class="mini-src">Automático</span></div>
+${miniRows([[90, 'Sin respuesta', 'Mensaje enviado'], [72, 'Cliente inactivo', 'Mensaje enviado'], [84, 'Sin respuesta', 'Respondió'], [66, 'Cliente inactivo', 'Mensaje enviado']])}
+          </div>`,
+    chat: () => MOCK_WA.replace(/\s*<span class="typing"[^]*?<\/span>/, ''),
+    fund: () => MOCK_FUND
+  };
+
   const SERVICIOS = (n, h) => `    <!-- ============================================================
-         SERVICIOS
+         SOLUCIONES — the customer journey (line draws as you scroll)
     ============================================================ -->
     <section id="servicios" class="page-top">
       <div class="container">
         <div class="page-head reveal">
           <p class="eyebrow">Qué construimos</p>
-          <${h} class="h-section">Sistemas hechos sobre <em class="accent wraps">tu forma de trabajar.</em></${h}>
-          <p class="lead">Cada negocio pierde tiempo en un lugar distinto. Empezamos por encontrar el tuyo.</p>
+          <${h} class="h-section">Sistemas que acompañan a tu cliente. <em class="accent wraps line">De principio a fin.</em></${h}>
+          <p class="lead">Cada negocio pierde tiempo en un lugar distinto. Así se ve el recorrido de tu cliente cuando el sistema hace la parte repetitiva.</p>
           ${link('/asesoria', '¿No sabes cuál necesitas? Conoce la asesoría')}
         </div>
 
-        <!-- Three families, editorial two-column rows, no icons. -->
-        <div class="families">
-${FAMILIES.map(([label, title, items]) => `          <div class="family reveal">
-            <div class="family-head"><p class="eyebrow">${label}</p><h2 class="family-title">${title}</h2></div>
-            <div class="family-list">
-${items.map(([t, b]) => `              <div class="svc-row"><h3>${t}</h3><p class="body">${b}</p></div>`).join('\n')}
-            </div>
-          </div>`).join('\n')}
-          <div class="family family-foot reveal">
-            <div class="family-head"><p class="eyebrow">Ya operando en</p></div>
-            <div class="family-list">
-              <p class="body">Restaurantes, fondos de inversión inmobiliaria y distribución de repuestos diésel. Podemos construir sistemas para salud y bienestar, ecommerce, servicios profesionales, inmobiliarias, concesionarios y educación.</p>
-              ${link('/casos', 'Ver los proyectos')}
+        <div class="journey" id="recorrido">
+          <div class="journey-steps">
+            <span class="journey-track" aria-hidden="true"><i></i></span>
+            <ol class="stages">
+${JOURNEY.map(([label, t1, t2, body, svcs], i) => `              <li class="stage" id="etapa-${i + 1}" data-stage="${i}">
+                <span class="stage-node" aria-hidden="true"></span>
+                <p class="eyebrow">${label}</p>
+                <h2 class="stage-title">${t1} <em class="accent">${t2}</em></h2>
+                <p class="body">${body}</p>
+                <ul class="stage-svc">
+${svcs.map(([name, href]) => href ? `                  <li><a href="${href}">${name}${arrow}</a></li>` : `                  <li><span>${name}</span></li>`).join('\n')}
+                </ul>
+              </li>`).join('\n')}
+            </ol>
+          </div>
+          <!-- Desktop only: sticky panel with the mockup of the stage in view. -->
+          <div class="journey-panel" aria-hidden="true">
+            <div class="jp-sticky">
+              <div class="jp-frame">
+${JOURNEY.map((s, i) => `                <div class="jp-item jp-${s[5]}${i ? '' : ' is-on'}" data-stage="${i}">
+          ${MINI[s[5]]()}
+                </div>`).join('\n')}
+              </div>
+              <p class="caption">Ejemplo ilustrativo</p>
             </div>
           </div>
         </div>
+
+        <p class="sol-operating reveal">Ya operando en restaurantes, fondos de inversión inmobiliaria y distribución de repuestos diésel. <a href="/casos">Ver los proyectos${arrow}</a></p>
       </div>
     </section>
 `;
