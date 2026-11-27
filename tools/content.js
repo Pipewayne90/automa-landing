@@ -470,6 +470,12 @@ ${contactBand()}
     ['¿Esto sirve si ya uso ChatGPT o Claude?', 'Sí. Para eso está el acompañamiento: usar mejor lo que ya tienes, con tus casos reales.']
   ];
   // Three text styles per card: serif (title + hook), small label, body.
+  const DOC_ROWS = [
+    ['Confirmación de citas', 'Automatizar primero', 'is-first', 30, 88],
+    ['Respuestas frecuentes', 'Automatizar primero', 'is-first', 40, 76],
+    ['Seguimiento a clientes', 'Automatizar después', 'is-later', 68, 60],
+    ['Reporte semanal', 'No vale la pena', 'is-skip', 56, 22]
+  ];
   const advCard = (id, name, q, who, label, items) => `          <article class="format reveal" id="${id}">
             <h2 class="format-title">${name}<em class="accent wraps">${q}</em></h2>
             <p class="format-label">Para quién</p>
@@ -478,7 +484,6 @@ ${contactBand()}
             <ul class="format-list">
 ${items.map(t => `              <li>${chk}${t}</li>`).join('\n')}
             </ul>
-            <p class="body format-foot">Se cotiza según el tamaño de tu operación.</p>
           </article>`;
 
   const asesoria = {
@@ -493,19 +498,32 @@ ${items.map(t => `              <li>${chk}${t}</li>`).join('\n')}
     ============================================================ -->
     <section id="asesoria" class="page-top">
       <div class="container">
-        <div class="page-head reveal">
-          <p class="eyebrow">Asesoría</p>
-          <h1 class="h-section">Antes de construir, <em class="accent wraps">sabes qué vale la pena.</em></h1>
-          <p class="lead">No necesitas tener nada construido. Revisamos tu operación con calma y te decimos qué automatizar, cómo hacerlo y con qué herramientas, incluidas las opciones que puedes hacer por tu cuenta.</p>
-          <div class="head-actions">
-            ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHead" data-wa-inline')}
-            ${link('/soluciones', '¿Ya sabes qué necesitas? Mira lo que construimos')}
+        <div class="adv-top">
+          <div class="page-head reveal">
+            <p class="eyebrow">Asesoría</p>
+            <h1 class="h-section">Antes de invertir, <em class="accent wraps line">sabes qué vale la pena.</em></h1>
+            <p class="lead">No necesitas tener nada construido. Revisamos tu operación y te decimos qué automatizar, cómo y con qué herramientas, incluso lo que puedes hacer por tu cuenta.</p>
+            <div class="head-actions">
+              ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHead" data-wa-inline')}
+              ${link('/soluciones', '¿Ya sabes qué necesitas? Mira lo que construimos')}
+            </div>
           </div>
+
+          <!-- Illustrative Diagnóstico deliverable (>=1024px only). Generic rows, no numbers. -->
+          <figure class="doc-preview reveal">
+            <div class="doc-card" role="img" aria-label="Ejemplo ilustrativo de un diagnóstico de procesos: cada proceso con su prioridad, esfuerzo e impacto">
+              <div class="doc-head" aria-hidden="true"><span class="doc-title">Diagnóstico de procesos</span><span class="skel-l" style="width:72px"></span></div>
+              <div class="doc-cols" aria-hidden="true"><span>Proceso</span><span>Prioridad</span><span>Esfuerzo</span><span>Impacto</span></div>
+${DOC_ROWS.map(([p, tag, cls, eff, imp]) => `              <div class="doc-row" aria-hidden="true"><span class="doc-proc">${p}</span><span class="doc-tag ${cls}">${tag}</span><span class="doc-bar"><i style="width:${eff}%"></i></span><span class="doc-bar"><i style="width:${imp}%"></i></span></div>`).join('\n')}
+              <div class="doc-foot" aria-hidden="true"><span class="skel-l" style="width:46%"></span><span class="skel-l" style="width:28%"></span></div>
+            </div>
+            <figcaption class="caption">Ejemplo ilustrativo</figcaption>
+          </figure>
         </div>
 
         <div class="formats">
 ${advCard('diagnostico', 'Diagnóstico', '¿No sabes qué automatizar?',
-  'Dueños de negocio que saben que pierden tiempo, pero no saben por dónde empezar o les preocupa cambiar cómo trabajan.',
+  'Dueños de negocio que sienten que pierden tiempo, pero no saben por dónde empezar o les preocupa cambiar su forma de trabajar.',
   'Qué recibes', [
     'Una conversación para entender tu operación',
     'Un mapa de los procesos que más tiempo consumen',
@@ -522,6 +540,7 @@ ${advCard('acompanamiento', 'Acompañamiento con IA', '¿Ya usas IA?',
     'Recomendaciones de herramientas según lo que haces'
   ])}
         </div>
+        <p class="formats-note reveal">Ambos formatos se cotizan según el tamaño de tu operación.</p>
       </div>
     </section>
 
@@ -537,14 +556,14 @@ ${advCard('acompanamiento', 'Acompañamiento con IA', '¿Ya usas IA?',
 
         <ol class="steps steps-3">
           <li class="step reveal">${tile('i-step1')}<span class="step-num" aria-hidden="true">01</span><div><h3>Conversación inicial sin costo</h3><p class="body">Nos cuentas cómo opera tu negocio y dónde se te va el tiempo.</p></div></li>
-          <li class="step reveal">${tile('i-step2')}<span class="step-num" aria-hidden="true">02</span><div><h3>Propuesta de alcance</h3><p class="body">Te decimos qué incluye, cuánto tarda y cuánto cuesta antes de empezar.</p></div></li>
+          <li class="step reveal">${tile('i-step2')}<span class="step-num" aria-hidden="true">02</span><div><h3>Propuesta de alcance</h3><p class="body">Te decimos qué incluye, cuántas sesiones toma y cuánto cuesta antes de empezar.</p></div></li>
           <li class="step reveal">${tile('i-step4')}<span class="step-num" aria-hidden="true">03</span><div><h3>Sesiones y entrega</h3><p class="body">Trabajamos sobre tu operación real. Al final sabes qué hacer, cómo y con qué.</p></div></li>
         </ol>
       </div>
     </section>
 
-${faqBlock(advFaq, false)}
-${closing('Cuéntanos qué te está <em class="accent">quitando tiempo.</em>')}
+${faqBlock(advFaq, false, 'Antes de empezar. <em class="accent wraps line">Lo que suelen preguntarnos.</em>')}
+${closing('Cuéntanos <em class="accent">cómo opera tu negocio.</em>')}
   </main>
 `
   };
