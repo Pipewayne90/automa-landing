@@ -702,7 +702,7 @@ ${closing('¿Tienes un proceso en mente? <em class="accent">Cuéntanos.</em>')}
   };
   const TRACK = [
     ['Ingeniería Industrial', 'Javeriana'],
-    ['Máster en Marketing', 'ESIC Barcelona'],
+    ['Máster en Dirección de Marketing y Gestión Comercial', 'ESIC Barcelona'],
     ['Pauta digital', 'Omnicom Media Group'],
     ['Ecommerce Europa', 'Mars Inc.'],
     ['Fundador', 'Automa']
@@ -710,7 +710,7 @@ ${closing('¿Tienes un proceso en mente? <em class="accent">Cuéntanos.</em>')}
 
   const nosotros = {
     title: 'Nosotros: Juan Campo, fundador | Automa',
-    desc: 'Ingeniero Industrial de la Javeriana con MSc en Marketing de ESIC. Pasó por Omnicom Media Group y Mars Inc. antes de fundar Automa en Bogotá.',
+    desc: 'Ingeniero Industrial de la Javeriana con Máster en Dirección de Marketing y Gestión Comercial de ESIC. Pasó por Omnicom Media Group y Mars Inc. antes de fundar Automa en Bogotá.',
     ogTitle: 'Automa — Quién está detrás',
     main: `  <main id="main" class="ruled">
 
@@ -728,10 +728,11 @@ ${closing('¿Tienes un proceso en mente? <em class="accent">Cuéntanos.</em>')}
           ${portrait()}
           <div class="about-text reveal">
             <h2 class="about-name">Juan Campo</h2>
-            <p class="about-role">Fundador · Ingeniero Industrial · MSc Marketing</p>
-            <p class="body">Ingeniero Industrial de la Javeriana, con un Máster en Marketing de ESIC Business School, en Barcelona.</p>
+            <p class="about-role">Fundador de Automa · Ingeniero Industrial</p>
+            <p class="body">Ingeniero Industrial de la Javeriana, con un Máster en Dirección de Marketing y Gestión Comercial de ESIC Business School, en Barcelona.</p>
             <p class="body">Gestioné pauta digital para Frito Lay, Gatorade y Kaiser Permanente en Omnicom Media Group. Después lideré las operaciones de ecommerce en Amazon para mercados europeos en Mars Inc.</p>
             <p class="body">Al volver a Colombia vi el mismo patrón en todos lados: gente muy capaz perdiendo sus mejores horas en tareas que no la necesitaban. Automa nació ahí.</p>
+            <p class="body">Por eso Automa une tres cosas que pocas veces van juntas: ingeniería de procesos para entender cómo opera tu negocio, atracción de clientes para traer más ventas y automatización con IA para que la operación no dependa de hacerlo todo a mano.</p>
           </div>
         </div>
       </div>
