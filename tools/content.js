@@ -86,6 +86,112 @@ ${STEPS4.map(([i, num, t, b]) => `          <li class="step reveal">${tile(i)}<s
               </picture>
             </div>`;
 
+  /* ---------------- mockups (shared by /casos and the collages) ---------------- */
+  const MOCK_WA = `<div class="wa-mock" data-mock>
+  <div class="wa-head">
+    <span class="wa-avatar" aria-hidden="true">R</span>
+    <span><span class="wa-name">Restaurante</span><span class="wa-status">en línea</span></span>
+  </div>
+  <p class="bubble in">Buenas, quiero 2 bandejas paisas a domicilio<time>7:42 p. m.</time></p>
+  <p class="bubble out">Claro. 2 bandejas paisas $56.000 más $5.000 de domicilio. Total $61.000. ¿Te la enviamos a la dirección de siempre?<time>7:42 p. m.</time></p>
+  <p class="bubble in">Sí, la misma<time>7:43 p. m.</time></p>
+  <p class="bubble out">Perfecto. Puedes pagar por Nequi y me envías el comprobante.<time>7:43 p. m.</time></p>
+  <div class="bubble in">
+    <span class="img-bubble" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M5 2h14v20l-2.3-1.6-2.4 1.6-2.3-1.6L9.7 22l-2.4-1.6L5 22z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+      <small>comprobante.jpg</small>
+    </span>
+    <time>7:45 p. m.</time>
+  </div>
+  <p class="bubble out"><svg class="inline-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Pago verificado. Tu pedido ya está en cocina. Llega en 35 minutos.<time>7:45 p. m.</time></p>
+  <span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>
+</div>`;
+
+  const MOCK_FUND = `<div class="dash" data-mock role="img" aria-label="Plataforma del fondo de inversión inmobiliario: estado del fondo, 5 socios y actividad reciente">
+  <div class="dash-top" aria-hidden="true">
+    <span class="dash-name">Fondo inmobiliario</span>
+    <span class="avatars">
+      <i style="background:#047857"></i><i style="background:#374151"></i><i style="background:#1F2937"></i>
+      <span class="plus-chip">+2</span>
+    </span>
+  </div>
+  <div class="stats" aria-hidden="true">
+    <div class="stat"><p class="stat-label">Capital</p><span class="skel"></span></div>
+    <div class="stat"><p class="stat-label">Propiedades</p><span class="skel" style="width:48%"></span></div>
+    <div class="stat"><p class="stat-label">Socios</p><p class="stat-val">5</p></div>
+  </div>
+  <div class="chart" aria-hidden="true">
+    <span class="bar" style="height:58%"></span>
+    <span class="bar" style="height:80%"></span>
+    <span class="bar" style="height:46%"></span>
+    <span class="bar" style="height:70%"></span>
+    <span class="bar" style="height:52%"></span>
+    <span class="bar" style="height:64%"></span>
+  </div>
+  <div class="chart-axis" aria-hidden="true"></div>
+  <div class="chart-labels" aria-hidden="true"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span></div>
+  <div class="act-row" aria-hidden="true"><span class="act-left"><i style="background:#10B981"></i>Operación registrada</span><span class="act-time">hace 2 h</span></div>
+  <div class="act-row" aria-hidden="true"><span class="act-left"><i style="background:#8B95A7"></i>Reporte generado</span><span class="act-time">hace 1 d</span></div>
+  <div class="act-row" aria-hidden="true"><span class="act-left"><i style="background:#374151"></i>Nuevo inmueble</span><span class="act-time">hace 3 d</span></div>
+</div>`;
+
+  const MOCK_MULTI = `<div class="dash dash-multi" data-mock role="img" aria-label="Plataforma del fondo de inversión: dos subfondos con datos aislados, 9 socios e importación de Excel">
+  <span class="iso-badge" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Datos aislados</span>
+  <div class="dash-top" aria-hidden="true">
+    <span class="fund-pill">Fondo de inversión<svg viewBox="0 0 24 24" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+    <span class="avatars">
+      <i style="background:#047857"></i><i style="background:#374151"></i><i style="background:#0E7490"></i><i style="background:#1F2937"></i><i style="background:#4B5563"></i>
+      <span class="plus-chip">+4</span>
+    </span>
+  </div>
+  <div class="seg" aria-hidden="true"><span class="on">Subfondo A</span><span>Subfondo B</span></div>
+  <table class="partner-table" aria-hidden="true">
+    <thead><tr><th>Socio</th><th>Participación</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>Socio 1</td><td><span class="skel"></span></td><td><span class="ok-pill">Al día</span></td></tr>
+      <tr><td>Socio 2</td><td><span class="skel"></span></td><td><span class="ok-pill">Al día</span></td></tr>
+      <tr><td>Socio 3</td><td><span class="skel"></span></td><td><span class="ok-pill">Al día</span></td></tr>
+      <tr><td>Socio 4</td><td><span class="skel"></span></td><td><span class="ok-pill">Al día</span></td></tr>
+    </tbody>
+  </table>
+  <div class="import-row" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+    <span>Importación de Excel completada</span>
+    <span class="act-time">hace 1 d</span>
+  </div>
+</div>`;
+
+  const MOCK_MAIL = `<div class="dash mail-mock" data-mock role="img" aria-label="Correo con el archivo de importaciones y, debajo, el análisis listo con referencia, descripción, marca y cantidad">
+  <div class="mail-row" aria-hidden="true">
+    <span class="mail-ico"><svg focusable="false"><use href="#i-mail"/></svg></span>
+    <span class="mail-meta">
+      <span class="mail-from">Cliente</span>
+      <span class="mail-subj">Archivo de importaciones y exportaciones</span>
+      <span class="mail-file"><svg focusable="false"><use href="#i-sheet"/></svg>importaciones.xlsx</span>
+    </span>
+    <span class="act-time">ahora</span>
+  </div>
+  <div class="extract-head" aria-hidden="true">
+    <span class="extract-title">Análisis listo</span>
+    <span class="ok-pill">Enviado</span>
+  </div>
+  <table class="partner-table parts-table" aria-hidden="true">
+    <thead><tr><th>Referencia</th><th>Descripción</th><th>Marca</th><th>Cantidad</th></tr></thead>
+    <tbody>
+      <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
+      <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
+      <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
+      <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
+      <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
+    </tbody>
+  </table>
+  <div class="import-row" aria-hidden="true">
+    <svg focusable="false"><use href="#i-mail"/></svg>
+    <span>Análisis enviado por correo</span>
+    <span class="act-time">ahora</span>
+  </div>
+</div>`;
+
   /* ---------------- case labels and lines (shared by home strip and /casos) ---------------- */
   const CASES = [
     { tab: 'Restaurante', cat: 'Restaurante · Bogotá', icon: 'i-msg', line: 'Pedidos por WhatsApp que se atienden solos.' },
@@ -128,25 +234,7 @@ ${CASES.map((c, i) => `            <button type="button" class="case-tab" role="
               <div class="stack-tags"><span>WhatsApp Business API</span><span>Claude AI</span><span>n8n</span><span>Supabase</span></div>
             </div>
             <div class="case-visual">
-              <div class="wa-mock" data-mock>
-                <div class="wa-head">
-                  <span class="wa-avatar" aria-hidden="true">R</span>
-                  <span><span class="wa-name">Restaurante</span><span class="wa-status">en línea</span></span>
-                </div>
-                <p class="bubble in">Buenas, quiero 2 bandejas paisas a domicilio<time>7:42 p. m.</time></p>
-                <p class="bubble out">Claro. 2 bandejas paisas $56.000 más $5.000 de domicilio. Total $61.000. ¿Te la enviamos a la dirección de siempre?<time>7:42 p. m.</time></p>
-                <p class="bubble in">Sí, la misma<time>7:43 p. m.</time></p>
-                <p class="bubble out">Perfecto. Puedes pagar por Nequi y me envías el comprobante.<time>7:43 p. m.</time></p>
-                <div class="bubble in">
-                  <span class="img-bubble" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M5 2h14v20l-2.3-1.6-2.4 1.6-2.3-1.6L9.7 22l-2.4-1.6L5 22z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
-                    <small>comprobante.jpg</small>
-                  </span>
-                  <time>7:45 p. m.</time>
-                </div>
-                <p class="bubble out"><svg class="inline-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Pago verificado. Tu pedido ya está en cocina. Llega en 35 minutos.<time>7:45 p. m.</time></p>
-                <span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>
-              </div>
+              ${MOCK_WA}
               <p class="caption">Recreación ilustrativa</p>
             </div>
 
@@ -164,33 +252,7 @@ ${CASES.map((c, i) => `            <button type="button" class="case-tab" role="
               </div>
               <div class="case-visual">
                 <div class="mock-slot">
-                  <div class="dash" data-mock role="img" aria-label="Plataforma del fondo de inversión inmobiliario: estado del fondo, 5 socios y actividad reciente">
-                    <div class="dash-top" aria-hidden="true">
-                      <span class="dash-name">Fondo inmobiliario</span>
-                      <span class="avatars">
-                        <i style="background:#047857"></i><i style="background:#374151"></i><i style="background:#1F2937"></i>
-                        <span class="plus-chip">+2</span>
-                      </span>
-                    </div>
-                    <div class="stats" aria-hidden="true">
-                      <div class="stat"><p class="stat-label">Capital</p><span class="skel"></span></div>
-                      <div class="stat"><p class="stat-label">Propiedades</p><span class="skel" style="width:48%"></span></div>
-                      <div class="stat"><p class="stat-label">Socios</p><p class="stat-val">5</p></div>
-                    </div>
-                    <div class="chart" aria-hidden="true">
-                      <span class="bar" style="height:58%"></span>
-                      <span class="bar" style="height:80%"></span>
-                      <span class="bar" style="height:46%"></span>
-                      <span class="bar" style="height:70%"></span>
-                      <span class="bar" style="height:52%"></span>
-                      <span class="bar" style="height:64%"></span>
-                    </div>
-                    <div class="chart-axis" aria-hidden="true"></div>
-                    <div class="chart-labels" aria-hidden="true"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span></div>
-                    <div class="act-row" aria-hidden="true"><span class="act-left"><i style="background:#10B981"></i>Operación registrada</span><span class="act-time">hace 2 h</span></div>
-                    <div class="act-row" aria-hidden="true"><span class="act-left"><i style="background:#8B95A7"></i>Reporte generado</span><span class="act-time">hace 1 d</span></div>
-                    <div class="act-row" aria-hidden="true"><span class="act-left"><i style="background:#374151"></i>Nuevo inmueble</span><span class="act-time">hace 3 d</span></div>
-                  </div>
+                  ${MOCK_FUND}
                 </div>
                 <p class="caption">Recreación ilustrativa</p>
               </div>
@@ -207,31 +269,7 @@ ${CASES.map((c, i) => `            <button type="button" class="case-tab" role="
               </div>
               <div class="case-visual">
                 <div class="mock-slot">
-                  <div class="dash dash-multi" data-mock role="img" aria-label="Plataforma del fondo de inversión: dos subfondos con datos aislados, 9 socios e importación de Excel">
-                    <span class="iso-badge" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Datos aislados</span>
-                    <div class="dash-top" aria-hidden="true">
-                      <span class="fund-pill">Fondo de inversión<svg viewBox="0 0 24 24" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
-                      <span class="avatars">
-                        <i style="background:#047857"></i><i style="background:#374151"></i><i style="background:#0E7490"></i><i style="background:#1F2937"></i><i style="background:#4B5563"></i>
-                        <span class="plus-chip">+4</span>
-                      </span>
-                    </div>
-                    <div class="seg" aria-hidden="true"><span class="on">Subfondo A</span><span>Subfondo B</span></div>
-                    <table class="partner-table" aria-hidden="true">
-                      <thead><tr><th>Socio</th><th>Participación</th><th>Estado</th></tr></thead>
-                      <tbody>
-                        <tr><td>Socio 1</td><td><span class="skel"></span></td><td><span class="ok-pill">Al día</span></td></tr>
-                        <tr><td>Socio 2</td><td><span class="skel"></span></td><td><span class="ok-pill">Al día</span></td></tr>
-                        <tr><td>Socio 3</td><td><span class="skel"></span></td><td><span class="ok-pill">Al día</span></td></tr>
-                        <tr><td>Socio 4</td><td><span class="skel"></span></td><td><span class="ok-pill">Al día</span></td></tr>
-                      </tbody>
-                    </table>
-                    <div class="import-row" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
-                      <span>Importación de Excel completada</span>
-                      <span class="act-time">hace 1 d</span>
-                    </div>
-                  </div>
+                  ${MOCK_MULTI}
                 </div>
                 <p class="caption">Recreación ilustrativa</p>
               </div>
@@ -249,36 +287,7 @@ ${CASES.map((c, i) => `            <button type="button" class="case-tab" role="
               <div class="stack-tags"><span>n8n</span><span>Correo</span><span>Excel</span></div>
             </div>
             <div class="case-visual">
-              <div class="dash mail-mock" data-mock role="img" aria-label="Correo con el archivo de importaciones y, debajo, el análisis listo con referencia, descripción, marca y cantidad">
-                <div class="mail-row" aria-hidden="true">
-                  <span class="mail-ico"><svg focusable="false"><use href="#i-mail"/></svg></span>
-                  <span class="mail-meta">
-                    <span class="mail-from">Cliente</span>
-                    <span class="mail-subj">Archivo de importaciones y exportaciones</span>
-                    <span class="mail-file"><svg focusable="false"><use href="#i-sheet"/></svg>importaciones.xlsx</span>
-                  </span>
-                  <span class="act-time">ahora</span>
-                </div>
-                <div class="extract-head" aria-hidden="true">
-                  <span class="extract-title">Análisis listo</span>
-                  <span class="ok-pill">Enviado</span>
-                </div>
-                <table class="partner-table parts-table" aria-hidden="true">
-                  <thead><tr><th>Referencia</th><th>Descripción</th><th>Marca</th><th>Cantidad</th></tr></thead>
-                  <tbody>
-                    <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
-                    <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
-                    <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
-                    <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
-                    <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
-                  </tbody>
-                </table>
-                <div class="import-row" aria-hidden="true">
-                  <svg focusable="false"><use href="#i-mail"/></svg>
-                  <span>Análisis enviado por correo</span>
-                  <span class="act-time">ahora</span>
-                </div>
-              </div>
+              ${MOCK_MAIL}
               <p class="caption">Recreación ilustrativa</p>
             </div>
           </div>
@@ -301,14 +310,33 @@ ${CASES.map((c, i) => `            <button type="button" class="case-tab" role="
     </section>
 `;
 
+  /* ---------------- home: routes, proof line, collage ---------------- */
+  const ROUTES = [
+    ['/asesoria#diagnostico', 'Diagnóstico', '¿No sabes por dónde empezar? Revisamos tu operación y te decimos qué vale la pena automatizar y cómo.'],
+    ['/soluciones', 'Implementación', '¿Ya sabes qué necesitas? Lo construimos, lo probamos con tus datos y te lo entregamos funcionando.'],
+    ['/asesoria#acompanamiento', 'Acompañamiento con IA', '¿Ya usas inteligencia artificial? Te ayudamos a usarla mejor en tu negocio.']
+  ];
+  const PROOF_LINE = 'Sistemas en producción, que sus dueños y equipos usan en su operación real.';
+  // Three existing mockups, scaled and overlapped. Decorative copy of /casos: hidden from assistive tech.
+  const collage = cls => `        <div class="collage-wrap ${cls} reveal">
+          <div class="collage" aria-hidden="true">
+            <div class="collage-stage">
+              <div class="collage-item c-fund">${MOCK_FUND}</div>
+              <div class="collage-item c-mail">${MOCK_MAIL}</div>
+              <div class="collage-item c-chat">${MOCK_WA.replace(/\s*<span class="typing"[^]*?<\/span>/, '')}</div>
+            </div>
+          </div>
+          <p class="caption">Recreaciones ilustrativas</p>
+        </div>`;
+
   /* =============================== INICIO =============================== */
   const inicio = {
     title: 'Automa | Automatización con IA para negocios en Colombia',
-    desc: 'Te ayudamos a decidir qué automatizar y construimos sistemas con inteligencia artificial que atienden clientes, toman pedidos, agendan y arman reportes. Cuatro sistemas entregados y operando.',
+    desc: 'Te ayudamos a decidir qué automatizar y construimos sistemas con inteligencia artificial que atienden clientes, toman pedidos, agendan y arman reportes. Proyectos entregados y operando.',
     ogTitle: 'Automa — Automatización con IA para negocios',
     ogDesc: 'Sistemas con inteligencia artificial que atienden clientes, toman pedidos, agendan y arman reportes.',
     // Old one-page anchors that now live on other pages (links already shared in outreach).
-    preHead: `  <script>(function(){var m={'#servicios':'/soluciones','#confianza':'/soluciones#confianza','#inversion':'/precios','#faq':'/precios#faq'};function go(){var t=m[location.hash];if(t)location.replace(t);}go();addEventListener('hashchange',go);})();</script>
+    preHead: `  <script>(function(){var m={'#servicios':'/soluciones','#confianza':'/soluciones#confianza','#inversion':'/precios','#proceso':'/soluciones#proceso','#faq':'/precios#faq'};function go(){var t=m[location.hash];if(t)location.replace(t);}go();addEventListener('hashchange',go);})();</script>
 `,
     main: `  <main id="main">
 
@@ -326,7 +354,7 @@ ${CASES.map((c, i) => `            <button type="button" class="case-tab" role="
             ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHero" data-wa-inline')}
           </div>
           <ul class="assure">
-            <li>${chk}4 sistemas entregados y operando</li>
+            <li>${chk}Proyectos entregados y operando</li>
             <li>${chk}Primera conversación sin costo</li>
             <li>${chk}Lo ves funcionando antes de pagar el saldo</li>
           </ul>
@@ -391,7 +419,7 @@ ${CASES.map((c, i) => `            <button type="button" class="case-tab" role="
     </section>
 
     <!-- ============================================================
-         TRES CAMINOS
+         TRES CAMINOS — typographic rows, no icons
     ============================================================ -->
     <section id="caminos">
       <div class="container">
@@ -400,83 +428,43 @@ ${CASES.map((c, i) => `            <button type="button" class="case-tab" role="
           <h2>Tres caminos. <em class="accent wraps">Tú eliges por dónde empezar.</em></h2>
         </div>
 
-        <div class="paths">
-          <article class="path reveal">${tile('i-search')}<h3>Diagnóstico</h3><p class="body">¿No sabes por dónde empezar? Revisamos tu operación y te decimos qué vale la pena automatizar y cómo.</p>${link('/asesoria#diagnostico', 'Conoce el diagnóstico')}</article>
-          <article class="path reveal">${tile('i-step3')}<h3>Implementación</h3><p class="body">¿Ya sabes qué necesitas? Lo construimos, lo probamos con tus datos y te lo entregamos funcionando.</p>${link('/soluciones', 'Ver qué construimos')}</article>
-          <article class="path reveal">${tile('i-sparkles')}<h3>Acompañamiento con IA</h3><p class="body">¿Ya usas inteligencia artificial? Te ayudamos a usarla mejor en tu negocio.</p>${link('/asesoria#acompanamiento', 'Conoce el acompañamiento')}</article>
+        <div class="routes">
+${ROUTES.map(([href, t, line]) => `          <a class="route reveal" href="${href}"><span class="route-title">${t}</span><span class="route-line">${line}</span><span class="route-arrow" aria-hidden="true">${arrow}</span></a>`).join('\n')}
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         PRUEBA CORTA — dark band on desktop, light below 1024px
+         PRUEBA — light, copy left, collage of the mockups right
     ============================================================ -->
-    <section id="casos" class="band-wrap">
-      <div class="band">
-        <div class="band-glow" aria-hidden="true" style="top:-320px;right:-240px"></div>
-        <div class="container">
-          <div class="section-head casos-head reveal">
-            <p class="eyebrow">Proyectos entregados</p>
-            <h2>4 sistemas entregados. <em class="accent">Operando hoy.</em></h2>
-            <p class="lead">No son demos ni pilotos. Son proyectos cerrados, entregados a sus clientes y funcionando en producción.</p>
-          </div>
-
-          <ul class="proof-grid">
-${CASES.map(c => `            <li class="proof-item reveal">${tile(c.icon)}<p class="case-cat">${c.cat}</p><p class="body">${c.line}</p></li>`).join('\n')}
-          </ul>
-
-          <div class="proof-foot reveal">
-            ${link('/casos', 'Ver los casos')}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         CÓMO TRABAJAMOS — resumen
-    ============================================================ -->
-    <section id="proceso">
-      <div class="container">
-        <div class="section-head split reveal">
-          <div class="head-left">
-            <p class="eyebrow">Cómo trabajamos</p>
-            <h2>Cuatro pasos. <em class="accent">Cero sorpresas.</em></h2>
-          </div>
-          <p class="lead">Sabes qué pasa en cada etapa, cuánto cuesta y cuándo termina.</p>
-        </div>
-
-        <ol class="steps steps-compact">
-${STEPS4.map(([i, num, t]) => `          <li class="step reveal">${tile(i)}<span class="step-num" aria-hidden="true">${num}</span><div><h3>${t}</h3></div></li>`).join('\n')}
-        </ol>
-
-        <div class="proc-foot reveal">
-          ${link('/soluciones#proceso', 'Ver cómo trabajamos')}
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         FUNDADOR — breve
-    ============================================================ -->
-    <section id="nosotros" class="soft">
+    <section id="casos" class="soft proof">
       <div class="container grid12">
-        <div class="brief-left reveal">
-          <p class="eyebrow">Quién está detrás</p>
-          <h2>Detrás de cada sistema hay <em class="accent">una persona.</em></h2>
+        <div class="proof-copy reveal">
+          <p class="eyebrow">Proyectos entregados</p>
+          <h2>Algunos de los proyectos <em class="accent wraps">que hemos entregado.</em></h2>
+          <p class="lead">${PROOF_LINE}</p>
+          ${link('/casos', 'Ver los proyectos')}
         </div>
-        <div class="brief-right reveal">
-          <div class="founder-id">
-            ${avatar}
-            <div>
-              <h3>Juan Campo</h3>
-              <p class="small">Fundador · Ingeniero Industrial · MSc Marketing</p>
-            </div>
+${collage('proof-visual')}
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FUNDADOR — quiet strip
+    ============================================================ -->
+    <section id="nosotros" class="founder-strip">
+      <div class="container">
+        <div class="strip reveal">
+          ${avatar}
+          <div class="strip-text">
+            <p class="strip-name">Juan Campo</p>
+            <p class="body">Ingeniero Industrial de la Javeriana, MSc en Marketing de ESIC. Pasó por Omnicom Media Group y Mars Inc.</p>
           </div>
-          <p class="body">Ingeniero Industrial de la Javeriana, MSc en Marketing de ESIC. Pasó por Omnicom Media Group y Mars Inc.</p>
-          ${link('/nosotros', 'Conoce a quien está detrás')}
+          ${link('/nosotros', 'Conoce a Juan')}
         </div>
       </div>
     </section>
+
 
 ${contactBand()}
   </main>

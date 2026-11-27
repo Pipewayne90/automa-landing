@@ -1045,3 +1045,73 @@ footer { padding: 96px 0 40px; }
   .faq-center .faq-head { margin-bottom: 32px; }
   footer { padding-top: 72px; }
 }
+
+/* ---------- Home · Tres caminos: full-width typographic rows ---------- */
+.routes { border-top: 1px solid var(--line); margin-inline: -24px; }
+.routes .route { margin-inline: 0; }
+.route { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) 48px; align-items: center; column-gap: 40px; padding: 36px 24px; margin-inline: -24px; border-bottom: 1px solid var(--line); border-radius: 0; transition: background .25s var(--ease); }
+.route-title { font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.05; letter-spacing: -0.015em; color: var(--ink); }
+.route-line { font-size: 1.0625rem; line-height: 1.6; color: var(--muted); max-width: 34em; text-wrap: pretty; }
+.route-arrow { justify-self: end; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--ink); transition: background .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease), transform .25s var(--ease); }
+.route-arrow svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.route:hover, .route:focus-visible { background: var(--bg-soft); }
+.route:hover .route-arrow, .route:focus-visible .route-arrow { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; transform: translateX(4px); }
+.route:active { background: var(--accent-tint); }
+.route:focus-visible { outline-offset: -2px; border-radius: 12px; }
+
+/* ---------- Collage of mockups (home proof, /casos header) ---------- */
+.collage-wrap { --k: 1; }
+.collage { position: relative; width: calc(534px * var(--k)); height: calc(480px * var(--k)); margin-left: auto; }
+.collage-stage { position: absolute; left: 0; top: 0; width: 534px; height: 480px; transform: scale(var(--k)); transform-origin: 0 0; }
+.collage-item { position: absolute; transform-origin: 0 0; }
+.collage .wa-mock, .collage .dash { box-shadow: 0 2px 6px rgba(11,18,32,.08), 0 24px 56px rgba(11,18,32,.22); }
+.c-fund { left: 0; top: 72px; width: 400px; transform: scale(.7); z-index: 1; }
+.c-mail { left: 248px; top: 176px; width: 420px; transform: scale(.68); z-index: 2; }
+.c-chat { left: 178px; top: 0; width: 320px; transform: scale(.58); z-index: 3; }
+.collage-wrap .caption { text-align: right; margin-top: 12px; }
+
+/* ---------- Home · Prueba (light) ---------- */
+section#casos.proof { padding: var(--pad) 0; }
+.proof-copy { grid-column: 1 / 6; align-self: center; }
+.proof-copy .lead { margin-top: 24px; }
+.proof-copy .link { margin-top: 24px; }
+.proof-visual { grid-column: 7 / 13; }
+
+/* ---------- Home · Fundador: quiet strip ---------- */
+section.founder-strip { padding: 88px 0; }
+.strip { display: flex; align-items: center; gap: 28px; padding: 32px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.strip .avatar { --avatar-size: 72px; box-shadow: 0 0 0 1px var(--line); }
+.strip-text { flex: 1 1 auto; min-width: 0; }
+.strip-name { font-weight: 600; font-size: 1.0625rem; color: var(--ink); line-height: 1.4; }
+.strip-text .body { margin-top: 2px; }
+.strip .link { flex-shrink: 0; }
+
+@media (max-width: 1139px) {
+  .collage-wrap { --k: .88; }
+}
+@media (max-width: 1023px) {
+  .proof-copy, .proof-visual { grid-column: 1 / -1; }
+  .proof-visual { margin-top: 48px; }
+  .collage-wrap { --k: .9; }
+  .collage { margin-inline: auto; }
+  .collage-wrap .caption { text-align: center; }
+  .route { grid-template-columns: minmax(0, 1fr) 44px; row-gap: 8px; padding: 28px 24px; }
+  .route-title { grid-column: 1; }
+  .route-line { grid-column: 1; grid-row: 2; }
+  .route-arrow { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 767px) {
+  .collage-wrap { --k: .59; }
+  .proof-visual { margin-top: 40px; }
+  .routes { margin-inline: 0; }
+  .route { padding: 24px 0; column-gap: 16px; }
+  .route-title { font-size: 2rem; }
+  .route-line { font-size: 1rem; }
+  section.founder-strip { padding: 56px 0; }
+  .strip { flex-wrap: wrap; align-items: flex-start; gap: 16px 20px; padding: 28px 0; }
+  .strip-text { flex-basis: calc(100% - 92px); }
+  .strip .link { margin-left: 92px; margin-top: -8px; }
+}
+@media (min-width: 400px) and (max-width: 767px) {
+  .collage-wrap { --k: .66; }
+}
