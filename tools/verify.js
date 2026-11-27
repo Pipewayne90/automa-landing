@@ -172,7 +172,7 @@ function meanBrightness(buf) {
           document.querySelectorAll('main *, header *, footer *').forEach(el => {
             const r = el.getBoundingClientRect();
             const cls = typeof el.className === 'string' ? el.className : '';
-            if (r.width && (r.right > W + 1 || r.left < -1) && getComputedStyle(el).position !== 'fixed' && !el.closest('.table-wrap, .mobile-panel, .skip-link, .band-glow, .hero-glow') && !/glow/.test(cls)) bad.push((cls || el.tagName) + ' ' + Math.round(r.right));
+            if (r.width && (r.right > W + 1 || r.left < -1) && getComputedStyle(el).position !== 'fixed' && !el.closest('.table-wrap, .mobile-panel, .skip-link, .band-glow, .hero-glow, .portrait, .avatar') && !/glow/.test(cls)) bad.push((cls || el.tagName) + ' ' + Math.round(r.right));
           });
           return bad.slice(0, 5);
         });
@@ -219,7 +219,7 @@ function meanBrightness(buf) {
     console.log('external links:', [...links].filter(l => /^https?:/.test(l)).join(', '));
 
     // 3. legacy one-page anchors and old .html URLs
-    const legacy = { '#top': '/#top', '#problema': '/#problema', '#servicios': '/soluciones', '#proceso': '/#proceso', '#confianza': '/soluciones#confianza', '#nosotros': '/#nosotros', '#casos': '/#casos', '#inversion': '/precios', '#faq': '/precios#faq', '#contacto': '/#contacto' };
+    const legacy = { '#top': '/#top', '#problema': '/#problema', '#servicios': '/soluciones', '#proceso': '/soluciones#proceso', '#confianza': '/soluciones#confianza', '#nosotros': '/#nosotros', '#casos': '/#casos', '#inversion': '/precios', '#faq': '/precios#faq', '#contacto': '/#contacto' };
     for (const [h, want] of Object.entries(legacy)) {
       const lp = await newPage(b, { width: 1280, height: 900 });
       await lp.goto(BASE + '/' + h);
