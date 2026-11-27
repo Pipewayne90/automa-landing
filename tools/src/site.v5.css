@@ -202,3 +202,10 @@ h2.stage-title { font-size: clamp(2rem, 3vw, 2.5rem); line-height: 1.08; max-wid
   .case-list.is-resizing { overflow: hidden; transition: height .25s var(--ease); }
   .casos-top { margin-bottom: 32px; }
 }
+
+/* ---------- Precios · quiet hint under the columns ---------- */
+.plans-hint { margin-top: 40px; text-align: center; color: var(--ink-2); max-width: none; }
+.plans-hint a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-left: 4px; font-weight: 500; color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+.plans-hint a:hover { color: var(--accent-strong); }
+.plans-hint svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.plans-hint + .plans-note { margin-top: 32px; }

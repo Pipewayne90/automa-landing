@@ -694,6 +694,8 @@ ${nextStep('Sabes cuánto cuesta <em class="accent">antes de empezar.</em>', '/p
           </article>
         </div>
 
+        <p class="plans-hint reveal">¿No sabes cuál necesitas? <a href="/asesoria">Empieza por el diagnóstico${arrow}</a></p>
+
         <div class="plans-note reveal">
           <p class="small">El valor final depende de la complejidad del proceso, del uso de inteligencia artificial y de cuántas herramientas hay que conectar. La pauta se cotiza aparte; el presupuesto publicitario lo pagas directamente a Meta o Google.</p>
           <a class="btn btn-primary" id="ctaPricing" data-wa-inline="bar" href="https://wa.me/573178878200" ${ext}>
