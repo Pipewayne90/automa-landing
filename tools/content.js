@@ -1,5 +1,8 @@
 // Page content for site-v2. Moved blocks are copied verbatim from the
 // one-page index (main @ f0c0254); new blocks use only approved copy.
+// Contact email: one constant, used by the footer, Contacto, Nosotros, JSON-LD and the legal pages.
+const EMAIL = 'flowautomainfo@gmail.com';
+
 module.exports = ({ waBtn, link, arrow, ext, contactBand, faqBlock, closing }) => {
   const chk = '<svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>';
   const tile = id => `<span class="tile" aria-hidden="true"><svg><use href="#${id}"/></svg></span>`;
@@ -438,7 +441,7 @@ ${contactBand()}
         legalName: 'C&L RDM SAS',
         taxID: '901713525',
         url: 'https://www.flowautoma.com/',
-        email: 'flowautomainfo@gmail.com',
+        email: EMAIL,
         telephone: '+573178878200',
         foundingDate: '2026',
         address: { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' },
@@ -741,7 +744,7 @@ ${TRACK.map(([what, where]) => `          <li><p class="tl-what">${what}</p><p c
           <div class="direct-row">
             ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' data-wa-inline')}
             <a class="link" href="https://www.linkedin.com/in/juancampoher/" ${ext}>LinkedIn${arrow}</a>
-            <a class="link" href="mailto:flowautomainfo@gmail.com">flowautomainfo@gmail.com${arrow}</a>
+            <a class="link" href="mailto:${EMAIL}">${EMAIL}${arrow}</a>
           </div>
         </div>
       </div>
@@ -778,3 +781,4 @@ ${TRACK.map(([what, where]) => `          <li><p class="tl-what">${what}</p><p c
 
   return { inicio, asesoria, soluciones, casos, precios, nosotros, notFound };
 };
+module.exports.EMAIL = EMAIL;

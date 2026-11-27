@@ -62,6 +62,7 @@ ${NAV.map(([h, t]) => `      <a class="m-link" href="${h}"${curM(h, active)}>${t
 `;
 
 const ext = 'target="_blank" rel="noopener noreferrer"';
+const { EMAIL } = require('./content.js');
 const FOOTER = `  <!-- ============================================================
        FOOTER (shared: byte-identical on every page)
   ============================================================ -->
@@ -88,7 +89,7 @@ const FOOTER = `  <!-- =========================================================
         <div class="footer-contact">
           <p class="footer-h">Contacto</p>
           <div class="footer-links">
-            <a href="mailto:flowautomainfo@gmail.com">flowautomainfo@gmail.com</a>
+            <a href="mailto:${EMAIL}">${EMAIL}</a>
             <a class="js-wa" href="https://wa.me/573178878200" ${ext} aria-label="Escríbenos por WhatsApp al +57 317 887 8200">+57 317 887 8200</a>
           </div>
           <p class="footer-h">Síguenos</p>
@@ -239,7 +240,7 @@ function contactBand(lead) {
             </a>
 
             <div class="contact-secondary">
-              <a href="mailto:flowautomainfo@gmail.com"><svg aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>flowautomainfo@gmail.com</a>
+              <a href="mailto:${EMAIL}"><svg aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>${EMAIL}</a>
               <a class="js-wa" href="https://wa.me/573178878200" ${ext} aria-label="Escríbenos por WhatsApp al +57 317 887 8200"><svg aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>+57 317 887 8200</a>
             </div>
           </div>
@@ -249,7 +250,7 @@ function contactBand(lead) {
 `;
 }
 
-function faqBlock(qa, soft) {
+function faqBlock(qa, soft, title) {
   const items = qa.map(([q, aHtml], i) => {
     const k = i + 1, open = i === 0;
     return `          <div class="faq-item${open ? ' open' : ''}">
@@ -270,7 +271,7 @@ function faqBlock(qa, soft) {
         <div class="faq-center">
           <div class="faq-head reveal">
             <p class="eyebrow">Preguntas frecuentes</p>
-            <h2>Lo que siempre <em class="accent">nos preguntan.</em></h2>
+            <h2>${title || 'Lo que siempre <em class="accent">nos preguntan.</em>'}</h2>
             <p class="lead">Si tu duda no está aquí, escríbenos por WhatsApp.</p>
           </div>
 
@@ -327,6 +328,7 @@ function legal(file) {
   if (wrapStart < 0 || wrapEnd < 0) throw new Error('legal markers missing in ' + file);
   const body = src.slice(wrapStart, wrapEnd).trimEnd().replace(/href="index\.html"/g, 'href="/"').replace(/href="(privacidad|terminos)\.html/g, 'href="/$1');
   const legalCss = read('legal.css');
+  const bodyMail = body.replace(/flowautomainfo@gmail[.]com/g, EMAIL);
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -359,7 +361,7 @@ ${legalCss}  </style>
   <!-- Icon sprite. Lucide icons (ISC License, lucide.dev) plus the WhatsApp mark. -->
 ${SPRITE}${header('')}
   <main id="main" class="ruled">
-${body}
+${bodyMail}
   </main>
 
 ${FOOTER}
