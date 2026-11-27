@@ -1427,3 +1427,15 @@ footer { padding: 72px 0 40px; }
   footer { padding-top: 56px; }
   .footer-top { flex-direction: column; gap: 4px; margin-bottom: 40px; }
 }
+
+/* ---------- Inicio · Contacto: who answers ---------- */
+.contact-founder { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 16px; margin: -16px auto 40px; }
+.contact-founder img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--dark-line), 0 0 0 4px rgba(255,255,255,.04); }
+.contact-founder p { font-size: 1rem; font-weight: 500; color: var(--on-dark); }
+.contact-founder .link { min-height: 44px; }
+@media (max-width: 767px) {
+  .contact-founder { display: grid; grid-template-columns: 48px auto; justify-content: center; column-gap: 14px; row-gap: 0; text-align: left; margin: -8px auto 32px; }
+  .contact-founder img { grid-row: 1 / span 2; }
+  .contact-founder .link { min-height: 36px; justify-self: start; }
+  .contact-founder p { font-size: .9375rem; }
+}

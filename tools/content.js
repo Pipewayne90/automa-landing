@@ -297,7 +297,7 @@ ${CASES.map(caseRow).join('\n\n')}
     ogTitle: 'Automa — Automatización con IA para negocios',
     ogDesc: 'Sistemas con inteligencia artificial que atienden clientes, toman pedidos y arman reportes.',
     // Old one-page anchors that now live on other pages (links already shared in outreach).
-    preHead: `  <script>(function(){var m={'#servicios':'/soluciones','#confianza':'/soluciones#confianza','#inversion':'/precios','#proceso':'/soluciones#proceso','#faq':'/precios#faq'};function go(){var t=m[location.hash];if(t)location.replace(t);}go();addEventListener('hashchange',go);})();</script>
+    preHead: `  <script>(function(){var m={'#servicios':'/soluciones','#confianza':'/soluciones#confianza','#inversion':'/precios','#nosotros':'/nosotros','#proceso':'/soluciones#proceso','#faq':'/precios#faq'};function go(){var t=m[location.hash];if(t)location.replace(t);}go();addEventListener('hashchange',go);})();</script>
 `,
     main: `  <main id="main">
 
@@ -314,9 +314,8 @@ ${CASES.map(caseRow).join('\n\n')}
           <div class="hero-ctas">
             ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHero" data-wa-inline')}
           </div>
-          <p class="trust"><img src="/avatar-juan-v1-224.jpg" alt="" width="28" height="28" decoding="async">Hablas directamente con Juan, el fundador.</p>
           <ul class="assure">
-            <li>${chk}Proyectos entregados y operando</li>
+            <li>${chk}Hablas directamente con el fundador</li>
             <li>${chk}Primera conversación sin costo</li>
             <li>${chk}Lo ves funcionando antes del pago final</li>
           </ul>
@@ -411,22 +410,6 @@ ${CASES.map((c, i) => `            <li><a href="/casos#case${i + 1}">${c.title}$
           ${link('/casos', 'Ver los proyectos')}
         </div>
 ${collage('proof-visual')}
-      </div>
-    </section>
-
-    <!-- ============================================================
-         FUNDADOR — quiet strip
-    ============================================================ -->
-    <section id="nosotros" class="founder-strip">
-      <div class="container">
-        <div class="strip reveal">
-          ${avatar}
-          <div class="strip-text">
-            <p class="strip-name">Juan Campo</p>
-            <p class="body">Une tres cosas que pocas veces van juntas: ingeniería de procesos, atracción de clientes y automatización con IA.</p>
-          </div>
-          ${link('/nosotros', 'Conoce a Juan')}
-        </div>
       </div>
     </section>
 

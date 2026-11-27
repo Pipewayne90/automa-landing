@@ -225,6 +225,12 @@ function contactBand(lead) {
             <h2>Cuéntanos qué te está <em class="accent">quitando tiempo.</em></h2>
             <p class="lead">${lead || 'En la misma conversación te decimos si lo podemos automatizar, cuánto cuesta y cómo lo haríamos. Sin formularios y sin compromiso.'}</p>
 
+            <div class="contact-founder">
+              <img src="/avatar-juan-v1-224.jpg" alt="" width="48" height="48" loading="lazy" decoding="async">
+              <p>Te responde Juan, el fundador.</p>
+              <a class="link" href="/nosotros">Conoce a Juan${arrow}</a>
+            </div>
+
             <p class="small chip-label" id="sectorLabel">¿En qué sector estás? (opcional)</p>
             <div class="chip-row" role="group" aria-labelledby="sectorLabel">
               <button type="button" class="chip js-chip" aria-pressed="false">Restaurante</button>

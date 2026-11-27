@@ -227,7 +227,7 @@ function meanBrightness(buf) {
     console.log('external links:', [...links].filter(l => /^https?:/.test(l)).join(', '));
 
     // 3. legacy one-page anchors and old .html URLs
-    const legacy = { '#top': '/#top', '#problema': '/#problema', '#servicios': '/soluciones', '#proceso': '/soluciones#proceso', '#confianza': '/soluciones#confianza', '#nosotros': '/#nosotros', '#casos': '/#casos', '#inversion': '/precios', '#faq': '/precios#faq', '#contacto': '/#contacto' };
+    const legacy = { '#top': '/#top', '#problema': '/#problema', '#servicios': '/soluciones', '#proceso': '/soluciones#proceso', '#confianza': '/soluciones#confianza', '#nosotros': '/nosotros', '#casos': '/#casos', '#inversion': '/precios', '#faq': '/precios#faq', '#contacto': '/#contacto' };
     for (const [h, want] of Object.entries(legacy)) {
       const lp = await newPage(b, { width: 1280, height: 900 });
       await lp.goto(BASE + '/' + h);
