@@ -571,7 +571,7 @@ ${closing('¿Quieres algo así <em class="accent">para tu negocio?</em>')}
 
   /* =============================== PRECIOS =============================== */
   const generalFaq = [
-    ['¿Esto sirve para un negocio pequeño como el mío?', 'Sí. Los cuatro sistemas que tenemos operando son de negocios pequeños y medianos: un restaurante, dos fondos de inversión con menos de diez socios cada uno y un distribuidor de repuestos diésel. Entre más manual sea tu operación, más sentido tiene.'],
+    ['¿Esto sirve para un negocio pequeño como el mío?', 'Sí. Los proyectos que tenemos operando son de negocios pequeños y medianos, como un restaurante, dos fondos de inversión y un distribuidor de repuestos. Entre más manual sea tu operación, más sentido tiene.'],
     ['¿Cuánto tarda tener el sistema funcionando?', 'Depende del alcance. Un sistema sencillo puede estar listo en pocos días. Un asistente de WhatsApp o una plataforma de gestión toma varias semanas. El plazo exacto queda escrito en la propuesta, antes de empezar.'],
     ['¿Necesito saber de tecnología para usarlo?', 'No. El sistema se entrega funcionando y con capacitación. Lo que necesitas cambiar seguido, como precios, horarios o mensajes, queda en herramientas que ya conoces.'],
     ['¿Qué pasa si la inteligencia artificial responde algo mal?', 'El sistema opera dentro de reglas que definimos contigo. Cuando algo sale de lo previsto, le pasa la conversación a una persona. Antes de entregarlo lo probamos con casos reales de tu negocio, y durante el mantenimiento lo seguimos ajustando.'],
@@ -586,27 +586,36 @@ ${closing('¿Quieres algo así <em class="accent">para tu negocio?</em>')}
     desc: 'Implementación desde $1.200.000 COP y mantenimiento desde $600.000 COP al mes, sin permanencia. La asesoría se cotiza según el tamaño de tu operación.',
     ogTitle: 'Automa — Precios de automatización con IA',
     faq: generalFaq,
-    main: `  <main id="main">
+    main: `  <main id="main" class="ruled">
 
     <!-- ============================================================
-         INVERSIÓN
+         INVERSIÓN — three open columns
     ============================================================ -->
     <section id="inversion" class="page-top">
       <div class="container">
-        <div class="section-head split reveal">
-          <div class="head-left">
-            <p class="eyebrow">Inversión</p>
-            <h1 class="h-section">Sabes cuánto cuesta <em class="accent">antes de empezar.</em></h1>
-          </div>
+        <div class="page-head reveal">
+          <p class="eyebrow">Inversión</p>
+          <h1 class="h-section">Sabes cuánto cuesta <em class="accent">antes de empezar.</em></h1>
           <p class="lead">Cada proyecto tiene dos partes: la implementación y el mantenimiento mensual. Estos son los puntos de partida.</p>
         </div>
 
-        <div class="price-grid">
-          <article class="price-card reveal">
-            <div class="price-head"><p class="price-name">Implementación</p></div>
-            <p class="price-row"><span class="small">desde</span><span class="price">$1.200.000</span></p>
-            <p class="small price-sub">COP · pago único</p>
-            <ul class="price-list">
+        <!-- Three text styles per column: label, serif figure, text. -->
+        <div class="plans">
+          <article class="plan reveal" id="plan-asesoria">
+            <div class="plan-head"><p class="plan-name">Asesoría</p></div>
+            <p class="plan-figure plan-figure--text">Se cotiza según el tamaño de tu operación</p>
+            <ul class="plan-list">
+              <li>${chk}Diagnóstico</li>
+              <li>${chk}Acompañamiento con IA</li>
+            </ul>
+            <a class="plan-link" href="/asesoria">Conoce la asesoría${arrow}</a>
+          </article>
+
+          <article class="plan reveal">
+            <div class="plan-head"><p class="plan-name">Implementación</p></div>
+            <p class="plan-figure"><span class="plan-text">desde</span> $1.200.000</p>
+            <p class="plan-text">COP · pago único</p>
+            <ul class="plan-list">
               <li>${chk}Análisis del proceso a automatizar</li>
               <li>${chk}Diseño y construcción del sistema</li>
               <li>${chk}Pruebas con datos reales de tu negocio</li>
@@ -615,13 +624,11 @@ ${closing('¿Quieres algo así <em class="accent">para tu negocio?</em>')}
             </ul>
           </article>
 
-          <span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
-
-          <article class="price-card featured reveal">
-            <div class="price-head"><p class="price-name">Mantenimiento</p><span class="pill">Recomendado</span></div>
-            <p class="price-row"><span class="small">desde</span><span class="price">$600.000</span></p>
-            <p class="small price-sub">COP al mes · sin permanencia</p>
-            <ul class="price-list">
+          <article class="plan plan--rec reveal">
+            <div class="plan-head"><p class="plan-name">Mantenimiento</p><span class="plan-name plan-rec">Recomendado</span></div>
+            <p class="plan-figure"><span class="plan-text">desde</span> $600.000</p>
+            <p class="plan-text">COP al mes · sin permanencia</p>
+            <ul class="plan-list">
               <li>${chk}Monitoreo del sistema en producción</li>
               <li>${chk}Corrección de fallas del sistema</li>
               <li>${chk}Ajustes menores cuando cambie tu operación</li>
@@ -631,23 +638,18 @@ ${closing('¿Quieres algo así <em class="accent">para tu negocio?</em>')}
           </article>
         </div>
 
-        <div class="price-foot grid12 reveal">
+        <div class="plans-note reveal">
           <p class="small">El valor final depende de la complejidad del proceso, del uso de inteligencia artificial y de cuántas herramientas hay que conectar. La pauta se cotiza aparte; el presupuesto publicitario lo pagas directamente a Meta o Google.</p>
           <a class="btn btn-primary" id="ctaPricing" data-wa-inline="bar" href="https://wa.me/573178878200" ${ext}>
             <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
             Preguntar por mi caso
           </a>
         </div>
-
-        <div class="sectors price-adv grid12 reveal">
-          <p class="eyebrow">Asesoría</p>
-          <p class="body">Se cotiza según el tamaño de tu operación. <a href="/asesoria">Conoce la asesoría</a></p>
-        </div>
       </div>
     </section>
 
 ${faqBlock(generalFaq, true)}
-${contactBand()}
+${closing('Cuéntanos qué te está <em class="accent">quitando tiempo.</em>')}
   </main>
 `
   };

@@ -125,27 +125,36 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" class="ruled">
 
     <!-- ============================================================
-         INVERSIÓN
+         INVERSIÓN — three open columns
     ============================================================ -->
     <section id="inversion" class="page-top">
       <div class="container">
-        <div class="section-head split reveal">
-          <div class="head-left">
-            <p class="eyebrow">Inversión</p>
-            <h1 class="h-section">Sabes cuánto cuesta <em class="accent">antes de empezar.</em></h1>
-          </div>
+        <div class="page-head reveal">
+          <p class="eyebrow">Inversión</p>
+          <h1 class="h-section">Sabes cuánto cuesta <em class="accent">antes de empezar.</em></h1>
           <p class="lead">Cada proyecto tiene dos partes: la implementación y el mantenimiento mensual. Estos son los puntos de partida.</p>
         </div>
 
-        <div class="price-grid">
-          <article class="price-card reveal">
-            <div class="price-head"><p class="price-name">Implementación</p></div>
-            <p class="price-row"><span class="small">desde</span><span class="price">$1.200.000</span></p>
-            <p class="small price-sub">COP · pago único</p>
-            <ul class="price-list">
+        <!-- Three text styles per column: label, serif figure, text. -->
+        <div class="plans">
+          <article class="plan reveal" id="plan-asesoria">
+            <div class="plan-head"><p class="plan-name">Asesoría</p></div>
+            <p class="plan-figure plan-figure--text">Se cotiza según el tamaño de tu operación</p>
+            <ul class="plan-list">
+              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Diagnóstico</li>
+              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Acompañamiento con IA</li>
+            </ul>
+            <a class="plan-link" href="/asesoria">Conoce la asesoría<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="plan reveal">
+            <div class="plan-head"><p class="plan-name">Implementación</p></div>
+            <p class="plan-figure"><span class="plan-text">desde</span> $1.200.000</p>
+            <p class="plan-text">COP · pago único</p>
+            <ul class="plan-list">
               <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Análisis del proceso a automatizar</li>
               <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Diseño y construcción del sistema</li>
               <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Pruebas con datos reales de tu negocio</li>
@@ -154,13 +163,11 @@
             </ul>
           </article>
 
-          <span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
-
-          <article class="price-card featured reveal">
-            <div class="price-head"><p class="price-name">Mantenimiento</p><span class="pill">Recomendado</span></div>
-            <p class="price-row"><span class="small">desde</span><span class="price">$600.000</span></p>
-            <p class="small price-sub">COP al mes · sin permanencia</p>
-            <ul class="price-list">
+          <article class="plan plan--rec reveal">
+            <div class="plan-head"><p class="plan-name">Mantenimiento</p><span class="plan-name plan-rec">Recomendado</span></div>
+            <p class="plan-figure"><span class="plan-text">desde</span> $600.000</p>
+            <p class="plan-text">COP al mes · sin permanencia</p>
+            <ul class="plan-list">
               <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Monitoreo del sistema en producción</li>
               <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Corrección de fallas del sistema</li>
               <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Ajustes menores cuando cambie tu operación</li>
@@ -170,17 +177,12 @@
           </article>
         </div>
 
-        <div class="price-foot grid12 reveal">
+        <div class="plans-note reveal">
           <p class="small">El valor final depende de la complejidad del proceso, del uso de inteligencia artificial y de cuántas herramientas hay que conectar. La pauta se cotiza aparte; el presupuesto publicitario lo pagas directamente a Meta o Google.</p>
           <a class="btn btn-primary" id="ctaPricing" data-wa-inline="bar" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">
             <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
             Preguntar por mi caso
           </a>
-        </div>
-
-        <div class="sectors price-adv grid12 reveal">
-          <p class="eyebrow">Asesoría</p>
-          <p class="body">Se cotiza según el tamaño de tu operación. <a href="/asesoria">Conoce la asesoría</a></p>
         </div>
       </div>
     </section>
@@ -204,7 +206,7 @@
               <span class="faq-toggle" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
             </button>
             <div class="faq-panel" id="fp1" role="region" aria-labelledby="fq1">
-              <div><p class="body">Sí. Los cuatro sistemas que tenemos operando son de negocios pequeños y medianos: un restaurante, dos fondos de inversión con menos de diez socios cada uno y un distribuidor de repuestos diésel. Entre más manual sea tu operación, más sentido tiene.</p></div>
+              <div><p class="body">Sí. Los proyectos que tenemos operando son de negocios pequeños y medianos, como un restaurante, dos fondos de inversión y un distribuidor de repuestos. Entre más manual sea tu operación, más sentido tiene.</p></div>
             </div>
           </div>
 
@@ -283,39 +285,16 @@
     </section>
 
     <!-- ============================================================
-         CONTACTO — DARK BAND
+         CIERRE — light strip
     ============================================================ -->
-    <section id="contacto" class="band-wrap">
-      <div class="band">
-        <div class="band-glow" aria-hidden="true" style="left:50%;top:-360px;margin-left:-360px"></div>
-        <div class="container">
-          <div class="contact-inner reveal">
-            <p class="eyebrow">Contacto</p>
-            <h2>Cuéntanos qué te está <em class="accent">quitando tiempo.</em></h2>
-            <p class="lead">En la misma conversación te decimos si lo podemos automatizar, cuánto cuesta y cuánto tarda. Sin formularios y sin compromiso.</p>
-
-            <p class="small chip-label" id="sectorLabel">¿En qué sector estás? (opcional)</p>
-            <div class="chip-row" role="group" aria-labelledby="sectorLabel">
-              <button type="button" class="chip js-chip" aria-pressed="false">Restaurante</button>
-              <button type="button" class="chip js-chip" aria-pressed="false">Salud y bienestar</button>
-              <button type="button" class="chip js-chip" aria-pressed="false">Fondo de inversión</button>
-              <button type="button" class="chip js-chip" aria-pressed="false">Ecommerce</button>
-              <button type="button" class="chip js-chip" aria-pressed="false">Servicios profesionales</button>
-              <button type="button" class="chip js-chip" aria-pressed="false">Inmobiliaria</button>
-              <button type="button" class="chip js-chip" aria-pressed="false">Concesionario</button>
-              <button type="button" class="chip js-chip" aria-pressed="false">Otro</button>
-            </div>
-
-            <a class="btn btn-on-dark" id="ctaContact" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">
+    <section class="closing">
+      <div class="container">
+        <div class="closing-inner reveal">
+          <p class="closing-line">Cuéntanos qué te está <em class="accent">quitando tiempo.</em></p>
+          <a class="btn btn-primary js-wa" data-wa-inline href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
               Escríbenos por WhatsApp
             </a>
-
-            <div class="contact-secondary">
-              <a href="mailto:flowautomainfo@gmail.com"><svg aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>flowautomainfo@gmail.com</a>
-              <a class="js-wa" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp al +57 317 887 8200"><svg aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>+57 317 887 8200</a>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -398,7 +377,7 @@
             "name": "¿Esto sirve para un negocio pequeño como el mío?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sí. Los cuatro sistemas que tenemos operando son de negocios pequeños y medianos: un restaurante, dos fondos de inversión con menos de diez socios cada uno y un distribuidor de repuestos diésel. Entre más manual sea tu operación, más sentido tiene."
+              "text": "Sí. Los proyectos que tenemos operando son de negocios pequeños y medianos, como un restaurante, dos fondos de inversión y un distribuidor de repuestos. Entre más manual sea tu operación, más sentido tiene."
             }
           },
           {

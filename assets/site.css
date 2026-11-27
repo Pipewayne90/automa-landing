@@ -1234,3 +1234,39 @@ h2.case-title { margin: 20px 0 16px; font-family: var(--font-sans); font-size: 1
   .mock-panel .wa-mock { zoom: 1; }
   h2.case-title { font-size: 1.375rem; margin: 16px 0 12px; }
 }
+
+/* ---------- Precios · three open columns (label, serif figure, text) ---------- */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.plan { display: flex; flex-direction: column; padding: 28px 28px 32px; border-top: 1px solid var(--slate-300); }
+.plan--rec { background: linear-gradient(180deg, var(--accent-tint), rgba(236,253,245,.35)); border-top: 2px solid var(--accent); border-radius: 0 0 var(--r-card) var(--r-card); }
+.plan-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 20px; }
+.plan-name { font-size: .75rem; font-weight: 600; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.plan-rec { color: var(--accent-strong); }
+.plan-figure { margin-top: 24px; font-family: var(--font-display); font-size: 3rem; line-height: 1.05; letter-spacing: -0.01em; color: var(--ink); }
+.plan-figure--text { font-size: 1.875rem; line-height: 1.15; max-width: 17ch; text-wrap: balance; }
+.plan-figure .plan-text { margin-right: 6px; }
+.plan-text, .plan-list li, .plan-link { font-family: var(--font-sans); font-size: .9375rem; line-height: 1.55; color: var(--ink-2); }
+.plan-figure + .plan-text { margin-top: 8px; }
+.plan-list { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+.plan-list li { display: flex; gap: 12px; align-items: flex-start; }
+.plan-list .ico-check { margin-top: 4px; }
+.plan--rec .plan-list { border-top-color: var(--accent-line); }
+.plan-link { margin-top: auto; padding-top: 24px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; text-decoration-thickness: 1.5px; align-self: flex-start; }
+.plan-link:hover { color: var(--accent-strong); }
+.plan-link svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.plans-note { max-width: 640px; margin: 64px auto 0; text-align: center; }
+.plans-note .small { margin-inline: auto; }
+.plans-note .btn { margin-top: 28px; }
+
+@media (max-width: 1023px) {
+  .plans { grid-template-columns: 1fr; max-width: 560px; gap: 16px; }
+  .plan-figure--text { max-width: none; }
+}
+@media (max-width: 767px) {
+  .plan { padding: 24px 0 28px; }
+  .plan--rec { padding: 24px 20px 28px; margin-inline: -20px; border-radius: 0; }
+  .plan-figure { font-size: 2.5rem; }
+  .plan-figure--text { font-size: 1.625rem; }
+  .plans-note { margin-top: 40px; }
+  .plans-note .btn { width: 100%; }
+}
