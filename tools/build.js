@@ -186,7 +186,7 @@ ${p.extraHead || ''}</head>
 
 function page(p) {
   return head(p) + `
-<body data-wa="${p.wa}">
+<body data-wa="${p.wa}"${p.bodyClass ? ` class="${p.bodyClass}"` : ''}>
   <!-- Icon sprite. Lucide icons (ISC License, lucide.dev) plus the WhatsApp mark. -->
 ${SPRITE}${header(p.active)}
 ${p.main}

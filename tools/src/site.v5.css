@@ -209,3 +209,34 @@ h2.stage-title { font-size: clamp(2rem, 3vw, 2.5rem); line-height: 1.08; max-wid
 .plans-hint a:hover { color: var(--accent-strong); }
 .plans-hint svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .plans-hint + .plans-note { margin-top: 32px; }
+
+/* ---------- Spacing: one padding per boundary ----------
+   Chapter tier lowered. A light section followed by another light section
+   drops its bottom padding, so the gap is set by the next section's tier
+   alone (never bottom + top stacked). The section before the dark band and
+   the last section keep theirs. */
+:root { --s-chapter: 128px; }
+@media (max-width: 1023px) { :root { --s-chapter: 104px; } }
+@media (max-width: 767px) { :root { --s-chapter: 88px; } }
+main > section:has(+ section:not(.band-wrap)),
+main > section#casos.casos-page:has(+ section) { padding-bottom: 0; }
+/* Sections that relied on the padding above them now carry their own. */
+section.about-quote { padding-top: var(--s-standard); }
+section.closing.direct { padding-top: var(--s-standard); }
+section.next-step { padding-top: var(--s-standard); }
+
+/* Nosotros ends with its own contact block: hide the footer's top row there
+   (body class only; the footer HTML stays identical on every page). */
+.no-footer-cta .footer-top { display: none; }
+
+/* ---------- Soluciones · panel crossfade without muddy overlaps ----------
+   Outgoing mockup fades out in 120ms; the incoming one waits those 120ms and
+   fades in over 220ms, so two mockups are never visible at once. */
+.jp-item { transition: opacity .12s ease-out, transform .12s ease-out; }
+.jp-item.is-on { transition: opacity .22s var(--ease) .12s, transform .22s var(--ease) .12s; }
+
+/* ---------- Casos · selected row clearly visible ---------- */
+.cases-on .ci-row[aria-selected="true"] { background: rgba(16,185,129,.06); }
+.cases-on .ci-row[aria-selected="true"] .ci-sector { color: var(--ink); }
+.cases-on .ci-row[aria-selected="true"] .ci-title { color: var(--ink); font-weight: 600; }
+.ci-row { transition: background .2s var(--ease); }
