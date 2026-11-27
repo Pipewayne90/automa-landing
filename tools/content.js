@@ -655,50 +655,97 @@ ${closing('Cuéntanos qué te está <em class="accent">quitando tiempo.</em>')}
   };
 
   /* =============================== NOSOTROS =============================== */
+  /* Founder photo: one constant. Until Foto_CV.jpg is replaced by a bust photo,
+     `crop` shows a head-and-shoulders window of the source (x, y, width in source
+     px; the frame is 4:5), below the banner text. With a proper bust photo set
+     `crop: null` (object-fit: cover) and raise `frame` to enlarge it. `frame` is
+     the display width in CSS px; keep it at or below the crop width so the photo
+     is never upscaled beyond the source. */
+  const PHOTO = { src: '/Foto_CV.jpg', width: 1224, height: 1848, frame: 320, crop: { x: 498, y: 346, w: 320 }, position: '50% 20%' };
+  const portrait = () => {
+    const c = PHOTO.crop, h = c ? c.w * 5 / 4 : 0;
+    const style = c
+      ? `width:${(PHOTO.width / c.w * 100).toFixed(3)}%;left:${(-c.x / c.w * 100).toFixed(3)}%;top:${(-c.y / h * 100).toFixed(3)}%`
+      : `object-position:${PHOTO.position}`;
+    return `<figure class="portrait${c ? ' portrait--crop' : ''}" style="--portrait-w:${PHOTO.frame}px">
+            <img src="${PHOTO.src}" alt="Juan Campo, fundador de Automa" width="${PHOTO.width}" height="${PHOTO.height}" loading="eager" decoding="async" style="${style}">
+          </figure>`;
+  };
+  const TRACK = [
+    ['Ingeniería Industrial', 'Javeriana'],
+    ['Máster en Marketing', 'ESIC Barcelona'],
+    ['Pauta digital', 'Omnicom Media Group'],
+    ['Ecommerce Europa', 'Mars Inc.'],
+    ['Fundador', 'Automa']
+  ];
+
   const nosotros = {
     title: 'Nosotros: Juan Campo, fundador | Automa',
     desc: 'Ingeniero Industrial de la Javeriana con MSc en Marketing de ESIC. Pasó por Omnicom Media Group y Mars Inc. antes de fundar Automa en Bogotá.',
     ogTitle: 'Automa — Quién está detrás',
-    main: `  <main id="main">
+    main: `  <main id="main" class="ruled">
 
     <!-- ============================================================
-         NOSOTROS
+         NOSOTROS — photo, name, role, bio
     ============================================================ -->
-    <section id="nosotros" class="page-top">
-      <div class="container grid12">
-        <div class="founder-left reveal">
+    <section id="perfil" class="page-top about">
+      <div class="container">
+        <div class="page-head reveal">
           <p class="eyebrow">Quién está detrás</p>
           <h1 class="h-section">Detrás de cada sistema hay <em class="accent">una persona.</em></h1>
-          <blockquote class="quote">
-            <p>«No construimos tecnología por construirla. Construimos sistemas que liberan tiempo real para personas reales.»</p>
-          </blockquote>
-          <p class="eyebrow track-label">Trayectoria</p>
-          <dl class="track">
-            <div><dt>Formación</dt><dd>Javeriana · ESIC</dd></div>
-            <div><dt>Pauta</dt><dd>Omnicom Media Group</dd></div>
-            <div><dt>Ecommerce</dt><dd>Mars Inc.</dd></div>
-          </dl>
         </div>
 
-        <div class="founder-right reveal">
-          <div class="founder-id">
-            ${avatar.replace('loading="lazy"', 'loading="eager"')}
-            <div>
-              <h2 class="h3">Juan Campo</h2>
-              <p class="small">Fundador · Ingeniero Industrial · MSc Marketing</p>
-            </div>
-          </div>
-          <div class="bio">
+        <div class="about-grid">
+          ${portrait()}
+          <div class="about-text reveal">
+            <h2 class="about-name">Juan Campo</h2>
+            <p class="about-role">Fundador · Ingeniero Industrial · MSc Marketing</p>
             <p class="body">Ingeniero Industrial de la Javeriana, con un Máster en Marketing de ESIC Business School, en Barcelona.</p>
             <p class="body">Gestioné pauta digital para Frito Lay, Gatorade y Kaiser Permanente en Omnicom Media Group. Después lideré las operaciones de ecommerce en Amazon para mercados europeos en Mars Inc.</p>
             <p class="body">Al volver a Colombia vi el mismo patrón en todos lados: gente muy capaz perdiendo sus mejores horas en tareas que no la necesitaban. Automa nació ahí.</p>
           </div>
-          <a class="link" href="https://www.linkedin.com/in/juancampoher/" ${ext}>Ver perfil en LinkedIn${arrow}</a>
         </div>
       </div>
     </section>
 
-${contactBand()}
+    <!-- ============================================================
+         CITA
+    ============================================================ -->
+    <section class="about-quote">
+      <div class="container">
+        <blockquote class="pull reveal">
+          <p>«No construimos tecnología por construirla. Construimos sistemas que liberan tiempo real para personas reales.»</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TRAYECTORIA — timeline, no dates
+    ============================================================ -->
+    <section class="about-track soft">
+      <div class="container">
+        <p class="eyebrow reveal">Trayectoria</p>
+        <ol class="timeline reveal">
+${TRACK.map(([what, where]) => `          <li><p class="tl-what">${what}</p><p class="tl-where">${where}</p></li>`).join('\n')}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         HABLEMOS DIRECTAMENTE — personal contact row
+    ============================================================ -->
+    <section class="closing direct">
+      <div class="container">
+        <div class="closing-inner reveal">
+          <p class="closing-line">Hablemos <em class="accent">directamente.</em></p>
+          <div class="direct-row">
+            ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' data-wa-inline')}
+            <a class="link" href="https://www.linkedin.com/in/juancampoher/" ${ext}>LinkedIn${arrow}</a>
+            <a class="link" href="mailto:flowautomainfo@gmail.com">flowautomainfo@gmail.com${arrow}</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 `
   };
