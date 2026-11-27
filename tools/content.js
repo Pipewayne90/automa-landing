@@ -729,14 +729,6 @@ ${nextStep('Conoce a quien <em class="accent">está detrás.</em>', '/nosotros')
             <img src="${PHOTO.src}" alt="Juan Campo, fundador de Automa" width="${PHOTO.width}" height="${PHOTO.height}" loading="eager" decoding="async" style="${style}">
           </figure>`;
   };
-  const TRACK = [
-    ['Ingeniería Industrial', 'Javeriana'],
-    ['Máster en Dirección de Marketing y Gestión Comercial', 'ESIC Barcelona'],
-    ['Pauta digital', 'Omnicom Media Group'],
-    ['Ecommerce Europa', 'Mars Inc.'],
-    ['Fundador', 'Automa']
-  ];
-
   const nosotros = {
     title: 'Nosotros: Juan Campo, fundador | Automa',
     desc: 'Ingeniero Industrial de la Javeriana con Máster en Dirección de Marketing y Gestión Comercial de ESIC. Pasó por Omnicom Media Group y Mars Inc. antes de fundar Automa en Bogotá.',
@@ -775,18 +767,6 @@ ${nextStep('Conoce a quien <em class="accent">está detrás.</em>', '/nosotros')
         <blockquote class="pull reveal">
           <p>«No construimos tecnología por construirla. Construimos sistemas que liberan tiempo real para personas reales.»</p>
         </blockquote>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         TRAYECTORIA — timeline, no dates
-    ============================================================ -->
-    <section class="about-track soft">
-      <div class="container">
-        <p class="eyebrow reveal">Trayectoria</p>
-        <ol class="timeline reveal">
-${TRACK.map(([what, where]) => `          <li><p class="tl-what">${what}</p><p class="tl-where">${where}</p></li>`).join('\n')}
-        </ol>
       </div>
     </section>
 
