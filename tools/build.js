@@ -9,7 +9,7 @@ const read = f => fs.readFileSync(path.join(SRC, f), 'utf8').replace(/\r\n/g, '\
 
 /* ---------------- assets ---------------- */
 fs.mkdirSync(path.join(REPO, 'assets'), { recursive: true });
-fs.writeFileSync(path.join(REPO, 'assets/site.css'), read('site.base.css') + read('site.add.css'));
+fs.writeFileSync(path.join(REPO, 'assets/site.css'), read('site.base.css') + read('site.add.css') + read('site.v3.css'));
 
 /* ---------------- sprite ---------------- */
 const NEW_ICONS = [
@@ -71,10 +71,7 @@ const FOOTER = `  <!-- =========================================================
         <div class="footer-brand">
           <p class="wordmark"><svg class="logo" viewBox="0 0 169.23 37.44" width="135.6" height="30" role="img" aria-label="Automa"><use href="#logo-automa"/></svg></p>
           <p class="small">Automatización con inteligencia artificial para negocios reales. Bogotá, Colombia.</p>
-          <a class="btn btn-outline js-wa" href="https://wa.me/573178878200" ${ext}>
-            <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
-            Escríbenos por WhatsApp
-          </a>
+          <a class="footer-wa js-wa" href="https://wa.me/573178878200" ${ext}>Escríbenos por WhatsApp</a>
         </div>
         <nav class="footer-nav" aria-label="Navegación del pie de página">
           <p class="footer-h">Navegación</p>
@@ -91,14 +88,14 @@ const FOOTER = `  <!-- =========================================================
         <div class="footer-contact">
           <p class="footer-h">Contacto</p>
           <div class="footer-links">
-            <a href="mailto:flowautomainfo@gmail.com"><svg aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>flowautomainfo@gmail.com</a>
-            <a class="js-wa" href="https://wa.me/573178878200" ${ext} aria-label="Escríbenos por WhatsApp al +57 317 887 8200"><svg aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>+57 317 887 8200</a>
+            <a href="mailto:flowautomainfo@gmail.com">flowautomainfo@gmail.com</a>
+            <a class="js-wa" href="https://wa.me/573178878200" ${ext} aria-label="Escríbenos por WhatsApp al +57 317 887 8200">+57 317 887 8200</a>
           </div>
           <p class="footer-h">Síguenos</p>
           <div class="footer-links">
-            <a href="https://www.linkedin.com/company/flowautoma/" ${ext}><svg aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg>LinkedIn de Automa</a>
-            <a href="https://www.linkedin.com/in/juancampoher/" ${ext}><svg aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg>LinkedIn de Juan Campo</a>
-            <a href="https://www.instagram.com/automaflow.col/" ${ext}><svg aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>Instagram</a>
+            <a href="https://www.linkedin.com/company/flowautoma/" ${ext}>LinkedIn de Automa</a>
+            <a href="https://www.linkedin.com/in/juancampoher/" ${ext}>LinkedIn de Juan Campo</a>
+            <a href="https://www.instagram.com/automaflow.col/" ${ext}>Instagram</a>
           </div>
         </div>
       </div>
@@ -211,7 +208,7 @@ const waBtn = (cls, label, attrs = '') => `<a class="btn ${cls} js-wa"${attrs} h
 const arrow = '<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>';
 const link = (href, text) => `<a class="link" href="${href}">${text}${arrow}</a>`;
 
-function contactBand(n, lead) {
+function contactBand(lead) {
   return `    <!-- ============================================================
          CONTACTO — DARK BAND
     ============================================================ -->
@@ -220,7 +217,7 @@ function contactBand(n, lead) {
         <div class="band-glow" aria-hidden="true" style="left:50%;top:-360px;margin-left:-360px"></div>
         <div class="container">
           <div class="contact-inner reveal">
-            <p class="eyebrow"><span class="n">${n}</span>Contacto</p>
+            <p class="eyebrow">Contacto</p>
             <h2>Cuéntanos qué te está <em class="accent">quitando tiempo.</em></h2>
             <p class="lead">${lead || 'En la misma conversación te decimos si lo podemos automatizar, cuánto cuesta y cuánto tarda. Sin formularios y sin compromiso.'}</p>
 
@@ -252,7 +249,7 @@ function contactBand(n, lead) {
 `;
 }
 
-function faqBlock(n, qa, soft) {
+function faqBlock(qa, soft) {
   const items = qa.map(([q, aHtml], i) => {
     const k = i + 1, open = i === 0;
     return `          <div class="faq-item${open ? ' open' : ''}">
@@ -266,18 +263,36 @@ function faqBlock(n, qa, soft) {
           </div>`;
   }).join('\n\n');
   return `    <!-- ============================================================
-         FAQ
+         FAQ — one centered column
     ============================================================ -->
     <section id="faq"${soft ? ' class="soft"' : ''}>
-      <div class="container grid12">
-        <div class="faq-head reveal">
-          <p class="eyebrow"><span class="n">${n}</span>Preguntas frecuentes</p>
-          <h2>Lo que siempre <em class="accent">nos preguntan.</em></h2>
-          <p class="lead">Si tu duda no está aquí, escríbenos por WhatsApp.</p>
-        </div>
+      <div class="container">
+        <div class="faq-center">
+          <div class="faq-head reveal">
+            <p class="eyebrow">Preguntas frecuentes</p>
+            <h2>Lo que siempre <em class="accent">nos preguntan.</em></h2>
+            <p class="lead">Si tu duda no está aquí, escríbenos por WhatsApp.</p>
+          </div>
 
-        <div class="faq-list" id="faqList">
+          <div class="faq-list" id="faqList">
 ${items}
+          </div>
+        </div>
+      </div>
+    </section>
+`;
+}
+
+/* Light closing strip: top hairline, one serif line, one WhatsApp button (page prefill). */
+function closing(line) {
+  return `    <!-- ============================================================
+         CIERRE — light strip
+    ============================================================ -->
+    <section class="closing">
+      <div class="container">
+        <div class="closing-inner reveal">
+          <p class="closing-line">${line}</p>
+          ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' data-wa-inline')}
         </div>
       </div>
     </section>
@@ -291,7 +306,7 @@ const faqLd = (path, qa) => ({
 const ld = graph => ({ '@context': 'https://schema.org', '@graph': graph });
 
 /* ---------------- content ---------------- */
-const C = require('./content.js')({ waBtn, link, arrow, ext, contactBand, faqBlock });
+const C = require('./content.js')({ waBtn, link, arrow, ext, contactBand, faqBlock, closing });
 
 const PAGES = [
   { file: 'index.html', path: '/', active: '/', wa: 'general', ...C.inicio },

@@ -13,7 +13,7 @@ module.exports = ({ waBtn, link, arrow, ext, contactBand, faqBlock }) => {
       <div class="container">
         <div class="section-head split reveal">
           <div class="head-left">
-            <p class="eyebrow"><span class="n">${n}</span>Qué construimos</p>
+            <p class="eyebrow">Qué construimos</p>
             <${h} class="h-section">Sistemas hechos sobre <em class="accent wraps">tu forma de trabajar.</em></${h}>
           </div>
           <p class="lead">Cada negocio pierde tiempo en un lugar distinto. Empezamos por encontrar el tuyo.</p>
@@ -50,7 +50,7 @@ module.exports = ({ waBtn, link, arrow, ext, contactBand, faqBlock }) => {
       <div class="container">
         <div class="section-head split reveal">
           <div class="head-left">
-            <p class="eyebrow"><span class="n">${n}</span>Cómo trabajamos</p>
+            <p class="eyebrow">Cómo trabajamos</p>
             <h2>Cuatro pasos. <em class="accent">Cero sorpresas.</em></h2>
           </div>
           <p class="lead">Sabes qué pasa en cada etapa, cuánto cuesta y cuándo termina. Y la IA trabaja con reglas que no se negocian.</p>
@@ -105,7 +105,7 @@ ${STEPS4.map(([i, num, t, b]) => `          <li class="step reveal">${tile(i)}<s
         <div class="container">
 
           <div class="section-head casos-head reveal">
-            <p class="eyebrow"><span class="n">01</span>Proyectos entregados</p>
+            <p class="eyebrow">Proyectos entregados</p>
             <h1 class="h-section">Cuatro sistemas entregados. <em class="accent">Operando hoy.</em></h1>
             <p class="lead">No son demos ni pilotos. Son proyectos cerrados, entregados a sus clientes y funcionando en producción.</p>
             <div class="hero-ctas head-cta">
@@ -356,7 +356,7 @@ ${CASES.map((c, i) => `            <button type="button" class="case-tab" role="
     ============================================================ -->
     <section id="problema" class="soft">
       <div class="container">
-        <p class="eyebrow reveal"><span class="n">01</span>El problema</p>
+        <p class="eyebrow reveal">El problema</p>
         <div class="grid12">
           <div class="problem-copy reveal">
             <h2>Tus mejores horas se van en tareas que <em class="accent">no te necesitan.</em></h2>
@@ -396,7 +396,7 @@ ${CASES.map((c, i) => `            <button type="button" class="case-tab" role="
     <section id="caminos">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow"><span class="n">02</span>Cómo podemos ayudarte</p>
+          <p class="eyebrow">Cómo podemos ayudarte</p>
           <h2>Tres caminos. <em class="accent wraps">Tú eliges por dónde empezar.</em></h2>
         </div>
 
@@ -416,7 +416,7 @@ ${CASES.map((c, i) => `            <button type="button" class="case-tab" role="
         <div class="band-glow" aria-hidden="true" style="top:-320px;right:-240px"></div>
         <div class="container">
           <div class="section-head casos-head reveal">
-            <p class="eyebrow"><span class="n">03</span>Proyectos entregados</p>
+            <p class="eyebrow">Proyectos entregados</p>
             <h2>4 sistemas entregados. <em class="accent">Operando hoy.</em></h2>
             <p class="lead">No son demos ni pilotos. Son proyectos cerrados, entregados a sus clientes y funcionando en producción.</p>
           </div>
@@ -439,7 +439,7 @@ ${CASES.map(c => `            <li class="proof-item reveal">${tile(c.icon)}<p cl
       <div class="container">
         <div class="section-head split reveal">
           <div class="head-left">
-            <p class="eyebrow"><span class="n">04</span>Cómo trabajamos</p>
+            <p class="eyebrow">Cómo trabajamos</p>
             <h2>Cuatro pasos. <em class="accent">Cero sorpresas.</em></h2>
           </div>
           <p class="lead">Sabes qué pasa en cada etapa, cuánto cuesta y cuándo termina.</p>
@@ -461,7 +461,7 @@ ${STEPS4.map(([i, num, t]) => `          <li class="step reveal">${tile(i)}<span
     <section id="nosotros" class="soft">
       <div class="container grid12">
         <div class="brief-left reveal">
-          <p class="eyebrow"><span class="n">05</span>Quién está detrás</p>
+          <p class="eyebrow">Quién está detrás</p>
           <h2>Detrás de cada sistema hay <em class="accent">una persona.</em></h2>
         </div>
         <div class="brief-right reveal">
@@ -478,7 +478,7 @@ ${STEPS4.map(([i, num, t]) => `          <li class="step reveal">${tile(i)}<span
       </div>
     </section>
 
-${contactBand('06')}
+${contactBand()}
   </main>
 `,
     jsonld: null
@@ -546,7 +546,7 @@ ${items.map(t => `              <li>${chk}${t}</li>`).join('\n')}
       <div class="container">
         <div class="section-head split reveal">
           <div class="head-left">
-            <p class="eyebrow"><span class="n">01</span>Asesoría</p>
+            <p class="eyebrow">Asesoría</p>
             <h1 class="h-section">Antes de construir, <em class="accent wraps">sabes qué vale la pena.</em></h1>
           </div>
           <div class="head-right">
@@ -590,7 +590,7 @@ ${advCard('acompanamiento', 'i-sparkles', 'Acompañamiento con IA', '¿Ya usas I
     <section id="proceso" class="soft">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow"><span class="n">02</span>Cómo funciona</p>
+          <p class="eyebrow">Cómo funciona</p>
           <h2>Tres pasos. <em class="accent wraps line">Sin compromiso de implementar.</em></h2>
         </div>
 
@@ -602,8 +602,8 @@ ${advCard('acompanamiento', 'i-sparkles', 'Acompañamiento con IA', '¿Ya usas I
       </div>
     </section>
 
-${faqBlock('03', advFaq, false)}
-${contactBand('04', 'La conversación inicial no tiene costo.')}
+${faqBlock(advFaq, false)}
+${contactBand('La conversación inicial no tiene costo.')}
   </main>
 `
   };
@@ -617,7 +617,7 @@ ${contactBand('04', 'La conversación inicial no tiene costo.')}
 
 ${SERVICIOS('01', 'h1')}
 ${PROCESO_FULL('02')}
-${contactBand('03')}
+${contactBand()}
   </main>
 `
   };
@@ -660,7 +660,7 @@ ${CASOS_PAGE}
       <div class="container">
         <div class="section-head split reveal">
           <div class="head-left">
-            <p class="eyebrow"><span class="n">01</span>Inversión</p>
+            <p class="eyebrow">Inversión</p>
             <h1 class="h-section">Sabes cuánto cuesta <em class="accent">antes de empezar.</em></h1>
           </div>
           <p class="lead">Cada proyecto tiene dos partes: la implementación y el mantenimiento mensual. Estos son los puntos de partida.</p>
@@ -711,8 +711,8 @@ ${CASOS_PAGE}
       </div>
     </section>
 
-${faqBlock('02', generalFaq, true)}
-${contactBand('03')}
+${faqBlock(generalFaq, true)}
+${contactBand()}
   </main>
 `
   };
@@ -730,7 +730,7 @@ ${contactBand('03')}
     <section id="nosotros" class="page-top">
       <div class="container grid12">
         <div class="founder-left reveal">
-          <p class="eyebrow"><span class="n">01</span>Quién está detrás</p>
+          <p class="eyebrow">Quién está detrás</p>
           <h1 class="h-section">Detrás de cada sistema hay <em class="accent">una persona.</em></h1>
           <blockquote class="quote">
             <p>«No construimos tecnología por construirla. Construimos sistemas que liberan tiempo real para personas reales.»</p>
@@ -761,7 +761,7 @@ ${contactBand('03')}
       </div>
     </section>
 
-${contactBand('02')}
+${contactBand()}
   </main>
 `
   };
