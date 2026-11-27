@@ -6,31 +6,48 @@ module.exports = ({ waBtn, link, arrow, ext, contactBand, faqBlock, closing }) =
 
   /* ======================= shared section bodies ======================= */
 
+  const FAMILIES = [
+    ['Atender', 'Que nadie quede sin respuesta.', [
+      ['Atención y ventas por WhatsApp', 'Responde preguntas, toma pedidos y agenda citas. A las once de la noche igual que a las diez de la mañana.'],
+      ['Agendamiento y recordatorios', 'Confirmaciones y recordatorios que salen solos. Menos citas perdidas, cero llamadas manuales.']
+    ]],
+    ['Organizar', 'Todo en un solo lugar.', [
+      ['Plataformas de gestión a la medida', 'La información de tu negocio en un solo lugar, al día y sin archivos sueltos.'],
+      ['Reportes automáticos', 'Los números que importan llegan a tu celular cada mañana, listos para decidir.']
+    ]],
+    ['Crecer', 'Que lleguen clientes y ninguno se pierda.', [
+      ['Seguimiento automático de clientes', 'Contacta a quien quedó sin respuesta en el momento correcto y registra cada interacción.'],
+      ['Campañas y automatización', 'Pauta en Meta y Google para atraer clientes, y un sistema que los califica y les hace seguimiento.']
+    ]]
+  ];
+
   const SERVICIOS = (n, h) => `    <!-- ============================================================
          SERVICIOS
     ============================================================ -->
     <section id="servicios" class="page-top">
       <div class="container">
-        <div class="section-head split reveal">
-          <div class="head-left">
-            <p class="eyebrow">Qué construimos</p>
-            <${h} class="h-section">Sistemas hechos sobre <em class="accent wraps">tu forma de trabajar.</em></${h}>
-          </div>
+        <div class="page-head reveal">
+          <p class="eyebrow">Qué construimos</p>
+          <${h} class="h-section">Sistemas hechos sobre <em class="accent wraps">tu forma de trabajar.</em></${h}>
           <p class="lead">Cada negocio pierde tiempo en un lugar distinto. Empezamos por encontrar el tuyo.</p>
+          ${link('/asesoria', '¿No sabes cuál necesitas? Conoce la asesoría')}
         </div>
 
-        <div class="svc-grid">
-          <article class="svc reveal">${tile('i-msg')}<h3>Atención y ventas por WhatsApp</h3><p class="body">Responde preguntas, toma pedidos y agenda citas. A las once de la noche igual que a las diez de la mañana.</p></article>
-          <article class="svc reveal">${tile('i-dash')}<h3>Plataformas de gestión a la medida</h3><p class="body">La información de tu negocio en un solo lugar, al día y sin archivos sueltos.</p></article>
-          <article class="svc reveal">${tile('i-user-check')}<h3>Seguimiento automático de clientes</h3><p class="body">Contacta a quien quedó sin respuesta en el momento correcto y registra cada interacción.</p></article>
-          <article class="svc reveal">${tile('i-cal')}<h3>Agendamiento y recordatorios</h3><p class="body">Confirmaciones y recordatorios que salen solos. Menos citas perdidas, cero llamadas manuales.</p></article>
-          <article class="svc reveal">${tile('i-chart')}<h3>Reportes automáticos</h3><p class="body">Los números que importan llegan a tu celular cada mañana, listos para decidir.</p></article>
-          <article class="svc reveal">${tile('i-mega')}<h3>Campañas y automatización</h3><p class="body">Pauta en Meta y Google para atraer clientes, y un sistema que los califica y les hace seguimiento.</p></article>
-        </div>
-
-        <div class="sectors grid12 reveal">
-          <p class="eyebrow">Ya operando en</p>
-          <p class="body">Restaurantes, fondos de inversión inmobiliaria y distribución de repuestos diésel. Podemos construir sistemas para salud y bienestar, ecommerce, servicios profesionales, inmobiliarias, concesionarios y educación.</p>
+        <!-- Three families, editorial two-column rows, no icons. -->
+        <div class="families">
+${FAMILIES.map(([label, title, items]) => `          <div class="family reveal">
+            <div class="family-head"><p class="eyebrow">${label}</p><h2 class="family-title">${title}</h2></div>
+            <div class="family-list">
+${items.map(([t, b]) => `              <div class="svc-row"><h3>${t}</h3><p class="body">${b}</p></div>`).join('\n')}
+            </div>
+          </div>`).join('\n')}
+          <div class="family family-foot reveal">
+            <div class="family-head"><p class="eyebrow">Ya operando en</p></div>
+            <div class="family-list">
+              <p class="body">Restaurantes, fondos de inversión inmobiliaria y distribución de repuestos diésel. Podemos construir sistemas para salud y bienestar, ecommerce, servicios profesionales, inmobiliarias, concesionarios y educación.</p>
+              ${link('/casos', 'Ver los proyectos')}
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -48,11 +65,9 @@ module.exports = ({ waBtn, link, arrow, ext, contactBand, faqBlock, closing }) =
     ============================================================ -->
     <section id="proceso" class="soft">
       <div class="container">
-        <div class="section-head split reveal">
-          <div class="head-left">
-            <p class="eyebrow">Cómo trabajamos</p>
-            <h2>Cuatro pasos. <em class="accent">Cero sorpresas.</em></h2>
-          </div>
+        <div class="section-head reveal">
+          <p class="eyebrow">Cómo trabajamos</p>
+          <h2>Cuatro pasos. <em class="accent">Cero sorpresas.</em></h2>
           <p class="lead">Sabes qué pasa en cada etapa, cuánto cuesta y cuándo termina. Y la IA trabaja con reglas que no se negocian.</p>
         </div>
 
@@ -60,19 +75,14 @@ module.exports = ({ waBtn, link, arrow, ext, contactBand, faqBlock, closing }) =
 ${STEPS4.map(([i, num, t, b]) => `          <li class="step reveal">${tile(i)}<span class="step-num" aria-hidden="true">${num}</span><div><h3>${t}</h3><p class="body">${b}</p></div></li>`).join('\n')}
         </ol>
 
-        <div class="rules-panel reveal" id="confianza">
-          <h3 class="panel-title">Reglas que no negociamos</h3>
-          <div class="rules">
-            <div class="rule">${tile('i-sliders')}<div><h3>Hace solo lo que acordamos</h3><p class="body">Trabaja dentro de las reglas de tu negocio: precios, horarios, tono y límites.</p></div></div>
-            <div class="rule">${tile('i-user')}<div><h3>Te pasa la conversación</h3><p class="body">Si una pregunta sale de lo previsto o necesita criterio, la atiende una persona de tu equipo.</p></div></div>
-            <div class="rule">${tile('i-lock')}<div><h3>Tus datos no se mezclan</h3><p class="body">Cada cliente opera en un entorno separado, conforme a la Ley 1581 de 2012.</p></div></div>
+        <!-- Text only: three columns with a top rule, no icons, no panel. -->
+        <div class="rules-open reveal" id="confianza">
+          <h3 class="rules-title">Reglas que no negociamos</h3>
+          <div class="rules-cols">
+            <div class="rule-col"><h4>Hace solo lo que acordamos</h4><p class="body">Trabaja dentro de las reglas de tu negocio: precios, horarios, tono y límites.</p></div>
+            <div class="rule-col"><h4>Te pasa la conversación</h4><p class="body">Si una pregunta sale de lo previsto o necesita criterio, la atiende una persona de tu equipo.</p></div>
+            <div class="rule-col"><h4>Tus datos no se mezclan</h4><p class="body">Cada cliente opera en un entorno separado, conforme a la Ley 1581 de 2012.</p></div>
           </div>
-        </div>
-
-        <div class="page-links link-row reveal">
-          ${link('/casos', 'Ver los casos entregados')}
-          ${link('/precios', 'Ver precios')}
-          ${link('/asesoria', '¿No sabes por dónde empezar? Conoce la asesoría')}
         </div>
       </div>
     </section>
@@ -592,11 +602,11 @@ ${closing('Cuéntanos qué te está <em class="accent">quitando tiempo.</em>')}
     title: 'Soluciones de automatización con IA | Automa',
     desc: 'Atención y ventas por WhatsApp, plataformas de gestión, seguimiento de clientes, agendamiento, reportes y campañas. Así trabajamos, en cuatro pasos.',
     ogTitle: 'Automa — Soluciones de automatización con IA',
-    main: `  <main id="main">
+    main: `  <main id="main" class="ruled">
 
 ${SERVICIOS('01', 'h1')}
 ${PROCESO_FULL('02')}
-${contactBand()}
+${closing('Cuéntanos qué te está <em class="accent">quitando tiempo.</em>')}
   </main>
 `
   };
