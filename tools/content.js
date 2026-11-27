@@ -108,6 +108,9 @@ ${STEPS4.map(([i, num, t, b]) => `          <li class="step reveal">${tile(i)}<s
             <p class="eyebrow"><span class="n">01</span>Proyectos entregados</p>
             <h1 class="h-section">Cuatro sistemas entregados. <em class="accent">Operando hoy.</em></h1>
             <p class="lead">No son demos ni pilotos. Son proyectos cerrados, entregados a sus clientes y funcionando en producción.</p>
+            <div class="hero-ctas head-cta">
+              ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHead" data-wa-inline')}
+            </div>
           </div>
 
           <!-- Below 1024px the four cases become tabs; on desktop the tablist is hidden. -->
@@ -546,7 +549,12 @@ ${items.map(t => `              <li>${chk}${t}</li>`).join('\n')}
             <p class="eyebrow"><span class="n">01</span>Asesoría</p>
             <h1 class="h-section">Antes de construir, <em class="accent wraps">sabes qué vale la pena.</em></h1>
           </div>
-          <p class="lead">No necesitas tener nada construido. Revisamos tu operación con calma y te decimos qué automatizar, cómo hacerlo y con qué herramientas, incluidas las opciones que puedes hacer por tu cuenta.</p>
+          <div class="head-right">
+            <p class="lead">No necesitas tener nada construido. Revisamos tu operación con calma y te decimos qué automatizar, cómo hacerlo y con qué herramientas, incluidas las opciones que puedes hacer por tu cuenta.</p>
+            <div class="hero-ctas head-cta">
+              ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHead" data-wa-inline')}
+            </div>
+          </div>
         </div>
 
         <div class="adv-grid">

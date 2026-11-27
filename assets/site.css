@@ -992,3 +992,11 @@ section:not(.soft) + #contacto { background: var(--bg); }
   .steps-compact:not(.steps-3) .step { column-gap: 12px; }
   .steps-compact:not(.steps-3) .step h3 { font-size: 1rem; }
 }
+
+/* Header WhatsApp CTA on /asesoria and /casos (keeps the mobile sticky bar hidden on the first screen) */
+.section-head .head-cta { margin-top: 28px; }
+.section-head.split .head-right { grid-column: 8 / 13; }
+.section-head.split .head-right .lead { margin-top: 0; }
+@media (max-width: 1023px) {
+  .section-head.split .head-right .lead { margin-top: 24px; }
+}
