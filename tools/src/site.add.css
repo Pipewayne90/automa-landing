@@ -84,11 +84,6 @@ section:not(.soft) .step:not(:last-child)::after { background: var(--bg); }
   .steps-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
   .steps-3 .step:nth-child(2)::before, .steps-3 .step:nth-child(2)::after { display: block; }
   /* Four case tabs: a 2×2 grid on phones, one row on tablets. */
-  #casos.tabs-on .case-tabs.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-}
-@media (min-width: 768px) and (max-width: 1023px) {
-  #casos.tabs-on .case-tabs.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 }
 @media (max-width: 767px) {
