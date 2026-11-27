@@ -354,16 +354,18 @@ ${FOOTER}
 `;
 }
 
+// Output is always LF, even when git checked tools/ out with CRLF.
+const lf = s => s.replace(/\r\n/g, '\n');
 const only = process.argv[2];
 for (const p of PAGES) {
   if (only && only !== p.file) continue;
-  fs.writeFileSync(path.join(REPO, p.file), page(p));
+  fs.writeFileSync(path.join(REPO, p.file), lf(page(p)));
   console.log('wrote', p.file);
 }
 if (!only || only === 'legal') {
   // Legal text lives in tools/src/legal/ (the original pages); only the shell is swapped.
   for (const f of ['privacidad.html', 'terminos.html']) {
-    fs.writeFileSync(path.join(REPO, f), legal(f));
+    fs.writeFileSync(path.join(REPO, f), lf(legal(f)));
     console.log('wrote', f);
   }
 }
