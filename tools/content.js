@@ -66,7 +66,7 @@ ${items.map(([t, b]) => `              <div class="svc-row"><h3>${t}</h3><p clas
   const PROCESO_FULL = n => `    <!-- ============================================================
          CÓMO TRABAJAMOS
     ============================================================ -->
-    <section id="proceso" class="soft">
+    <section id="proceso" class="soft tier-chapter">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Cómo trabajamos</p>
@@ -340,7 +340,7 @@ ${CASES.map(caseRow).join('\n\n')}
     <!-- ============================================================
          EL PROBLEMA
     ============================================================ -->
-    <section id="problema" class="soft">
+    <section id="problema" class="soft tier-chapter">
       <div class="container">
         <p class="eyebrow reveal">El problema</p>
         <div class="grid12">

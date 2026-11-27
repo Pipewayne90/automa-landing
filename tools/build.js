@@ -9,7 +9,7 @@ const read = f => fs.readFileSync(path.join(SRC, f), 'utf8').replace(/\r\n/g, '\
 
 /* ---------------- assets ---------------- */
 fs.mkdirSync(path.join(REPO, 'assets'), { recursive: true });
-fs.writeFileSync(path.join(REPO, 'assets/site.css'), read('site.base.css') + read('site.add.css') + read('site.v3.css'));
+fs.writeFileSync(path.join(REPO, 'assets/site.css'), read('site.base.css') + read('site.add.css') + read('site.v3.css') + read('site.v4.css'));
 
 /* ---------------- sprite ---------------- */
 const NEW_ICONS = [

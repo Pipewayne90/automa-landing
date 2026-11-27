@@ -1,0 +1,37 @@
+
+/* ============================================================
+   23 · SITE V4 — spacing system, refinements. Overrides above.
+   Three vertical tiers: chapter (major transitions), standard,
+   compact (strips and closings). One heading-to-content gap.
+============================================================ */
+:root {
+  --s-chapter: 160px; --s-standard: 120px; --s-compact: 80px;
+  --gap-head: 56px; --gap-eyebrow: 20px; --gap-intro: 24px;
+  --pad: var(--s-standard);
+}
+@media (max-width: 1023px) {
+  :root { --s-chapter: 128px; --s-standard: 96px; --s-compact: 64px; --gap-head: 48px; --pad: var(--s-standard); }
+}
+@media (max-width: 767px) {
+  :root { --s-chapter: 96px; --s-standard: 72px; --s-compact: 56px; --gap-head: 32px; --gap-eyebrow: 16px; --gap-intro: 20px; --pad: var(--s-standard); }
+}
+
+section.tier-chapter { padding-block: var(--s-chapter); }
+section.tier-compact { padding-block: var(--s-compact); }
+
+/* One rhythm for every section head: eyebrow → heading → intro → content. */
+.eyebrow { margin-bottom: var(--gap-eyebrow); }
+.section-head, .page-head, .about .page-head { margin-bottom: var(--gap-head); }
+.section-head .lead, .page-head .lead, .proof-copy .lead, .casos-intro .lead { margin-top: var(--gap-intro); }
+.faq-center .faq-head { margin-bottom: var(--gap-head); }
+
+/* Body measure. */
+.lead, .body { max-width: 62ch; }
+
+/* Tier assignments for sections styled by id or component. */
+section#casos.proof { padding-block: var(--s-chapter); }
+section.founder-strip { padding-block: var(--s-compact); }
+section.closing { padding: 0 0 var(--s-compact); }
+section.soft + section.closing { padding-top: var(--s-compact); }
+.closing-inner { padding-top: var(--s-compact); }
+.case-row + .case-row { margin-top: 84px; }
