@@ -600,19 +600,19 @@ ${closing('¿Quieres algo así <em class="accent">para tu negocio?</em>')}
 
   /* =============================== PRECIOS =============================== */
   const generalFaq = [
-    ['¿Esto sirve para un negocio pequeño como el mío?', 'Sí. Los proyectos que tenemos operando son de negocios pequeños y medianos, como un restaurante, dos fondos de inversión y un distribuidor de repuestos. Entre más manual sea tu operación, más sentido tiene.'],
-    ['¿Cuánto tarda tener el sistema funcionando?', 'Depende del alcance. Un sistema sencillo puede estar listo en pocos días. Un asistente de WhatsApp o una plataforma de gestión toma varias semanas. El plazo exacto queda escrito en la propuesta, antes de empezar.'],
+    ['¿Esto sirve para un negocio pequeño como el mío?', 'Sí. Los proyectos que tenemos operando son de negocios pequeños y medianos, como un restaurante, dos fondos de inversión y un distribuidor de repuestos. Cuanto más manual sea tu operación, más sentido tiene.'],
+    ['¿Cuánto tarda tener el sistema funcionando?', 'Depende del alcance. Un sistema sencillo puede estar listo en pocos días; un asistente de WhatsApp o una plataforma de gestión toma más. En la propuesta queda el plan por etapas y lo que necesitamos de tu parte en cada una.'],
     ['¿Necesito saber de tecnología para usarlo?', 'No. El sistema se entrega funcionando y con capacitación. Lo que necesitas cambiar seguido, como precios, horarios o mensajes, queda en herramientas que ya conoces.'],
     ['¿Qué pasa si la inteligencia artificial responde algo mal?', 'El sistema opera dentro de reglas que definimos contigo. Cuando algo sale de lo previsto, le pasa la conversación a una persona. Antes de entregarlo lo probamos con casos reales de tu negocio, y durante el mantenimiento lo seguimos ajustando.'],
     ['¿De quién es el sistema?', 'Si contratas solo la implementación, los desarrollos hechos para tu proyecto pasan a ser tuyos al completar el pago. Si contratas implementación con mantenimiento, recibes una licencia de uso mientras el contrato esté vigente. Todo está detallado en nuestros <a href="/terminos">Términos y Condiciones</a>.'],
     ['¿Qué pasa con los datos de mis clientes?', 'Cada cliente opera en un entorno separado y los datos no se mezclan. Actuamos como encargados del tratamiento y seguimos las instrucciones de tu negocio, conforme a la Ley 1581 de 2012. Consulta nuestra <a href="/privacidad">Política de Privacidad</a>.'],
     ['¿Trabajan con negocios fuera de Bogotá?', 'Sí. Todo el sistema funciona por WhatsApp y en la nube, así que no necesitamos estar en tu ciudad para construirlo ni para darle soporte. Hoy nuestros proyectos entregados son en Bogotá, y las reuniones y la implementación las hacemos a distancia para cualquier negocio en Colombia.'],
-    ['¿Y si al final no funciona como esperaba?', 'Ves el sistema funcionando antes de pagar el saldo. Si en la entrega no cumple lo que quedó escrito en la propuesta, lo ajustamos hasta que lo cumpla. Por eso cobramos la mitad al inicio y no el total.']
+    ['¿Y si al final no funciona como esperaba?', 'Ves el sistema funcionando antes del pago final. Si en la entrega no cumple lo que quedó escrito en la propuesta, lo ajustamos hasta que lo cumpla.']
   ];
 
   const precios = {
     title: 'Precios de automatización con IA | Automa',
-    desc: 'Implementación desde $1.200.000 COP y mantenimiento desde $600.000 COP al mes, sin permanencia. La asesoría se cotiza según el tamaño de tu operación.',
+    desc: 'Implementación desde $1.200.000 COP y mantenimiento desde $400.000 COP al mes, sin permanencia. La asesoría se cotiza según el tamaño de tu operación.',
     ogTitle: 'Automa — Precios de automatización con IA',
     faq: generalFaq,
     main: `  <main id="main" class="ruled">
@@ -625,7 +625,7 @@ ${closing('¿Quieres algo así <em class="accent">para tu negocio?</em>')}
         <div class="page-head reveal">
           <p class="eyebrow">Inversión</p>
           <h1 class="h-section">Sabes cuánto cuesta <em class="accent">antes de empezar.</em></h1>
-          <p class="lead">Cada proyecto tiene dos partes: la implementación y el mantenimiento mensual. Estos son los puntos de partida.</p>
+          <p class="lead">La implementación y el mantenimiento tienen un precio de partida. La asesoría se cotiza según el tamaño de tu operación.</p>
         </div>
 
         <!-- Three text styles per column: label, serif figure, text. -->
@@ -643,20 +643,20 @@ ${closing('¿Quieres algo así <em class="accent">para tu negocio?</em>')}
           <article class="plan reveal">
             <div class="plan-head"><p class="plan-name">Implementación</p></div>
             <p class="plan-figure"><span class="plan-text">desde</span> $1.200.000</p>
-            <p class="plan-text">COP · pago único</p>
+            <p class="plan-text plan-sub">COP · pago único</p>
             <ul class="plan-list">
               <li>${chk}Análisis del proceso a automatizar</li>
               <li>${chk}Diseño y construcción del sistema</li>
               <li>${chk}Pruebas con datos reales de tu negocio</li>
               <li>${chk}Entrega, documentación y capacitación</li>
-              <li>${chk}50% al inicio y 50% contra entrega funcional</li>
+              <li>${chk}Plan por etapas, definido en la propuesta</li>
             </ul>
           </article>
 
           <article class="plan plan--rec reveal">
             <div class="plan-head"><p class="plan-name">Mantenimiento</p><span class="plan-name plan-rec">Recomendado</span></div>
-            <p class="plan-figure"><span class="plan-text">desde</span> $600.000</p>
-            <p class="plan-text">COP al mes · sin permanencia</p>
+            <p class="plan-figure"><span class="plan-text">desde</span> $400.000</p>
+            <p class="plan-text plan-sub">COP al mes · sin permanencia</p>
             <ul class="plan-list">
               <li>${chk}Monitoreo del sistema en producción</li>
               <li>${chk}Corrección de fallas del sistema</li>
@@ -678,7 +678,7 @@ ${closing('¿Quieres algo así <em class="accent">para tu negocio?</em>')}
     </section>
 
 ${faqBlock(generalFaq, true)}
-${closing('Cuéntanos qué te está <em class="accent">quitando tiempo.</em>')}
+${closing('¿Tienes un proceso en mente? <em class="accent">Cuéntanos.</em>')}
   </main>
 `
   };

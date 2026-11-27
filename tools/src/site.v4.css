@@ -107,3 +107,18 @@ section.soft + section.closing { padding-top: var(--s-compact); }
   .case-index { display: none; }
   .casos-top { margin-bottom: 40px; }
 }
+
+/* ---------- Precios · lists start on one baseline (subgrid rows: label, figure, sub, list, link) ---------- */
+.plans { grid-template-rows: repeat(4, auto) 1fr; row-gap: 0; }
+.plan { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+.plan-head { grid-row: 1; }
+.plan-figure { grid-row: 2; }
+.plan-sub { grid-row: 3; }
+.plan-figure--text { grid-row: 2 / span 2; align-self: start; font-size: 1.625rem; max-width: 18ch; }
+.plan-list { grid-row: 4; align-self: start; }
+.plan-link { grid-row: 5; align-self: end; }
+@media (max-width: 1023px) {
+  .plans { grid-template-rows: none; row-gap: 16px; }
+  .plan { display: flex; flex-direction: column; grid-row: auto; }
+  .plan-link { align-self: flex-start; }
+}
