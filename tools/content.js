@@ -280,7 +280,7 @@ ${STEPS4.map(([i, num, t, b]) => `          <li class="step reveal">${tile(i)}<s
   ];
 
   // One editorial row per case, alternating sides. Three text styles: label, title, body.
-  const caseRow = (c, i) => `          <article class="case case-row${i % 2 ? ' flip' : ''} reveal" id="case${i + 1}">
+  const caseRow = (c, i) => `          <article class="case case-row" id="case${i + 1}">
             <div class="case-copy">
               <p class="case-meta"><span class="case-sector">${c.sector}</span><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span></p>
               <h2 class="case-title">${c.title}</h2>
@@ -309,18 +309,13 @@ ${c.mock().replace(/^/gm, '  ')}
               ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHead" data-wa-inline')}
             </div>
           </div>
-          <!-- Index of the four projects (desktop). Below 1024px the tabs do this job. -->
-          <nav class="case-index reveal" aria-label="Índice de proyectos">
-${CASES.map((c, i) => `            <a href="#case${i + 1}"><span class="ci-sector">${c.sector}</span><span class="ci-title">${c.title}</span>${arrow}</a>`).join('\n')}
-          </nav>
+          <!-- The index is the case selector (ARIA tabs, set up by site.js). Without JS its rows are plain anchors. -->
+          <div class="case-index reveal" id="caseIndex" aria-label="Proyectos entregados">
+${CASES.map((c, i) => `            <a class="ci-row" id="tabCase${i + 1}" href="#case${i + 1}"><span class="ci-sector">${c.sector}</span><span class="ci-title">${c.title}</span>${arrow}</a>`).join('\n')}
+          </div>
         </div>
 
-        <!-- Below 1024px the four cases become tabs; on desktop the tablist is hidden. -->
-        <div class="case-tabs four" role="tablist" aria-label="Proyectos entregados">
-${CASES.map((c, i) => `          <button type="button" class="case-tab" role="tab" id="tabCase${i + 1}" aria-controls="case${i + 1}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${c.tab}</button>`).join('\n')}
-        </div>
-
-        <div class="case-list">
+        <div class="case-list reveal" id="caseList">
 ${CASES.map(caseRow).join('\n\n')}
         </div>
       </div>

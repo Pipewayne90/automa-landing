@@ -287,6 +287,7 @@
     var on = function () { return !o.mq || o.mq.matches; };
     var select = function (i, opt) {
       opt = opt || {};
+      if (o.beforeSelect) o.beforeSelect(opt);
       idx = (i + o.tabs.length) % o.tabs.length;
       o.tabs.forEach(function (t, j) {
         var sel = j === idx;
@@ -301,24 +302,34 @@
     var apply = function () {
       var act = on();
       o.root.classList.toggle(o.cls, act);
+      if (o.setRoles) {
+        var list = o.tabs[0].parentNode;
+        if (act) list.setAttribute('role', 'tablist'); else list.removeAttribute('role');
+        o.tabs.forEach(function (t, j) {
+          if (act) { t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', o.panels[j].id); }
+          else { t.removeAttribute('role'); t.removeAttribute('aria-controls'); t.removeAttribute('aria-selected'); t.removeAttribute('tabindex'); }
+        });
+      }
       o.panels.forEach(function (p, j) {
         if (act) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', o.tabs[j].id); p.tabIndex = 0; }
         else { p.removeAttribute('role'); p.removeAttribute('aria-labelledby'); p.removeAttribute('tabindex'); p.removeAttribute('data-inactive'); }
       });
-      if (act) select(idx);
+      if (act) select(idx, { init: true });
     };
-    var fromHash = function (scroll) {
+    var fromHash = function (scroll, init) {
       for (var j = 0; j < o.panels.length; j++) {
         if ('#' + o.panels[j].id === location.hash) {
           if (!on()) return;
-          select(j);
+          if (j !== idx || init) select(j, { init: init });
           if (scroll && o.scrollTo) o.scrollTo.scrollIntoView({ block: 'start' });
           return;
         }
       }
-      if (location.hash === '' && o.pushHash && on()) select(0);
+      if (location.hash === '' && o.pushHash && on() && idx !== 0) select(0);
     };
-    o.tabs.forEach(function (t, j) { t.addEventListener('click', function () { select(j, { push: true }); }); });
+    o.tabs.forEach(function (t, j) {
+      t.addEventListener('click', function (e) { if (t.tagName === 'A') e.preventDefault(); if (j !== idx) select(j, { push: true }); });
+    });
     o.tabs[0].parentNode.addEventListener('keydown', function (e) {
       var k = e.key, next = null;
       if (k === 'ArrowRight' || k === 'ArrowDown') next = idx + 1; else if (k === 'ArrowLeft' || k === 'ArrowUp') next = idx - 1;
@@ -328,9 +339,9 @@
     });
     if (o.mq) { if (o.mq.addEventListener) o.mq.addEventListener('change', apply); else o.mq.addListener(apply); }
     apply();
-    fromHash(false);
+    fromHash(false, true);
     // The browser's own anchor scroll runs after this script: scroll again once loaded.
-    addEventListener('load', function () { setTimeout(function () { fromHash(true); }, 0); });
+    addEventListener('load', function () { setTimeout(function () { fromHash(true, true); }, 0); });
     addEventListener('popstate', function () { fromHash(false); });
     addEventListener('hashchange', function () { fromHash(true); });
     return { select: select };
@@ -381,71 +392,38 @@
     });
   }
 
-  /* ---------- Casos: tabs below 1024px (ARIA tabs, arrows, swipe) ---------- */
-  var casos = document.getElementById('casos');
-  var caseTabs = casos ? Array.prototype.slice.call(casos.querySelectorAll('.case-tab')) : [];
-  if (caseTabs.length) {
-    var casePanels = caseTabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
-    var mqTabs = window.matchMedia('(max-width: 1023px)');
-    var caseIdx = 0;
-    var selectCase = function (i, focus) {
-      caseIdx = (i + caseTabs.length) % caseTabs.length;
-      caseTabs.forEach(function (t, j) {
-        var on = j === caseIdx;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        casePanels[j].toggleAttribute('data-inactive', !on);
-        if (on && !reduceMotion) { casePanels[j].classList.remove('is-entering'); void casePanels[j].offsetWidth; casePanels[j].classList.add('is-entering'); }
-      });
-      if (focus) caseTabs[caseIdx].focus();
-    };
-    var applyTabs = function () {
-      var on = mqTabs.matches;
-      casos.classList.toggle('tabs-on', on);
-      casePanels.forEach(function (p, j) {
-        if (on) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', caseTabs[j].id); p.tabIndex = 0; p.classList.add('in'); }
-        else { p.removeAttribute('role'); p.removeAttribute('aria-labelledby'); p.removeAttribute('tabindex'); p.removeAttribute('data-inactive'); p.classList.remove('is-entering'); }
-      });
-      if (on) selectCase(caseIdx, false);
-    };
-    caseTabs.forEach(function (t, j) { t.addEventListener('click', function () { selectCase(j, false); }); });
-    casos.querySelector('.case-tabs').addEventListener('keydown', function (e) {
-      var k = e.key, next = null;
-      if (k === 'ArrowRight') next = caseIdx + 1; else if (k === 'ArrowLeft') next = caseIdx - 1;
-      else if (k === 'Home') next = 0; else if (k === 'End') next = caseTabs.length - 1;
-      if (next === null) return;
-      e.preventDefault(); selectCase(next, true);
-    });
-    // Horizontal swipe on the case switches tabs. Panels use touch-action: pan-y,
-    // so vertical scrolling stays with the browser.
-    var sx = null, sy = 0;
-    casePanels.forEach(function (p) {
-      p.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
-      p.addEventListener('pointercancel', function () { sx = null; });
-      p.addEventListener('pointerup', function (e) {
-        if (sx === null || !casos.classList.contains('tabs-on')) return;
-        var dx = e.clientX - sx, dy = e.clientY - sy;
-        sx = null;
-        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.5) selectCase(caseIdx + (dx < 0 ? 1 : -1), false);
-      });
-    });
-    if (mqTabs.addEventListener) mqTabs.addEventListener('change', applyTabs); else mqTabs.addListener(applyTabs);
-    applyTabs();
-    // /casos#caseN (links from the home index): with tabs on, open that tab and bring the tabs into view.
-    var fromHash = function () {
-      if (!mqTabs.matches) return;
-      for (var j = 0; j < casePanels.length; j++) {
-        if ('#' + casePanels[j].id === location.hash) {
-          selectCase(j, false);
-          casos.querySelector('.case-tabs').scrollIntoView({ block: 'start' });
-          return;
-        }
+  /* ---------- Casos: the index selects one case at a time ----------
+     Desktop: all cases share one grid cell (the block is as tall as the tallest
+     case), so switching never moves the content below; the change is a 250ms
+     crossfade. Below 1024px the list animates to the new case's height. */
+  var caseIndex = document.getElementById('caseIndex');
+  var caseList = document.getElementById('caseList');
+  if (caseIndex && caseList) {
+    var mqStack = window.matchMedia('(min-width: 1024px)');
+    var resizeTimer = null;
+    var animated = function (opt) { return !opt.init && !mqStack.matches && !reduceMotion; };
+    tabset({
+      root: document.getElementById('casos'), cls: 'cases-on', mq: null, pushHash: true, setRoles: true,
+      tabs: Array.prototype.slice.call(caseIndex.querySelectorAll('.ci-row')),
+      panels: Array.prototype.slice.call(caseList.querySelectorAll('.case-row')),
+      scrollTo: caseIndex,
+      beforeSelect: function (opt) {
+        if (!animated(opt)) return;
+        clearTimeout(resizeTimer);
+        caseList.style.height = caseList.offsetHeight + 'px';
+        caseList.classList.add('is-resizing');
+      },
+      onSelect: function (i, opt) {
+        if (!animated(opt)) { caseList.style.height = ''; caseList.classList.remove('is-resizing'); return; }
+        var from = caseList.offsetHeight;
+        caseList.style.height = 'auto';
+        var to = caseList.offsetHeight;
+        caseList.style.height = from + 'px';
+        void caseList.offsetHeight;
+        caseList.style.height = to + 'px';
+        resizeTimer = setTimeout(function () { caseList.style.height = ''; caseList.classList.remove('is-resizing'); }, 280);
       }
-    };
-    fromHash();
-    // The browser's own anchor scroll runs after this script: scroll again once loaded.
-    addEventListener('load', function () { setTimeout(fromHash, 0); });
-    addEventListener('hashchange', fromHash);
+    });
   }
 
   /* ---------- Nosotros: "Leer más" (phones only; desktop shows it all) ---------- */

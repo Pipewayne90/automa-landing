@@ -144,25 +144,17 @@
             </a>
             </div>
           </div>
-          <!-- Index of the four projects (desktop). Below 1024px the tabs do this job. -->
-          <nav class="case-index reveal" aria-label="Índice de proyectos">
-            <a href="#case1"><span class="ci-sector">Restaurante</span><span class="ci-title">Pedidos por WhatsApp que se atienden solos</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-            <a href="#case2"><span class="ci-sector">Fondo de inversión inmobiliario</span><span class="ci-title">La posición de cada socio, al día y en un solo lugar</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-            <a href="#case3"><span class="ci-sector">Fondo de inversión</span><span class="ci-title">Nueve socios, cada fondo con sus datos aparte</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-            <a href="#case4"><span class="ci-sector">Distribuidor de repuestos diésel</span><span class="ci-title">Análisis de importaciones que llega solo por correo</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-          </nav>
+          <!-- The index is the case selector (ARIA tabs, set up by site.js). Without JS its rows are plain anchors. -->
+          <div class="case-index reveal" id="caseIndex" aria-label="Proyectos entregados">
+            <a class="ci-row" id="tabCase1" href="#case1"><span class="ci-sector">Restaurante</span><span class="ci-title">Pedidos por WhatsApp que se atienden solos</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            <a class="ci-row" id="tabCase2" href="#case2"><span class="ci-sector">Fondo de inversión inmobiliario</span><span class="ci-title">La posición de cada socio, al día y en un solo lugar</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            <a class="ci-row" id="tabCase3" href="#case3"><span class="ci-sector">Fondo de inversión</span><span class="ci-title">Nueve socios, cada fondo con sus datos aparte</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            <a class="ci-row" id="tabCase4" href="#case4"><span class="ci-sector">Distribuidor de repuestos diésel</span><span class="ci-title">Análisis de importaciones que llega solo por correo</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
 
-        <!-- Below 1024px the four cases become tabs; on desktop the tablist is hidden. -->
-        <div class="case-tabs four" role="tablist" aria-label="Proyectos entregados">
-          <button type="button" class="case-tab" role="tab" id="tabCase1" aria-controls="case1" aria-selected="true">Restaurante</button>
-          <button type="button" class="case-tab" role="tab" id="tabCase2" aria-controls="case2" aria-selected="false" tabindex="-1">Fondo inmobiliario</button>
-          <button type="button" class="case-tab" role="tab" id="tabCase3" aria-controls="case3" aria-selected="false" tabindex="-1">Fondo de inversión</button>
-          <button type="button" class="case-tab" role="tab" id="tabCase4" aria-controls="case4" aria-selected="false" tabindex="-1">Repuestos</button>
-        </div>
-
-        <div class="case-list">
-          <article class="case case-row reveal" id="case1">
+        <div class="case-list reveal" id="caseList">
+          <article class="case case-row" id="case1">
             <div class="case-copy">
               <p class="case-meta"><span class="case-sector">Restaurante</span><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span></p>
               <h2 class="case-title">Pedidos por WhatsApp que se atienden solos</h2>
@@ -195,7 +187,7 @@
             </div>
           </article>
 
-          <article class="case case-row flip reveal" id="case2">
+          <article class="case case-row" id="case2">
             <div class="case-copy">
               <p class="case-meta"><span class="case-sector">Fondo de inversión inmobiliario</span><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span></p>
               <h2 class="case-title">La posición de cada socio, al día y en un solo lugar</h2>
@@ -236,7 +228,7 @@
             </div>
           </article>
 
-          <article class="case case-row reveal" id="case3">
+          <article class="case case-row" id="case3">
             <div class="case-copy">
               <p class="case-meta"><span class="case-sector">Fondo de inversión</span><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span></p>
               <h2 class="case-title">Nueve socios, cada fondo con sus datos aparte</h2>
@@ -275,7 +267,7 @@
             </div>
           </article>
 
-          <article class="case case-row flip reveal" id="case4">
+          <article class="case case-row" id="case4">
             <div class="case-copy">
               <p class="case-meta"><span class="case-sector">Distribuidor de repuestos diésel</span><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span></p>
               <h2 class="case-title">Análisis de importaciones que llega solo por correo</h2>

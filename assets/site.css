@@ -1535,3 +1535,35 @@ h2.stage-title { font-size: clamp(2rem, 3vw, 2.5rem); line-height: 1.08; max-wid
   .stage-node { left: -6px; }
   .stage { padding-left: 28px; }
 }
+
+/* ---------- Casos · the index selects one case at a time ---------- */
+.casos-top { margin-bottom: var(--gap-head); }
+.case-index { display: block; }
+.case-index .ci-row { position: relative; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) 24px; padding: 16px 0 16px 20px; color: var(--ink-2); cursor: pointer; }
+.ci-row::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 2px; border-radius: 2px; background: var(--accent); transform: scaleY(0); transition: transform .25s var(--ease); }
+.cases-on .ci-row .ci-title { color: var(--muted); transition: color .2s var(--ease); }
+.cases-on .ci-row[aria-selected="true"] .ci-title, .cases-on .ci-row:hover .ci-title { color: var(--ink); }
+.cases-on .ci-row[aria-selected="true"]::before { transform: scaleY(1); }
+.cases-on .ci-row[aria-selected="true"] .ci-sector { color: var(--accent-strong); }
+.cases-on .ci-row[aria-selected="true"] svg { color: var(--accent-strong); }
+.case-index a:hover { color: inherit; }
+.ci-row:focus-visible { outline-offset: -2px; border-radius: 8px; }
+
+.cases-on .case-row + .case-row { margin-top: 0; }
+.case-row:focus-visible { outline-offset: 8px; border-radius: 12px; }
+@media (min-width: 1024px) {
+  /* All cases share one cell; each one is centered in the tallest case's height. */
+  .cases-on .case-list { display: grid; }
+  .cases-on .case-row { grid-area: 1 / 1; align-self: center; transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s; }
+  .cases-on .case-row[data-inactive] { visibility: hidden; opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s linear .25s; }
+}
+@media (max-width: 1023px) {
+  .case-index .ci-row { grid-template-columns: minmax(0, 1fr) 20px; row-gap: 2px; padding: 14px 0 14px 18px; min-height: 0; }
+  .ci-sector { grid-column: 1; }
+  .ci-title { grid-column: 1; grid-row: 2; font-size: 1rem; }
+  .case-index svg { grid-column: 2; grid-row: 1 / span 2; }
+  .cases-on .case-row[data-inactive] { display: none; }
+  .cases-on .case-row:not([data-inactive]) { animation: caseIn .25s var(--ease); }
+  .case-list.is-resizing { overflow: hidden; transition: height .25s var(--ease); }
+  .casos-top { margin-bottom: 32px; }
+}
