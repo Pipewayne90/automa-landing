@@ -591,13 +591,13 @@ ${advCard('acompanamiento', 'i-sparkles', 'Acompañamiento con IA', '¿Ya usas I
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow"><span class="n">02</span>Cómo funciona</p>
-          <h2>Tres pasos. <em class="accent">Cero sorpresas.</em></h2>
+          <h2>Tres pasos. <em class="accent wraps line">Sin compromiso de implementar.</em></h2>
         </div>
 
-        <ol class="steps steps-compact steps-3">
-          <li class="step reveal">${tile('i-step1')}<span class="step-num" aria-hidden="true">01</span><div><h3>Conversación inicial sin costo</h3></div></li>
-          <li class="step reveal">${tile('i-step2')}<span class="step-num" aria-hidden="true">02</span><div><h3>Propuesta de alcance</h3></div></li>
-          <li class="step reveal">${tile('i-step4')}<span class="step-num" aria-hidden="true">03</span><div><h3>Sesiones y entrega</h3></div></li>
+        <ol class="steps steps-3">
+          <li class="step reveal">${tile('i-step1')}<span class="step-num" aria-hidden="true">01</span><div><h3>Conversación inicial sin costo</h3><p class="body">Nos cuentas cómo opera tu negocio y dónde se te va el tiempo.</p></div></li>
+          <li class="step reveal">${tile('i-step2')}<span class="step-num" aria-hidden="true">02</span><div><h3>Propuesta de alcance</h3><p class="body">Te decimos qué incluye, cuánto tarda y cuánto cuesta antes de empezar.</p></div></li>
+          <li class="step reveal">${tile('i-step4')}<span class="step-num" aria-hidden="true">03</span><div><h3>Sesiones y entrega</h3><p class="body">Trabajamos sobre tu operación real. Al final sabes qué hacer, cómo y con qué.</p></div></li>
         </ol>
       </div>
     </section>

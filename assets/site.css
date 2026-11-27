@@ -1000,3 +1000,6 @@ section:not(.soft) + #contacto { background: var(--bg); }
 @media (max-width: 1023px) {
   .section-head.split .head-right .lead { margin-top: 24px; }
 }
+
+/* Accent phrase on its own line (long phrase in the /asesoria steps h2) */
+.accent.line { display: block; }
