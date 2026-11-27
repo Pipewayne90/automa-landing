@@ -16,7 +16,9 @@ const MSG = {
   asesoria: 'Hola Juan, quiero información sobre la asesoría de Automa.',
   soluciones: 'Hola Juan, vi las soluciones de Automa y quiero automatizar un proceso de mi negocio.',
   casos: 'Hola Juan, vi los casos de Automa y quiero algo así para mi negocio.',
-  precios: 'Hola Juan, quiero saber cuánto costaría automatizar un proceso de mi negocio.'
+  precios: 'Hola Juan, quiero saber cuánto costaría automatizar un proceso de mi negocio.',
+  diagnostico: 'Hola Juan, quiero un diagnóstico para mi negocio.',
+  acompanamiento: 'Hola Juan, quiero información sobre el acompañamiento con IA.'
 };
 const EXPECT_WA = { '/': 'general', '/asesoria': 'asesoria', '/soluciones': 'soluciones', '/casos': 'casos', '/precios': 'precios', '/nosotros': 'general', '/privacidad': 'general', '/terminos': 'general', '/no-existe': 'general' };
 // Pages with an inline WhatsApp CTA on the first screen: the mobile sticky bar must start hidden.
@@ -73,7 +75,7 @@ async function launch(extra = []) {
   return { send, listeners, close };
 }
 
-async function newPage(b, { width, height, mobile, dark }) {
+async function newPage(b, { width, height, mobile, dark, reduced }) {
   const { targetId } = await b.send('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await b.send('Target.attachToTarget', { targetId, flatten: true });
   const s = (m, p) => b.send(m, p, sessionId);
@@ -99,6 +101,7 @@ async function newPage(b, { width, height, mobile, dark }) {
     await s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
     await s('Emulation.setAutoDarkModeOverride', { enabled: true });
   }
+  if (reduced) await s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   pg.goto = async url => {
     pg.status = null;
     const load = new Promise(r => { pg.loaded = r; });
@@ -186,12 +189,12 @@ function meanBrightness(buf) {
         if (ov.length) fail(`overflow ${p} @${w}: ${ov.join('; ')}`);
         if (page.errors.length) fail(`console ${p} @${w}: ${page.errors.join(' | ')}`);
         if (w === 1440) {
-          const data = await page.eval(() => [...document.querySelectorAll('a[href]')].map(a => ({ href: a.getAttribute('href'), abs: a.href, target: a.target, rel: a.rel, id: a.id })));
+          const data = await page.eval(() => [...document.querySelectorAll('a[href]')].map(a => ({ href: a.getAttribute('href'), abs: a.href, target: a.target, rel: a.rel, id: a.id, waMsg: a.getAttribute('data-wa-msg') })));
           const want = MSG[EXPECT_WA[p]];
           for (const a of data) {
             if (a.abs.startsWith('https://wa.me/')) {
               const u = new URL(a.abs), t = u.searchParams.get('text');
-              const exp = a.id === 'ctaPricing' ? MSG.precios : want;
+              const exp = a.id === 'ctaPricing' ? MSG.precios : a.waMsg ? MSG[a.waMsg] : want;
               if (u.pathname !== '/573178878200' || t !== exp) fail(`wa ${p} #${a.id}: ${t}`);
             } else if (/^https?:/.test(a.href) && !a.abs.startsWith(BASE)) {
               if (a.target !== '_blank' || !/noopener/.test(a.rel)) fail(`external without new tab/noopener ${p}: ${a.href}`);
@@ -245,6 +248,81 @@ function meanBrightness(buf) {
     }
     console.log('legacy anchors and old URLs checked');
     await page.close();
+
+    // 4. Behavior: Casos selector, Asesoría segmented control, Soluciones journey
+    const casosState = () => ({
+      sel: document.querySelector('.ci-row[aria-selected="true"]')?.id,
+      roles: document.getElementById('caseIndex').getAttribute('role') + '/' + document.getElementById('tabCase1').getAttribute('role'),
+      vis: [...document.querySelectorAll('.case-row')].filter(e => { const c = getComputedStyle(e); return c.display !== 'none' && c.visibility !== 'hidden'; }).map(e => e.id).join(','),
+      hash: location.hash, focus: document.activeElement?.id,
+      below: Math.round(document.querySelector('.next-step').getBoundingClientRect().top + scrollY)
+    });
+    for (const w of [1440, 390]) {
+      const cp = await newPage(b, { width: w, height: w < 768 ? 844 : 900, mobile: w < 768 });
+      await cp.goto(BASE + '/casos#case3'); await sleep(500);
+      const expect = async (label, sel, hash, extra) => {
+        const st = await cp.eval(casosState);
+        if (st.sel !== sel || st.vis !== sel.replace('tabCase', 'case') || st.hash !== hash || st.roles !== 'tablist/tab' || (extra && !extra(st))) fail(`casos @${w} ${label}: ${JSON.stringify(st)}`);
+        return st;
+      };
+      const s0 = await expect('hash #case3', 'tabCase3', '#case3');
+      await cp.eval(() => document.getElementById('tabCase2').click()); await sleep(400);
+      const s1 = await expect('click case 2', 'tabCase2', '#case2');
+      await cp.eval(() => { document.getElementById('tabCase2').focus(); document.getElementById('caseIndex').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); }); await sleep(400);
+      await expect('ArrowRight', 'tabCase3', '#case3', st => st.focus === 'tabCase3');
+      await cp.eval(() => history.back()); await sleep(500);
+      await expect('back', 'tabCase2', '#case2');
+      await cp.eval(() => history.back()); await sleep(500);
+      await expect('back again', 'tabCase3', '#case3');
+      await cp.eval(() => history.forward()); await sleep(500);
+      await expect('forward', 'tabCase2', '#case2');
+      if (w >= 1024 && s0.below !== s1.below) fail(`casos @${w}: content below moved (${s0.below} -> ${s1.below})`);
+      await cp.close();
+    }
+    console.log('casos selector checked (hash, click, keyboard, back/forward)');
+
+    const ap = await newPage(b, { width: 390, height: 844, mobile: true });
+    await ap.goto(BASE + '/asesoria'); await sleep(400);
+    const cmpState = () => ({
+      sw: getComputedStyle(document.querySelector('.compare-switch')).display,
+      vis: [...document.querySelectorAll('.cmp-col')].filter(e => getComputedStyle(e).display !== 'none').map(e => e.id).join(','),
+      sel: document.querySelector('.cmp-tab[aria-selected="true"]')?.id
+    });
+    let cs = await ap.eval(cmpState);
+    if (cs.sw === 'none' || cs.vis !== 'diagnostico' || cs.sel !== 'cmpTab1') fail(`asesoria 390 initial: ${JSON.stringify(cs)}`);
+    await ap.eval(() => document.getElementById('cmpTab2').click()); await sleep(300);
+    cs = await ap.eval(cmpState);
+    if (cs.vis !== 'acompanamiento' || cs.sel !== 'cmpTab2') fail(`asesoria 390 switch: ${JSON.stringify(cs)}`);
+    await ap.goto(BASE + '/asesoria#diagnostico'); await sleep(600);
+    cs = await ap.eval(cmpState);
+    if (cs.vis !== 'diagnostico' || cs.sel !== 'cmpTab1') fail(`asesoria 390 hash: ${JSON.stringify(cs)}`);
+    await ap.close();
+    const ad = await newPage(b, { width: 1440, height: 900 });
+    await ad.goto(BASE + '/asesoria'); await sleep(400);
+    cs = await ad.eval(cmpState);
+    if (cs.sw !== 'none' || cs.vis !== 'diagnostico,acompanamiento') fail(`asesoria 1440 both columns: ${JSON.stringify(cs)}`);
+    await ad.close();
+    console.log('asesoria segmented control checked');
+
+    for (const reduced of [false, true]) {
+      const jp = await newPage(b, { width: 1440, height: 900, reduced });
+      await jp.goto(BASE + '/soluciones'); await sleep(400);
+      await jp.eval(() => { const e = document.getElementById('etapa-5'); scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight / 2 + 60); });
+      await sleep(900);
+      const js = await jp.eval(() => {
+        const j = document.getElementById('recorrido');
+        return { live: j.classList.contains('is-live'), jp: getComputedStyle(j).getPropertyValue('--jp').trim(), active: document.querySelector('.stage.is-active')?.id,
+          panel: document.querySelector('.jp-item.is-on')?.className, line: getComputedStyle(j.querySelector('.journey-track i')).transform };
+      });
+      // Line fully drawn: no transform, or scaleY within 1% of 1 (the tail of its 0.5 s transition).
+      const sy = js.line === 'none' ? 1 : parseFloat(((js.line.match(/^matrix\(([^)]*)\)/) || [])[1] || '0,0,0,0').split(',')[3]);
+      const full = sy >= 0.99;
+      if (js.active !== 'etapa-5' || !/jp-fund/.test(js.panel || '') || !full) fail(`journey reduced=${reduced}: ${JSON.stringify(js)}`);
+      if (!reduced && (!js.live || js.jp !== '1.000')) fail(`journey not live: ${JSON.stringify(js)}`);
+      if (reduced && js.live) fail(`journey animates under reduced motion: ${JSON.stringify(js)}`);
+      await jp.close();
+    }
+    console.log('journey checked (normal and reduced motion)');
   } finally { await b.close(); }
 
   // 4. forced dark: Chromium auto-dark must leave the pages light
