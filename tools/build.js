@@ -220,7 +220,7 @@ function contactBand(lead) {
           <div class="contact-inner reveal">
             <p class="eyebrow">Contacto</p>
             <h2>Cuéntanos qué te está <em class="accent">quitando tiempo.</em></h2>
-            <p class="lead">${lead || 'En la misma conversación te decimos si lo podemos automatizar, cuánto cuesta y cuánto tarda. Sin formularios y sin compromiso.'}</p>
+            <p class="lead">${lead || 'En la misma conversación te decimos si lo podemos automatizar, cuánto cuesta y cómo lo haríamos. Sin formularios y sin compromiso.'}</p>
 
             <p class="small chip-label" id="sectorLabel">¿En qué sector estás? (opcional)</p>
             <div class="chip-row" role="group" aria-labelledby="sectorLabel">

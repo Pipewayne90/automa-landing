@@ -231,10 +231,10 @@ ${STEPS4.map(([i, num, t, b]) => `          <li class="step reveal">${tile(i)}<s
     { tab: 'Restaurante', sector: 'Restaurante', title: 'Pedidos por WhatsApp que se atienden solos',
       body: 'Un asistente de WhatsApp entiende el pedido, confirma disponibilidad y calcula el total. Después verifica el comprobante de pago y manda la comanda a cocina. El restaurante solo cocina.',
       made: 'WhatsApp Business, Claude, n8n y Supabase', mock: () => MOCK_WA, kind: 'chat' },
-    { tab: 'Fondo inmobiliario', sector: 'Fondo de inversión inmobiliario', title: 'Plataforma de gestión — Fondo de inversión inmobiliario',
+    { tab: 'Fondo inmobiliario', sector: 'Fondo de inversión inmobiliario', title: 'La posición de cada socio, al día y en un solo lugar',
       body: 'Cinco socios entran a una sola plataforma que consolida el estado del fondo. Registra cada compra y venta de inmuebles y muestra la posición de cada socio en tiempo real. Se acabaron los Excel desactualizados.',
       made: 'React, Supabase y Claude', mock: () => MOCK_FUND, kind: 'dash' },
-    { tab: 'Fondo de inversión', sector: 'Fondo de inversión', title: 'Plataforma de gestión — Fondo de inversión',
+    { tab: 'Fondo de inversión', sector: 'Fondo de inversión', title: 'Nueve socios, cada fondo con sus datos aparte',
       body: 'Un segundo fondo, un cliente distinto. Nueve socios sobre una arquitectura que mantiene los datos de cada fondo totalmente separados. El mismo sistema, escalado para otra operación.',
       made: 'React y Supabase, con importación desde Excel', mock: () => MOCK_MULTI, kind: 'dash' },
     { tab: 'Repuestos', sector: 'Distribuidor de repuestos diésel', title: 'Análisis de importaciones que llega solo por correo',
@@ -290,9 +290,9 @@ ${CASES.map(caseRow).join('\n\n')}
   /* =============================== INICIO =============================== */
   const inicio = {
     title: 'Automa | Automatización con IA para negocios en Colombia',
-    desc: 'Te ayudamos a decidir qué automatizar y construimos sistemas con inteligencia artificial que atienden clientes, toman pedidos, agendan y arman reportes. Proyectos entregados y operando.',
+    desc: 'Te ayudamos a decidir qué automatizar y construimos sistemas con inteligencia artificial que atienden clientes, toman pedidos y arman reportes. Proyectos entregados y operando.',
     ogTitle: 'Automa — Automatización con IA para negocios',
-    ogDesc: 'Sistemas con inteligencia artificial que atienden clientes, toman pedidos, agendan y arman reportes.',
+    ogDesc: 'Sistemas con inteligencia artificial que atienden clientes, toman pedidos y arman reportes.',
     // Old one-page anchors that now live on other pages (links already shared in outreach).
     preHead: `  <script>(function(){var m={'#servicios':'/soluciones','#confianza':'/soluciones#confianza','#inversion':'/precios','#proceso':'/soluciones#proceso','#faq':'/precios#faq'};function go(){var t=m[location.hash];if(t)location.replace(t);}go();addEventListener('hashchange',go);})();</script>
 `,
@@ -303,18 +303,19 @@ ${CASES.map(caseRow).join('\n\n')}
     ============================================================ -->
     <section class="hero" id="top">
       <div class="container grid12">
-        <p class="eyebrow hero-eyebrow">Automatización con inteligencia artificial · Bogotá, Colombia</p>
+        <p class="eyebrow hero-eyebrow">Automatización con IA · Bogotá</p>
         <h1><span class="hl">La IA hace lo repetitivo.</span><span class="hl">Tú sigues <em class="accent">al mando.</em></span></h1>
 
         <div class="hero-copy">
-          <p class="lead">Te ayudamos a decidir qué automatizar y construimos los sistemas con inteligencia artificial que atienden clientes, toman pedidos, agendan y arman reportes. Tú pones las reglas.</p>
+          <p class="lead">Te ayudamos a decidir qué automatizar y construimos sistemas con inteligencia artificial que atienden clientes, toman pedidos y arman reportes. Tú pones las reglas.</p>
           <div class="hero-ctas">
             ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHero" data-wa-inline')}
           </div>
+          <p class="trust"><img src="/avatar-juan-v1-224.jpg" alt="" width="28" height="28" decoding="async">Hablas directamente con Juan, el fundador.</p>
           <ul class="assure">
             <li>${chk}Proyectos entregados y operando</li>
             <li>${chk}Primera conversación sin costo</li>
-            <li>${chk}Lo ves funcionando antes de pagar el saldo</li>
+            <li>${chk}Lo ves funcionando antes del pago final</li>
           </ul>
         </div>
 
@@ -401,6 +402,9 @@ ${ROUTES.map(([href, t, line]) => `          <a class="route reveal" href="${hre
           <p class="eyebrow">Proyectos entregados</p>
           <h2>Algunos de los proyectos <em class="accent wraps">que hemos entregado.</em></h2>
           <p class="lead">${PROOF_LINE}</p>
+          <ul class="proj-list">
+${CASES.map((c, i) => `            <li><a href="/casos#case${i + 1}">${c.title}${arrow}</a></li>`).join('\n')}
+          </ul>
           ${link('/casos', 'Ver los proyectos')}
         </div>
 ${collage('proof-visual')}
@@ -416,7 +420,7 @@ ${collage('proof-visual')}
           ${avatar}
           <div class="strip-text">
             <p class="strip-name">Juan Campo</p>
-            <p class="body">Ingeniero Industrial de la Javeriana, MSc en Marketing de ESIC. Pasó por Omnicom Media Group y Mars Inc.</p>
+            <p class="body">Une tres cosas que pocas veces van juntas: ingeniería de procesos, atracción de clientes y automatización con IA.</p>
           </div>
           ${link('/nosotros', 'Conoce a Juan')}
         </div>

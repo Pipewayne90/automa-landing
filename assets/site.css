@@ -1346,3 +1346,28 @@ section.closing { padding: 0 0 var(--s-compact); }
 section.soft + section.closing { padding-top: var(--s-compact); }
 .closing-inner { padding-top: var(--s-compact); }
 .case-row + .case-row { margin-top: 84px; }
+
+/* ---------- Inicio · hero trust line ---------- */
+.trust { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: .9375rem; line-height: 1.4; color: var(--ink-2); }
+.trust img { width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
+.hero .assure { margin-top: 28px; }
+
+/* ---------- Inicio · proof: project index (text only) ---------- */
+.proj-list { margin-top: 32px; border-top: 1px solid var(--line); }
+.proj-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 1rem; font-weight: 500; line-height: 1.4; color: var(--ink); transition: color .2s var(--ease); }
+.proj-list a:hover { color: var(--accent-strong); }
+.proj-list svg { width: 16px; height: 16px; flex-shrink: 0; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease); }
+.proj-list a:hover svg { transform: translateX(3px); }
+.proof-copy .link { margin-top: 20px; }
+
+/* ---------- Collage: less overlap, each mockup readable as a shape ---------- */
+.c-fund { left: 0; top: 24px; transform: scale(.62); }
+.c-mail { left: 96px; top: 252px; transform: scale(.62); }
+.collage { height: calc(530px * var(--k)); }
+.collage-stage { height: 530px; }
+.c-chat { left: 352px; top: 0; transform: scale(.56); }
+
+@media (max-width: 767px) {
+  .trust { font-size: .875rem; margin-top: 14px; }
+  .hero .assure { margin-top: 24px; }
+}
