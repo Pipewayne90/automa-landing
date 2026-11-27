@@ -90,7 +90,7 @@ ${STEPS4.map(([i, num, t, b]) => `          <li class="step reveal">${tile(i)}<s
   const CASES = [
     { tab: 'Restaurante', cat: 'Restaurante · Bogotá', icon: 'i-msg', line: 'Pedidos por WhatsApp que se atienden solos.' },
     { tab: 'Fondo inmobiliario', cat: 'Fondo de inversión inmobiliario · Bogotá', icon: 'i-dash', line: 'Cinco socios entran a una sola plataforma que consolida el estado del fondo.' },
-    { tab: 'Fondo de inversión', cat: 'Fondo de inversión · Bogotá', icon: 'i-lock', line: 'Nueve socios sobre una arquitectura que mantiene los datos de cada fondo totalmente separados.' },
+    { tab: 'Fondo de inversión', cat: 'Fondo de inversión · Bogotá', icon: 'i-lock', line: 'Nueve socios, con los datos de cada fondo totalmente separados.' },
     { tab: 'Repuestos', cat: 'Distribuidor de repuestos diésel · Bogotá', icon: 'i-mail', line: 'Análisis de importaciones que llega solo por correo.' }
   ];
 
