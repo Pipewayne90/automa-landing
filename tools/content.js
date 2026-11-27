@@ -203,122 +203,6 @@ ${STEPS4.map(([i, num, t, b]) => `          <li class="step reveal">${tile(i)}<s
 </div>`;
 
   /* ---------------- case labels and lines (shared by home strip and /casos) ---------------- */
-  const CASES = [
-    { tab: 'Restaurante', cat: 'Restaurante · Bogotá', icon: 'i-msg', line: 'Pedidos por WhatsApp que se atienden solos.' },
-    { tab: 'Fondo inmobiliario', cat: 'Fondo de inversión inmobiliario · Bogotá', icon: 'i-dash', line: 'Cinco socios entran a una sola plataforma que consolida el estado del fondo.' },
-    { tab: 'Fondo de inversión', cat: 'Fondo de inversión · Bogotá', icon: 'i-lock', line: 'Nueve socios, con los datos de cada fondo totalmente separados.' },
-    { tab: 'Repuestos', cat: 'Distribuidor de repuestos diésel · Bogotá', icon: 'i-mail', line: 'Análisis de importaciones que llega solo por correo.' }
-  ];
-
-  const statusLine = '<p class="case-status"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</p>';
-
-  const CASOS_PAGE = `    <!-- ============================================================
-         CASOS — DARK BAND (light below 1024px)
-    ============================================================ -->
-    <section id="casos" class="band-wrap">
-      <div class="band">
-        <div class="band-glow" aria-hidden="true" style="top:-320px;right:-240px"></div>
-        <div class="container">
-
-          <div class="section-head casos-head reveal">
-            <p class="eyebrow">Proyectos entregados</p>
-            <h1 class="h-section">Cuatro sistemas entregados. <em class="accent">Operando hoy.</em></h1>
-            <p class="lead">No son demos ni pilotos. Son proyectos cerrados, entregados a sus clientes y funcionando en producción.</p>
-            <div class="hero-ctas head-cta">
-              ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHead" data-wa-inline')}
-            </div>
-          </div>
-
-          <!-- Below 1024px the four cases become tabs; on desktop the tablist is hidden. -->
-          <div class="case-tabs four" role="tablist" aria-label="Proyectos entregados">
-${CASES.map((c, i) => `            <button type="button" class="case-tab" role="tab" id="tabCase${i + 1}" aria-controls="case${i + 1}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${c.tab}</button>`).join('\n')}
-          </div>
-
-          <!-- CASE 1 · featured -->
-          <div class="case case-feature reveal" id="case1">
-            <div class="case-copy">
-              ${statusLine}
-              <p class="case-cat">${CASES[0].cat}</p>
-              <h2 class="h3">Pedidos por WhatsApp que se atienden solos</h2>
-              <p class="body">Un asistente de WhatsApp entiende el pedido, confirma disponibilidad y calcula el total. Después verifica el comprobante de pago y manda la comanda a cocina. El restaurante solo cocina.</p>
-              <div class="stack-tags"><span>WhatsApp Business API</span><span>Claude AI</span><span>n8n</span><span>Supabase</span></div>
-            </div>
-            <div class="case-visual">
-              ${MOCK_WA}
-              <p class="caption">Recreación ilustrativa</p>
-            </div>
-
-          </div>
-
-          <!-- CASES 2 & 3 -->
-          <div class="case-pair">
-            <div class="case case-col reveal" id="case2">
-              <div class="case-copy">
-                ${statusLine}
-                <p class="case-cat">${CASES[1].cat}</p>
-                <h2 class="h3">Plataforma de gestión — Fondo de inversión inmobiliario</h2>
-                <p class="body">Cinco socios entran a una sola plataforma que consolida el estado del fondo. Registra cada compra y venta de inmuebles y muestra la posición de cada socio en tiempo real. Se acabaron los Excel desactualizados.</p>
-                <div class="stack-tags"><span>React</span><span>Supabase</span><span>Claude AI</span></div>
-              </div>
-              <div class="case-visual">
-                <div class="mock-slot">
-                  ${MOCK_FUND}
-                </div>
-                <p class="caption">Recreación ilustrativa</p>
-              </div>
-
-            </div>
-
-            <div class="case case-col reveal" id="case3">
-              <div class="case-copy">
-                ${statusLine}
-                <p class="case-cat">${CASES[2].cat}</p>
-                <h2 class="h3">Plataforma de gestión — Fondo de inversión</h2>
-                <p class="body">Un segundo fondo, un cliente distinto. Nueve socios sobre una arquitectura que mantiene los datos de cada fondo totalmente separados. El mismo sistema, escalado para otra operación.</p>
-                <div class="stack-tags"><span>React</span><span>Supabase</span><span>Multi-tenant</span><span>Importación Excel</span></div>
-              </div>
-              <div class="case-visual">
-                <div class="mock-slot">
-                  ${MOCK_MULTI}
-                </div>
-                <p class="caption">Recreación ilustrativa</p>
-              </div>
-
-            </div>
-          </div>
-
-          <!-- CASE 4 · second feature, mockup on the right -->
-          <div class="case case-feature flip reveal" id="case4">
-            <div class="case-copy">
-              ${statusLine}
-              <p class="case-cat">${CASES[3].cat}</p>
-              <h2 class="h3">Análisis de importaciones que llega solo por correo</h2>
-              <p class="body">El cliente envía por correo el archivo de importaciones y exportaciones. El sistema lo recibe, extrae solo la información que necesita, como referencia, descripción, marca y cantidad, y le devuelve el análisis listo para trabajar.</p>
-              <div class="stack-tags"><span>n8n</span><span>Correo</span><span>Excel</span></div>
-            </div>
-            <div class="case-visual">
-              ${MOCK_MAIL}
-              <p class="caption">Recreación ilustrativa</p>
-            </div>
-          </div>
-
-          <div class="case-cta reveal">
-            <p class="lead">¿Quieres algo así para tu negocio? Cuéntanos tu caso.</p>
-            <a class="btn btn-on-dark js-wa" data-wa-inline="bar" href="https://wa.me/573178878200" ${ext}>
-              <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
-              Escríbenos por WhatsApp
-            </a>
-          </div>
-
-          <div class="page-links link-row reveal">
-            ${link('/soluciones', 'Ver qué construimos')}
-            ${link('/precios', 'Ver precios')}
-          </div>
-
-        </div>
-      </div>
-    </section>
-`;
 
   /* ---------------- home: routes, proof line, collage ---------------- */
   const ROUTES = [
@@ -338,6 +222,67 @@ ${CASES.map((c, i) => `            <button type="button" class="case-tab" role="
           </div>
           <p class="caption">Recreaciones ilustrativas</p>
         </div>`;
+
+  /* ---------------- cases (/casos) ---------------- */
+  const CASES = [
+    { tab: 'Restaurante', sector: 'Restaurante', title: 'Pedidos por WhatsApp que se atienden solos',
+      body: 'Un asistente de WhatsApp entiende el pedido, confirma disponibilidad y calcula el total. Después verifica el comprobante de pago y manda la comanda a cocina. El restaurante solo cocina.',
+      made: 'WhatsApp Business, Claude, n8n y Supabase', mock: () => MOCK_WA, kind: 'chat' },
+    { tab: 'Fondo inmobiliario', sector: 'Fondo de inversión inmobiliario', title: 'Plataforma de gestión — Fondo de inversión inmobiliario',
+      body: 'Cinco socios entran a una sola plataforma que consolida el estado del fondo. Registra cada compra y venta de inmuebles y muestra la posición de cada socio en tiempo real. Se acabaron los Excel desactualizados.',
+      made: 'React, Supabase y Claude', mock: () => MOCK_FUND, kind: 'dash' },
+    { tab: 'Fondo de inversión', sector: 'Fondo de inversión', title: 'Plataforma de gestión — Fondo de inversión',
+      body: 'Un segundo fondo, un cliente distinto. Nueve socios sobre una arquitectura que mantiene los datos de cada fondo totalmente separados. El mismo sistema, escalado para otra operación.',
+      made: 'React y Supabase, con importación desde Excel', mock: () => MOCK_MULTI, kind: 'dash' },
+    { tab: 'Repuestos', sector: 'Distribuidor de repuestos diésel', title: 'Análisis de importaciones que llega solo por correo',
+      body: 'El cliente envía por correo el archivo de importaciones y exportaciones. El sistema lo recibe, extrae solo la información que necesita, como referencia, descripción, marca y cantidad, y le devuelve el análisis listo para trabajar.',
+      made: 'n8n, Claude, correo y Excel', mock: () => MOCK_MAIL, kind: 'mail' }
+  ];
+
+  // One editorial row per case, alternating sides. Three text styles: label, title, body.
+  const caseRow = (c, i) => `          <article class="case case-row${i % 2 ? ' flip' : ''} reveal" id="case${i + 1}">
+            <div class="case-copy">
+              <p class="case-meta"><span class="case-sector">${c.sector}</span><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span></p>
+              <h2 class="case-title">${c.title}</h2>
+              <p class="body">${c.body}</p>
+              <p class="body case-made">Hecho con: ${c.made}.</p>
+            </div>
+            <div class="case-visual">
+              <div class="mock-panel mock-panel--${c.kind}">
+${c.mock().replace(/^/gm, '  ')}
+              </div>
+              <p class="caption">Recreación ilustrativa</p>
+            </div>
+          </article>`;
+
+  const casosPage = () => `    <!-- ============================================================
+         CASOS — light page: header with collage, editorial rows
+    ============================================================ -->
+    <section id="casos" class="page-top casos-page">
+      <div class="container">
+        <div class="casos-top grid12">
+          <div class="casos-intro reveal">
+            <p class="eyebrow">Proyectos entregados</p>
+            <h1 class="h-section">Algunos de los proyectos <em class="accent wraps">que hemos entregado.</em></h1>
+            <p class="lead">${PROOF_LINE}</p>
+            <div class="head-actions">
+              ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHead" data-wa-inline')}
+            </div>
+          </div>
+${collage('casos-collage')}
+        </div>
+
+        <!-- Below 1024px the four cases become tabs; on desktop the tablist is hidden. -->
+        <div class="case-tabs four" role="tablist" aria-label="Proyectos entregados">
+${CASES.map((c, i) => `          <button type="button" class="case-tab" role="tab" id="tabCase${i + 1}" aria-controls="case${i + 1}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${c.tab}</button>`).join('\n')}
+        </div>
+
+        <div class="case-list">
+${CASES.map(caseRow).join('\n\n')}
+        </div>
+      </div>
+    </section>
+`;
 
   /* =============================== INICIO =============================== */
   const inicio = {
@@ -613,12 +558,13 @@ ${closing('Cuéntanos qué te está <em class="accent">quitando tiempo.</em>')}
 
   /* =============================== CASOS =============================== */
   const casos = {
-    title: 'Casos: 4 sistemas entregados y operando | Automa',
-    desc: 'Un restaurante, dos fondos de inversión y un distribuidor de repuestos diésel. Cuatro sistemas con inteligencia artificial entregados y operando hoy.',
-    ogTitle: 'Automa — Cuatro sistemas entregados y operando',
-    main: `  <main id="main">
+    title: 'Casos: proyectos entregados y operando | Automa',
+    desc: 'Un restaurante, dos fondos de inversión y un distribuidor de repuestos diésel. Sistemas con inteligencia artificial entregados y operando hoy.',
+    ogTitle: 'Automa — Proyectos entregados y operando',
+    main: `  <main id="main" class="ruled">
 
-${CASOS_PAGE}
+${casosPage()}
+${closing('¿Quieres algo así <em class="accent">para tu negocio?</em>')}
   </main>
 `
   };

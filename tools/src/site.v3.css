@@ -185,3 +185,47 @@ h2:has(> .accent.line) { max-width: none; }
   .rules-open { margin-top: 72px; }
   .rules-cols { grid-template-columns: 1fr; gap: 28px; }
 }
+
+/* ---------- Casos · light page ---------- */
+section#casos.casos-page { padding: 80px 0 var(--pad); }
+.casos-top { align-items: center; margin-bottom: 128px; }
+.casos-intro { grid-column: 1 / 6; }
+.casos-intro .lead { margin-top: 24px; }
+.casos-collage { grid-column: 7 / 13; }
+.case-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px; align-items: center; }
+.case-row + .case-row { margin-top: 128px; }
+.case-row .case-visual { order: -1; }
+.case-row.flip .case-visual { order: 1; }
+.mock-panel { display: flex; align-items: center; justify-content: center; min-height: 560px; padding: 56px 40px; background: var(--bg-soft); border-radius: 32px; }
+.mock-panel .wa-mock { zoom: .8; box-shadow: 0 2px 6px rgba(11,18,32,.08), 0 28px 64px rgba(11,18,32,.2); }
+.mock-panel .dash { box-shadow: 0 2px 6px rgba(11,18,32,.08), 0 28px 64px rgba(11,18,32,.2); }
+.case-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; font-size: .75rem; font-weight: 600; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; }
+.case-sector { color: var(--ink); }
+.case-state { display: inline-flex; align-items: center; gap: 10px; color: var(--accent-strong); }
+h2.case-title { margin: 20px 0 16px; font-family: var(--font-sans); font-size: 1.5rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; max-width: 24ch; }
+.case-row .body { max-width: 34em; }
+.case-made { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+@media (max-width: 1139px) {
+  .case-row { gap: 56px; }
+}
+@media (max-width: 1023px) {
+  section#casos.casos-page { padding-top: 56px; }
+  .casos-intro { grid-column: 1 / -1; }
+  .casos-collage { display: none; }
+  .casos-top { margin-bottom: 48px; }
+  .case-row .case-visual, .case-row.flip .case-visual { order: 0; }
+  .case-row + .case-row { margin-top: 0; }
+  .mock-panel { min-height: 0; padding: 40px 24px; }
+}
+@media (max-width: 1023px) and (min-width: 768px) {
+  #casos.tabs-on .case-row { gap: 40px; }
+}
+@media (max-width: 767px) {
+  section#casos.casos-page { padding-top: 32px; }
+  .casos-top { margin-bottom: 40px; }
+  .case-row { grid-template-columns: 1fr; gap: 32px; }
+  .mock-panel { padding: 32px 16px; border-radius: 24px; }
+  .mock-panel .wa-mock { zoom: 1; }
+  h2.case-title { font-size: 1.375rem; margin: 16px 0 12px; }
+}
