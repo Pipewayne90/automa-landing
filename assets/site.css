@@ -166,7 +166,7 @@ section { padding: var(--pad) 0; position: relative; }
 .skip-link { position: absolute; left: 16px; top: -64px; z-index: 200; background: var(--ink); color: #fff; font-weight: 600; padding: 12px 24px; border-radius: 0 0 8px 8px; }
 .skip-link:focus { top: 0; }
 
-.reveal { transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal { transition: opacity .3s var(--ease), transform .3s var(--ease); }
 /* Visible by default. The hidden state exists only once the script has run
    and opted in (html.reveal-on); see 'Reveal on scroll' in the script. */
 html.reveal-on .reveal:not(.in) { opacity: 0; transform: translateY(12px); }
@@ -1362,4 +1362,68 @@ section.soft + section.closing { padding-top: var(--s-compact); }
   .plans { grid-template-rows: none; row-gap: 16px; }
   .plan { display: flex; flex-direction: column; grid-row: auto; }
   .plan-link { align-self: flex-start; }
+}
+
+/* ============================================================
+   24 · SITE V5 — continuous canvas, endings, footer. Overrides above.
+============================================================ */
+
+/* ---------- Continuous canvas ----------
+   Light sections have no background of their own. Each section paints a very
+   soft radial wash centered on its top edge, so half of it falls into the
+   section above and the change between sections reads as light, not as an
+   edge. Pure CSS, behind the content, no layout impact. */
+.soft, #contacto, section:not(.soft) + #contacto { background: transparent; }
+main { isolation: isolate; overflow-x: clip; }
+main > section:not(:first-child)::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: 0; left: 24%; width: min(1100px, 160vw); height: min(620px, 110vw);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(16,185,129,.055), rgba(16,185,129,0));
+}
+main > section:nth-of-type(odd):not(:first-child)::before {
+  left: 76%;
+  background: radial-gradient(closest-side, rgba(100,116,139,.065), rgba(100,116,139,0));
+}
+
+/* Two faint guides on the container edges, full page height (desktop only).
+   The dark Contacto band covers them, so they stop there. */
+@media (min-width: 1024px) {
+  body {
+    background-image: linear-gradient(rgba(11,18,32,.055), rgba(11,18,32,.055)), linear-gradient(rgba(11,18,32,.055), rgba(11,18,32,.055));
+    background-size: 1px 100%, 1px 100%;
+    background-repeat: no-repeat;
+    background-position: max(24px, calc(50% - 546px)) 0, min(calc(100% - 25px), calc(50% + 545px)) 0;
+  }
+}
+
+/* Rows that are links sit exactly between the guides (no bleed past them). */
+.routes { margin-inline: 0; }
+.route, .routes .route { padding-inline: 0; margin-inline: 0; }
+.route:hover, .route:focus-visible, .route:active { background: transparent; }
+.route-title { transition: color .2s var(--ease); }
+.route:hover .route-title, .route:focus-visible .route-title { color: var(--accent-strong); }
+
+/* ---------- Siguiente paso (page ending) ---------- */
+section.next-step { padding: var(--s-standard) 0 8px; }
+.next-step .eyebrow { margin-bottom: 16px; }
+.next-route { grid-template-columns: minmax(0, 1fr) 48px; padding: 32px 0 0; border-top: 1px solid var(--line); border-bottom: 0; }
+.next-route .route-title { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.08; }
+main.ruled + .footer { border-top: 0; }
+
+/* ---------- Footer: one quiet line, hairline, columns, legal bar ---------- */
+footer { padding: 72px 0 40px; }
+.footer-top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 32px; padding-bottom: 32px; margin-bottom: 48px; border-bottom: 1px solid var(--line); }
+.footer-lead { font-size: 1.0625rem; font-weight: 500; line-height: 1.4; color: var(--ink); }
+.footer-wa { margin-top: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 1rem; }
+.footer-wa svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease); }
+.footer-wa:hover svg { transform: translateX(3px); }
+.footer-grid { row-gap: 40px; }
+.footer-bottom { margin-top: 56px; }
+
+@media (max-width: 767px) {
+  .next-route { padding: 24px 0; }
+  .next-route .route-title { font-size: 1.875rem; }
+  footer { padding-top: 56px; }
+  .footer-top { flex-direction: column; gap: 4px; margin-bottom: 40px; }
 }

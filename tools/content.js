@@ -3,7 +3,7 @@
 // Contact email: one constant, used by the footer, Contacto, Nosotros, JSON-LD and the legal pages.
 const EMAIL = 'flowautomainfo@gmail.com';
 
-module.exports = ({ waBtn, link, arrow, ext, contactBand, faqBlock, closing }) => {
+module.exports = ({ waBtn, link, arrow, ext, contactBand, faqBlock, nextStep }) => {
   const chk = '<svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>';
   const tile = id => `<span class="tile" aria-hidden="true"><svg><use href="#${id}"/></svg></span>`;
 
@@ -566,7 +566,7 @@ ${advCard('acompanamiento', 'Acompañamiento con IA', '¿Ya usas IA?',
     </section>
 
 ${faqBlock(advFaq, false, 'Antes de empezar. <em class="accent wraps line">Lo que suelen preguntarnos.</em>')}
-${closing('Cuéntanos <em class="accent">cómo opera tu negocio.</em>')}
+${nextStep('Mira proyectos que <em class="accent">ya están operando.</em>', '/casos')}
   </main>
 `
   };
@@ -580,7 +580,7 @@ ${closing('Cuéntanos <em class="accent">cómo opera tu negocio.</em>')}
 
 ${SERVICIOS('01', 'h1')}
 ${PROCESO_FULL('02')}
-${closing('Cuéntanos qué te está <em class="accent">quitando tiempo.</em>')}
+${nextStep('Mira estos sistemas <em class="accent">funcionando.</em>', '/casos')}
   </main>
 `
   };
@@ -593,7 +593,7 @@ ${closing('Cuéntanos qué te está <em class="accent">quitando tiempo.</em>')}
     main: `  <main id="main" class="ruled">
 
 ${casosPage()}
-${closing('¿Quieres algo así <em class="accent">para tu negocio?</em>')}
+${nextStep('Sabes cuánto cuesta <em class="accent">antes de empezar.</em>', '/precios')}
   </main>
 `
   };
@@ -678,7 +678,7 @@ ${closing('¿Quieres algo así <em class="accent">para tu negocio?</em>')}
     </section>
 
 ${faqBlock(generalFaq, true)}
-${closing('¿Tienes un proceso en mente? <em class="accent">Cuéntanos.</em>')}
+${nextStep('Conoce a quien <em class="accent">está detrás.</em>', '/nosotros')}
   </main>
 `
   };

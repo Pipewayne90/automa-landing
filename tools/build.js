@@ -9,7 +9,7 @@ const read = f => fs.readFileSync(path.join(SRC, f), 'utf8').replace(/\r\n/g, '\
 
 /* ---------------- assets ---------------- */
 fs.mkdirSync(path.join(REPO, 'assets'), { recursive: true });
-fs.writeFileSync(path.join(REPO, 'assets/site.css'), read('site.base.css') + read('site.add.css') + read('site.v3.css') + read('site.v4.css'));
+fs.writeFileSync(path.join(REPO, 'assets/site.css'), read('site.base.css') + read('site.add.css') + read('site.v3.css') + read('site.v4.css') + read('site.v5.css'));
 
 /* ---------------- sprite ---------------- */
 const NEW_ICONS = [
@@ -68,11 +68,14 @@ const FOOTER = `  <!-- =========================================================
   ============================================================ -->
   <footer id="footer" class="footer">
     <div class="container">
+      <div class="footer-top">
+        <p class="footer-lead">¿Tienes un proceso en mente?</p>
+        <a class="footer-wa js-wa" href="https://wa.me/573178878200" ${ext}>Escríbenos por WhatsApp<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      </div>
       <div class="footer-grid grid12">
         <div class="footer-brand">
           <p class="wordmark"><svg class="logo" viewBox="0 0 169.23 37.44" width="135.6" height="30" role="img" aria-label="Automa"><use href="#logo-automa"/></svg></p>
           <p class="small">Automatización con inteligencia artificial para negocios reales. Bogotá, Colombia.</p>
-          <a class="footer-wa js-wa" href="https://wa.me/573178878200" ${ext}>Escríbenos por WhatsApp</a>
         </div>
         <nav class="footer-nav" aria-label="Navegación del pie de página">
           <p class="footer-h">Navegación</p>
@@ -284,17 +287,15 @@ ${items}
 `;
 }
 
-/* Light closing strip: top hairline, one serif line, one WhatsApp button (page prefill). */
-function closing(line) {
+/* Page ending: a contextual next step (eyebrow + one serif row that is the link). */
+function nextStep(line, href) {
   return `    <!-- ============================================================
-         CIERRE — light strip
+         SIGUIENTE PASO
     ============================================================ -->
-    <section class="closing">
+    <section class="next-step" aria-label="Siguiente paso">
       <div class="container">
-        <div class="closing-inner reveal">
-          <p class="closing-line">${line}</p>
-          ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' data-wa-inline')}
-        </div>
+        <p class="eyebrow reveal">Siguiente paso</p>
+        <a class="route next-route reveal" href="${href}"><span class="route-title">${line}</span><span class="route-arrow" aria-hidden="true">${arrow}</span></a>
       </div>
     </section>
 `;
@@ -307,7 +308,7 @@ const faqLd = (path, qa) => ({
 const ld = graph => ({ '@context': 'https://schema.org', '@graph': graph });
 
 /* ---------------- content ---------------- */
-const C = require('./content.js')({ waBtn, link, arrow, ext, contactBand, faqBlock, closing });
+const C = require('./content.js')({ waBtn, link, arrow, ext, contactBand, faqBlock, nextStep });
 
 const PAGES = [
   { file: 'index.html', path: '/', active: '/', wa: 'general', ...C.inicio },

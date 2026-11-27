@@ -166,7 +166,7 @@ section { padding: var(--pad) 0; position: relative; }
 .skip-link { position: absolute; left: 16px; top: -64px; z-index: 200; background: var(--ink); color: #fff; font-weight: 600; padding: 12px 24px; border-radius: 0 0 8px 8px; }
 .skip-link:focus { top: 0; }
 
-.reveal { transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal { transition: opacity .3s var(--ease), transform .3s var(--ease); }
 /* Visible by default. The hidden state exists only once the script has run
    and opted in (html.reveal-on); see 'Reveal on scroll' in the script. */
 html.reveal-on .reveal:not(.in) { opacity: 0; transform: translateY(12px); }

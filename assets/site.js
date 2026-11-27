@@ -13,12 +13,15 @@
     asesoria: 'Hola Juan, quiero información sobre la asesoría de Automa.',
     soluciones: 'Hola Juan, vi las soluciones de Automa y quiero automatizar un proceso de mi negocio.',
     casos: 'Hola Juan, vi los casos de Automa y quiero algo así para mi negocio.',
-    precios: 'Hola Juan, quiero saber cuánto costaría automatizar un proceso de mi negocio.'
+    precios: 'Hola Juan, quiero saber cuánto costaría automatizar un proceso de mi negocio.',
+    diagnostico: 'Hola Juan, quiero un diagnóstico para mi negocio.',
+    acompanamiento: 'Hola Juan, quiero información sobre el acompañamiento con IA.'
   };
   var MSG_PAGE = MSGS[document.body.getAttribute('data-wa')] || MSGS.general;
   var waUrl = function (t) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); };
 
-  each('.js-wa', function (a) { a.href = waUrl(MSG_PAGE); });
+  // A link can ask for its own message with data-wa-msg (e.g. the Asesoría formats).
+  each('.js-wa', function (a) { a.href = waUrl(MSGS[a.getAttribute('data-wa-msg')] || MSG_PAGE); });
   var ctaPricing = document.getElementById('ctaPricing');
   if (ctaPricing) ctaPricing.href = waUrl(MSGS.precios);
   var ctaContact = document.getElementById('ctaContact');
@@ -73,10 +76,16 @@
     var ioAlive = false;
     var revealObs = new IntersectionObserver(function (entries, obs) {
       ioAlive = true;
+      // Blocks that enter together fade in 60ms apart. The delay is removed
+      // afterwards so it never slows down hover transitions.
+      var n = 0;
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        en.target.classList.add('in');
-        obs.unobserve(en.target);
+        var el = en.target;
+        el.style.transitionDelay = Math.min(n++, 4) * 60 + 'ms';
+        setTimeout(function () { el.style.transitionDelay = ''; }, 700);
+        el.classList.add('in');
+        obs.unobserve(el);
       });
     }, { threshold: 0.05, rootMargin: '0px 0px -10% 0px' });
     revealEls.forEach(function (el) {
