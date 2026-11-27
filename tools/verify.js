@@ -54,13 +54,17 @@ async function launch(extra = []) {
   const pending = new Map(), listeners = new Set();
   ws.onmessage = e => {
     const m = JSON.parse(e.data);
-    if (m.id) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.rej(new Error(m.error.message)) : p.res(m.result); }
+    if (m.id) { const p = pending.get(m.id); if (!p) return; pending.delete(m.id); m.error ? p.rej(new Error(m.error.message)) : p.res(m.result); }
     else listeners.forEach(l => l(m));
   };
+  // Every command times out, so a stalled page fails loudly instead of hanging the run.
   const send = (method, params = {}, sessionId) => new Promise((res, rej) => {
-    const i = ++id; pending.set(i, { res, rej });
+    const i = ++id;
+    const t = setTimeout(() => { pending.delete(i); rej(new Error('CDP timeout: ' + method)); }, 30000);
+    pending.set(i, { res: v => { clearTimeout(t); res(v); }, rej: e => { clearTimeout(t); rej(e); } });
     ws.send(JSON.stringify({ id: i, method, params, sessionId }));
   });
+  ws.onclose = () => { for (const p of pending.values()) p.rej(new Error('CDP connection closed')); pending.clear(); };
   const close = async () => {
     try { await send('Browser.close'); } catch (e) {}
     ws.close(); await sleep(300); proc.kill();
@@ -155,7 +159,10 @@ function meanBrightness(buf) {
     for (const w of WIDTHS) {
       const mobile = w < 768;
       for (const p of PAGES) {
-        const page = await newPage(b, { width: w, height: mobile ? 800 : 900, mobile });
+        let page;
+        try {
+        page = await newPage(b, { width: w, height: mobile ? 800 : 900, mobile });
+        console.log('checking', p, w);
         const status = await page.goto(BASE + p);
         if (p !== '/no-existe' && status !== 200) fail(`${p} status ${status}`);
         if (p === '/no-existe' && status !== 404) fail(`404 page status ${status}`);
@@ -200,7 +207,8 @@ function meanBrightness(buf) {
             if (t !== want + '\n\nSector: Restaurante') fail(`chip prefill ${p}: ${t}`);
           }
         }
-        await page.close();
+        } catch (e) { fail(p + ' @' + w + ': ' + e.message); }
+        if (page) await page.close().catch(() => {});
       }
       console.log('widths done', w);
     }
