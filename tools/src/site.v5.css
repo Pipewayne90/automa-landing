@@ -344,3 +344,7 @@ h2.cmp-head { padding: 0 0 8px; }
   .cmp-cta { padding: 32px 0 0; }
   .cmp-cta .btn { width: 100%; }
 }
+/* Open comparison: without a container, the column titles carry the structure. */
+h2.cmp-head { font-size: clamp(2.25rem, 3.2vw, 2.875rem); line-height: 1.06; padding-bottom: 12px; }
+.cmp-label { color: var(--ink-2); }
+@media (max-width: 767px) { h2.cmp-head { font-size: 2.125rem; } }
