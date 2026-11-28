@@ -57,7 +57,7 @@ ${miniRows([[90, 'Sin respuesta', 'Mensaje enviado'], [72, 'Cliente inactivo', '
           <p class="eyebrow">Qué construimos</p>
           <${h} class="h-section">Sistemas que acompañan a tu cliente. <em class="accent wraps line">De principio a fin.</em></${h}>
           <p class="lead">Cada negocio pierde tiempo en un lugar distinto. Así se ve el recorrido de tu cliente cuando el sistema hace la parte repetitiva.</p>
-          ${link('/asesoria', '¿No sabes cuál necesitas? Conoce la asesoría')}
+          ${link('/asesoria', '¿No sabes cuál necesitas? Conoce la&nbsp;asesoría')}
         </div>
 
         <div class="journey" id="recorrido">
@@ -97,7 +97,7 @@ ${JOURNEY.map((s, i) => `                <div class="jp-item jp-${s[5]}${i ? '' 
     ['i-step1', '01', 'Conversación', 'Nos cuentas qué te consume el día. Sin formularios largos ni propuestas antes de entender el problema.'],
     ['i-step2', '02', 'Propuesta clara', 'Qué vamos a automatizar, cómo funciona, cuánto cuesta y cómo se divide por etapas. En español, sin&nbsp;tecnicismos.'],
     ['i-step3', '03', 'Construcción', 'Lo probamos con datos reales de tu negocio. Lo ves funcionando antes del pago final.'],
-    ['i-step4', '04', 'Entrega y soporte', 'Queda entregado, funcionando y monitoreado. Si tu negocio cambia, lo ajustamos.']
+    ['i-step4', '04', 'Entrega y soporte', 'Queda entregado, funcionando y monitoreado. Si tu negocio cambia, lo&nbsp;ajustamos.']
   ];
 
   const PROCESO_FULL = n => `    <!-- ============================================================
@@ -267,16 +267,16 @@ ${STEPS4.map(([i, num, t, b]) => `          <li class="step reveal">${tile(i)}<s
   const CASES = [
     { tab: 'Restaurante', sector: 'Restaurante', title: 'Pedidos por WhatsApp que se atienden solos',
       body: 'Un asistente de WhatsApp entiende el pedido, confirma disponibilidad y calcula el total. Después verifica el comprobante de pago y manda la comanda a cocina. El restaurante solo cocina.',
-      made: 'WhatsApp Business, Claude, n8n y Supabase', mock: () => MOCK_WA, kind: 'chat' },
+      made: 'WhatsApp Business, Claude, n8n y&nbsp;Supabase', mock: () => MOCK_WA, kind: 'chat' },
     { tab: 'Fondo inmobiliario', sector: 'Fondo de inversión inmobiliario', title: 'La posición de cada socio, al día y en un solo lugar',
-      body: 'Cinco socios entran a una sola plataforma que consolida el estado del fondo. Registra cada compra y venta de inmuebles y muestra la posición de cada socio en tiempo real. Se acabaron los archivos de Excel desactualizados.',
-      made: 'React, Supabase y Claude', mock: () => MOCK_FUND, kind: 'dash' },
+      body: 'Cinco socios entran a una sola plataforma que consolida el estado del fondo. Registra cada compra y venta de inmuebles y muestra la posición de cada socio en tiempo real. Se acabaron los archivos de Excel&nbsp;desactualizados.',
+      made: 'React, Supabase y&nbsp;Claude', mock: () => MOCK_FUND, kind: 'dash' },
     { tab: 'Fondo de inversión', sector: 'Fondo de inversión', title: 'Nueve socios, cada fondo con sus datos aparte',
       body: 'Un segundo fondo, un cliente distinto. Nueve socios sobre una plataforma que mantiene los datos de cada fondo totalmente separados. El mismo sistema, adaptado a otra operación.',
-      made: 'React y Supabase, con importación desde Excel', mock: () => MOCK_MULTI, kind: 'dash' },
+      made: 'React y Supabase, con importación desde&nbsp;Excel', mock: () => MOCK_MULTI, kind: 'dash' },
     { tab: 'Repuestos', sector: 'Distribuidor de repuestos diésel', title: 'Análisis de importaciones que llega solo por correo',
       body: 'El cliente envía por correo el archivo de importaciones y exportaciones. El sistema lo recibe, extrae solo la información que necesita, como referencia, descripción, marca y cantidad, y le devuelve el análisis listo para trabajar.',
-      made: 'n8n, Claude, correo y Excel', mock: () => MOCK_MAIL, kind: 'mail' }
+      made: 'n8n, Claude, correo y&nbsp;Excel', mock: () => MOCK_MAIL, kind: 'mail' }
   ];
 
   // One editorial row per case, alternating sides. Three text styles: label, title, body.
@@ -382,7 +382,7 @@ ${CASES.map(caseRow).join('\n\n')}
           <div class="problem-copy reveal">
             <h2>Tus mejores horas se van en tareas que <em class="accent">no te necesitan.</em></h2>
             <p class="lead">Confirmar citas una por una, responder las mismas preguntas, perseguir clientes que no contestaron. Y fuera de horario, nadie responde y la venta se pierde.</p>
-            <p class="lead">Un sistema puede hacer ese trabajo por ti. Prueba el interruptor.</p>
+            <p class="lead">Un sistema puede hacer ese trabajo por ti. Prueba el&nbsp;interruptor.</p>
           </div>
 
           <div class="problem-visual reveal">
@@ -497,13 +497,13 @@ ${contactBand()}
   // Comparison: two columns whose rows line up (subgrid). Three text styles: serif, label, body.
   const FORMATS = [
     { id: 'diagnostico', tab: 'Diagnóstico', name: 'Diagnóstico', q: '¿No sabes qué automatizar?',
-      who: 'Dueños de negocio que sienten que pierden tiempo, pero no saben por dónde empezar o les preocupa cambiar su forma de trabajar.',
+      who: 'Dueños de negocio que sienten que pierden tiempo, pero no saben por dónde empezar o les preocupa cambiar su forma de&nbsp;trabajar.',
       label: 'Qué recibes', items: [
         'Una conversación para entender tu operación',
         'Un mapa de los procesos que más tiempo consumen',
         'Qué automatizar primero y qué no vale la pena',
         'Opciones de cómo hacerlo, con distintas herramientas y niveles de inversión',
-        'Un documento claro, en español y sin tecnicismos'],
+        'Un documento claro, en español y sin&nbsp;tecnicismos'],
       format: 'Conversación, revisión de tu operación y documento final.',
       cta: 'Quiero un diagnóstico', msg: 'diagnostico' },
     { id: 'acompanamiento', tab: 'Acompañamiento', name: 'Acompañamiento con IA', q: '¿Ya usas IA?',
@@ -546,7 +546,7 @@ ${f.items.map(t => `                <li>${chk}${t}</li>`).join('\n')}
             <p class="lead">No necesitas tener nada construido. Revisamos tu operación y te decimos qué automatizar, cómo y con qué herramientas, incluso lo que puedes hacer por tu cuenta.</p>
             <div class="head-actions">
               ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHead" data-wa-inline')}
-              ${link('/soluciones', '¿Ya sabes qué necesitas? Mira lo que construimos')}
+              ${link('/soluciones', '¿Ya sabes qué necesitas? Mira lo que&nbsp;construimos')}
             </div>
           </div>
 
@@ -593,7 +593,7 @@ ${FORMATS.map(cmpCol).join('\n')}
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Cómo funciona</p>
-          <h2>Tres pasos. <em class="accent wraps line">Sin compromiso de implementar.</em></h2>
+          <h2>Tres pasos. <em class="accent wraps line">Sin compromiso de&nbsp;implementar.</em></h2>
         </div>
 
         <ol class="steps steps-3">
@@ -643,8 +643,8 @@ ${nextStep('Sabes cuánto cuesta <em class="accent">antes de empezar.</em>', '/p
     ['¿Cuánto tarda tener el sistema funcionando?', 'Depende del alcance. Un sistema sencillo puede estar listo en pocos días; un asistente de WhatsApp o una plataforma de gestión toma más. En la propuesta queda el plan por etapas y lo que necesitamos de tu parte en cada una.'],
     ['¿Necesito saber de tecnología para usarlo?', 'No. El sistema se entrega funcionando y con capacitación. Lo que necesitas cambiar seguido, como precios, horarios o mensajes, queda en herramientas que ya conoces.'],
     ['¿Qué pasa si la inteligencia artificial responde algo mal?', 'El sistema opera dentro de reglas que definimos contigo. Cuando algo sale de lo previsto, le pasa la conversación a una persona. Antes de entregarlo lo probamos con casos reales de tu negocio, y durante el mantenimiento lo seguimos ajustando.'],
-    ['¿De quién es el sistema?', 'Si contratas solo la implementación, los desarrollos hechos para tu proyecto pasan a ser tuyos al completar el pago. Si contratas implementación con mantenimiento, recibes una licencia de uso mientras el contrato esté vigente. Todo está detallado en nuestros <a href="/terminos">Términos y Condiciones</a>.'],
-    ['¿Qué pasa con los datos de mis clientes?', 'Cada cliente opera en un entorno separado y los datos no se mezclan. Actuamos como encargados del tratamiento y seguimos las instrucciones de tu negocio, conforme a la Ley 1581 de 2012. Consulta nuestra <a href="/privacidad">Política de Privacidad</a>.'],
+    ['¿De quién es el sistema?', 'Si contratas solo la implementación, los desarrollos hechos para tu proyecto pasan a ser tuyos al completar el pago. Si contratas implementación con mantenimiento, recibes una licencia de uso mientras el contrato esté vigente. Todo está detallado en nuestros <a href="/terminos">Términos y&nbsp;Condiciones</a>.'],
+    ['¿Qué pasa con los datos de mis clientes?', 'Cada cliente opera en un entorno separado y los datos no se mezclan. Actuamos como encargados del tratamiento y seguimos las instrucciones de tu negocio, conforme a la Ley 1581 de 2012. Consulta nuestra <a href="/privacidad">Política de&nbsp;Privacidad</a>.'],
     ['¿Trabajan con negocios fuera de Bogotá?', 'Sí. Todo el sistema funciona por WhatsApp y en la nube, así que no necesitamos estar en tu ciudad para construirlo ni para darle soporte. Hoy nuestros proyectos entregados son en Bogotá, y las reuniones y la implementación las hacemos a distancia para cualquier negocio en Colombia.'],
     ['¿Y si al final no funciona como esperaba?', 'Ves el sistema funcionando antes del pago final. Si en la entrega no cumple lo que quedó escrito en la propuesta, lo ajustamos hasta que lo cumpla.']
   ];
@@ -697,7 +697,7 @@ ${nextStep('Sabes cuánto cuesta <em class="accent">antes de empezar.</em>', '/p
             <p class="plan-figure"><span class="plan-text">desde</span> $400.000</p>
             <p class="plan-text plan-sub">COP al mes · sin permanencia</p>
             <ul class="plan-list">
-              <li>${chk}Monitoreo del sistema en producción</li>
+              <li>${chk}Monitoreo del sistema en&nbsp;producción</li>
               <li>${chk}Corrección de fallas del sistema</li>
               <li>${chk}Ajustes menores cuando cambie tu operación</li>
               <li>${chk}Infraestructura incluida</li>
@@ -762,7 +762,7 @@ ${nextStep('Conoce a quien <em class="accent">está detrás.</em>', '/nosotros')
           <div class="about-text reveal">
             <h2 class="about-name">Juan Campo</h2>
             <p class="about-role">Fundador de Automa · Ingeniero Industrial</p>
-            <p class="body">Ingeniero Industrial de la Javeriana, con un Máster en Dirección de Marketing y Gestión Comercial de ESIC Business School, en Barcelona.</p>
+            <p class="body">Ingeniero Industrial de la Javeriana, con un Máster en Dirección de Marketing y Gestión Comercial de ESIC Business School, en&nbsp;Barcelona.</p>
             <p class="body">Gestioné pauta digital para Frito Lay, Gatorade y Kaiser Permanente en Omnicom Media Group. Después lideré las operaciones de ecommerce en Amazon para mercados europeos en Mars Inc.</p>
             <p class="body">Al volver a Colombia vi el mismo patrón en todos lados: gente muy capaz perdiendo sus mejores horas en tareas que no la necesitaban. Automa nació ahí.</p>
             <p class="body">Por eso Automa une tres cosas que pocas veces van juntas: ingeniería de procesos para entender cómo opera tu negocio, atracción de clientes para traer más ventas y automatización con IA para que la operación no dependa de hacerlo todo a mano.</p>
