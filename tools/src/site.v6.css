@@ -184,3 +184,80 @@ main::before, #contacto::before { content: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .route::before, .route-arrow, .route-arrow::before, .nav-ind, .btn-primary, .btn-primary::after, .collage-item > * { transition: none; }
 }
+
+/* ---------- Demos: members start hidden while the component waits for its first play ----------
+   site.js plays them in view and sets data-motion-state="final"; without JS a
+   <noscript> style shows them, and reduced motion shows them at once. */
+[data-motion-state="ready"] :is(.doc-row, .doc-foot, .mini-row, .bubble, .ok-pill, .bar, .act-row, tbody tr, .import-row, .mail-row, .extract-head, .iso-badge, .pull p) { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  [data-motion-state="ready"] :is(.doc-row, .doc-foot, .mini-row, .bubble, .ok-pill, .bar, .act-row, tbody tr, .import-row, .mail-row, .extract-head, .iso-badge, .pull p) { opacity: 1; }
+}
+.doc-bar i { transform-origin: 0 50%; }
+.chart .bar { transform-origin: 50% 100%; }
+
+/* ---------- Asesoría · header 5/7: title | the diagnostic deliverable ---------- */
+@media (min-width: 1024px) {
+  .adv-top .page-head { grid-column: 1 / 6; }
+  .doc-preview { grid-column: 6 / 13; }
+}
+
+/* ---------- Steps: white cards joined by the flow (Soluciones and Asesoría) ---------- */
+.steps-wrap { position: relative; }
+.steps-flow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; overflow: visible; pointer-events: none; }
+.steps-flow .sf-path { fill: none; stroke: rgba(11,18,32,.14); stroke-width: 1; }
+.steps-flow .sf-trail { fill: none; stroke: #10B981; stroke-width: 1.5; stroke-linecap: round; }
+.steps-flow .sf-dot { opacity: 0; }
+.steps-flow .sf-dot circle { fill: #10B981; }
+.steps-flow .sf-dot .halo { opacity: .2; }
+[data-motion-state="final"] .steps-flow .sf-trail { stroke-dashoffset: 0; }
+.flow-steps { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.flow-steps--3 { --n: 3; }
+.fstep { position: relative; padding: 28px 28px 32px; background: #fff; border: 1px solid var(--card-border); border-radius: 20px; box-shadow: var(--card-shadow); }
+.fstep::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 1.5px solid rgba(16,185,129,.6); box-shadow: 0 0 0 4px rgba(16,185,129,.08), 0 18px 40px -20px rgba(16,185,129,.5); opacity: 0; pointer-events: none; }
+.fstep-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.fstep-top .eyebrow { margin: 0; }
+.fstep .tile { position: relative; }
+.fstep .tile::after { content: ""; position: absolute; inset: -4px; border-radius: 14px; border: 1.5px solid rgba(16,185,129,.55); opacity: 0; }
+[data-motion-state="final"] .fstep .tile::after { opacity: 1; }
+.fstep h3 { margin: 0 0 8px; }
+.fstep .body { max-width: none; }
+@media (max-width: 1023px) {
+  .flow-steps, .flow-steps--3 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .fstep { padding: 24px; }
+  .fstep-top { margin-bottom: 20px; }
+}
+
+/* ---------- Reglas que no negociamos: its own white card ---------- */
+.rules-card { margin-top: 24px; padding: 48px; background: #fff; border: 1px solid var(--card-border); border-radius: 24px; box-shadow: var(--card-shadow); }
+.rules-card .rules-title { margin: 0 0 36px; }
+.rules-card .rules-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.rules-card .rule-col { padding: 0 32px; border-top: 0; }
+.rules-card .rule-col:first-child { padding-left: 0; }
+.rules-card .rule-col:last-child { padding-right: 0; }
+.rules-card .rule-col + .rule-col { border-left: 1px solid var(--hair); }
+.rules-card .rule-col::before { content: ""; display: block; width: 24px; height: 2px; margin-bottom: 16px; border-radius: 2px; background: var(--accent); }
+.rules-card .rule-col h4 { margin: 0 0 8px; }
+.rules-card .rule-col .body { max-width: none; }
+@media (max-width: 767px) {
+  .rules-card { padding: 28px 24px; }
+  .rules-card .rules-title { margin-bottom: 24px; }
+  .rules-card .rules-cols { grid-template-columns: minmax(0, 1fr); }
+  .rules-card .rule-col, .rules-card .rule-col:first-child, .rules-card .rule-col:last-child { padding: 24px 0; }
+  .rules-card .rule-col:first-child { padding-top: 0; }
+  .rules-card .rule-col:last-child { padding-bottom: 0; }
+  .rules-card .rule-col + .rule-col { border-left: 0; border-top: 1px solid var(--hair); }
+}
+
+/* ---------- Soluciones · journey 7/5, mockup on a mint plate, 8/4 strip ---------- */
+@media (min-width: 1024px) {
+  .journey-steps { grid-column: 1 / 8; }
+  .journey-panel { grid-column: 8 / 13; }
+}
+.jp-frame { background: var(--mint); }
+.sol-strip { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; margin-top: var(--s-compact); }
+.sol-strip .small { grid-column: 1 / 9; margin: 0; color: var(--ink-2); max-width: var(--measure); }
+.sol-strip .link { grid-column: 9 / 13; justify-self: start; }
+@media (max-width: 1023px) {
+  .sol-strip { display: block; }
+  .sol-strip .link { margin-top: 12px; }
+}

@@ -48,6 +48,7 @@
   <link rel="preload" href="/fonts/geist-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  <noscript><style>[data-motion-state="ready"] :is(.doc-row,.doc-foot,.mini-row,.bubble,.ok-pill,.bar,.act-row,tbody tr,.import-row,.mail-row,.extract-head,.iso-badge,.pull p){opacity:1!important}</style></noscript>
 </head>
 
 <body data-wa="asesoria">
@@ -149,7 +150,7 @@
 
           <!-- Illustrative Diagnóstico deliverable (>=1024px only). Generic rows, no numbers. -->
           <figure class="doc-preview reveal">
-            <div class="doc-card" role="img" aria-label="Ejemplo ilustrativo de un diagnóstico de procesos: cada proceso con su prioridad, esfuerzo e impacto">
+            <div class="doc-card" data-motion="diagnostico" data-motion-kind="once" data-motion-state="ready" role="img" aria-label="Ejemplo ilustrativo de un diagnóstico de procesos: cada proceso con su prioridad, esfuerzo e impacto">
               <div class="doc-head" aria-hidden="true"><span class="doc-title">Diagnóstico de procesos</span><span class="skel-l" style="width:72px"></span></div>
               <div class="doc-cols" aria-hidden="true"><span>Proceso</span><span>Prioridad</span><span>Esfuerzo</span><span>Impacto</span></div>
               <div class="doc-row" aria-hidden="true"><span class="doc-proc">Confirmación de citas</span><span class="doc-tag is-first">Automatizar primero</span><span class="doc-bar"><i style="width:30%"></i></span><span class="doc-bar"><i style="width:88%"></i></span></div>
@@ -167,7 +168,8 @@
     <!-- ============================================================
          FORMATOS — los dos formatos comparados fila por fila
     ============================================================ -->
-    <section class="formats">
+    <section class="formats has-panel">
+      <div class="panel-mint">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Dos formatos</p>
@@ -217,6 +219,7 @@
           </div>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- ============================================================
@@ -229,11 +232,14 @@
           <h2>Tres pasos. <em class="accent wraps line">Sin compromiso de&nbsp;implementar.</em></h2>
         </div>
 
-        <ol class="steps steps-3">
-          <li class="step reveal"><span class="tile" aria-hidden="true"><svg><use href="#i-step1"/></svg></span><span class="step-num" aria-hidden="true">01</span><div><h3>Conversación inicial sin costo</h3><p class="body">Nos cuentas cómo opera tu negocio y dónde se te va el tiempo.</p></div></li>
-          <li class="step reveal"><span class="tile" aria-hidden="true"><svg><use href="#i-step2"/></svg></span><span class="step-num" aria-hidden="true">02</span><div><h3>Propuesta de alcance</h3><p class="body">Te decimos qué incluye, cuántas sesiones toma y cuánto cuesta antes de empezar.</p></div></li>
-          <li class="step reveal"><span class="tile" aria-hidden="true"><svg><use href="#i-step4"/></svg></span><span class="step-num" aria-hidden="true">03</span><div><h3>Sesiones y entrega</h3><p class="body">Trabajamos sobre tu operación real. Al final sabes qué hacer, cómo y con qué.</p></div></li>
-        </ol>
+        <div class="steps-wrap" data-motion="pasos" data-motion-kind="once" data-motion-state="ready">
+          <svg class="steps-flow" aria-hidden="true" focusable="false"></svg>
+          <ol class="flow-steps flow-steps--3">
+            <li class="fstep"><div class="fstep-top"><span class="tile" aria-hidden="true"><svg><use href="#i-step1"/></svg></span><p class="eyebrow">Paso 1</p></div><h3>Conversación inicial sin costo</h3><p class="body">Nos cuentas cómo opera tu negocio y dónde se te va el tiempo.</p></li>
+            <li class="fstep"><div class="fstep-top"><span class="tile" aria-hidden="true"><svg><use href="#i-step2"/></svg></span><p class="eyebrow">Paso 2</p></div><h3>Propuesta de alcance</h3><p class="body">Te decimos qué incluye, cuántas sesiones toma y cuánto cuesta antes de empezar.</p></li>
+            <li class="fstep"><div class="fstep-top"><span class="tile" aria-hidden="true"><svg><use href="#i-step4"/></svg></span><p class="eyebrow">Paso 3</p></div><h3>Sesiones y entrega</h3><p class="body">Trabajamos sobre tu operación real. Al final sabes qué hacer, cómo y con qué.</p></li>
+          </ol>
+        </div>
       </div>
     </section>
 

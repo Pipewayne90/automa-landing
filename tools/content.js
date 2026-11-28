@@ -6,6 +6,14 @@ const EMAIL = 'flowautomainfo@gmail.com';
 module.exports = ({ waBtn, link, arrow, ext, contactBand, faqBlock, nextStep }) => {
   const chk = '<svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>';
   const tile = id => `<span class="tile" aria-hidden="true"><svg><use href="#${id}"/></svg></span>`;
+  // Steps as white cards joined by the flow motif: a thin path behind the cards; in view, an emerald
+  // dot travels from the first to the last step once and each card lights up as it is reached (site.js).
+  const flowSteps = (steps, name) => `        <div class="steps-wrap" data-motion="${name}" data-motion-kind="once" data-motion-state="ready">
+          <svg class="steps-flow" aria-hidden="true" focusable="false"></svg>
+          <ol class="flow-steps flow-steps--${steps.length}">
+${steps.map(([icon, title, body], i) => `            <li class="fstep"><div class="fstep-top">${tile(icon)}<p class="eyebrow">Paso ${i + 1}</p></div><h3>${title}</h3><p class="body">${body}</p></li>`).join('\n')}
+          </ol>
+        </div>`;
 
   /* ======================= shared section bodies ======================= */
 
@@ -558,7 +566,7 @@ ${f.items.map(t => `                <li>${chk}${t}</li>`).join('\n')}
 
           <!-- Illustrative Diagnóstico deliverable (>=1024px only). Generic rows, no numbers. -->
           <figure class="doc-preview reveal">
-            <div class="doc-card" role="img" aria-label="Ejemplo ilustrativo de un diagnóstico de procesos: cada proceso con su prioridad, esfuerzo e impacto">
+            <div class="doc-card" data-motion="diagnostico" data-motion-kind="once" data-motion-state="ready" role="img" aria-label="Ejemplo ilustrativo de un diagnóstico de procesos: cada proceso con su prioridad, esfuerzo e impacto">
               <div class="doc-head" aria-hidden="true"><span class="doc-title">Diagnóstico de procesos</span><span class="skel-l" style="width:72px"></span></div>
               <div class="doc-cols" aria-hidden="true"><span>Proceso</span><span>Prioridad</span><span>Esfuerzo</span><span>Impacto</span></div>
 ${DOC_ROWS.map(([p, tag, cls, eff, imp]) => `              <div class="doc-row" aria-hidden="true"><span class="doc-proc">${p}</span><span class="doc-tag ${cls}">${tag}</span><span class="doc-bar"><i style="width:${eff}%"></i></span><span class="doc-bar"><i style="width:${imp}%"></i></span></div>`).join('\n')}
@@ -573,7 +581,8 @@ ${DOC_ROWS.map(([p, tag, cls, eff, imp]) => `              <div class="doc-row" 
     <!-- ============================================================
          FORMATOS — los dos formatos comparados fila por fila
     ============================================================ -->
-    <section class="formats">
+    <section class="formats has-panel">
+      <div class="panel-mint">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Dos formatos</p>
@@ -590,6 +599,7 @@ ${FORMATS.map(cmpCol).join('\n')}
           </div>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- ============================================================
@@ -602,11 +612,11 @@ ${FORMATS.map(cmpCol).join('\n')}
           <h2>Tres pasos. <em class="accent wraps line">Sin compromiso de&nbsp;implementar.</em></h2>
         </div>
 
-        <ol class="steps steps-3">
-          <li class="step reveal">${tile('i-step1')}<span class="step-num" aria-hidden="true">01</span><div><h3>Conversación inicial sin costo</h3><p class="body">Nos cuentas cómo opera tu negocio y dónde se te va el tiempo.</p></div></li>
-          <li class="step reveal">${tile('i-step2')}<span class="step-num" aria-hidden="true">02</span><div><h3>Propuesta de alcance</h3><p class="body">Te decimos qué incluye, cuántas sesiones toma y cuánto cuesta antes de empezar.</p></div></li>
-          <li class="step reveal">${tile('i-step4')}<span class="step-num" aria-hidden="true">03</span><div><h3>Sesiones y entrega</h3><p class="body">Trabajamos sobre tu operación real. Al final sabes qué hacer, cómo y con qué.</p></div></li>
-        </ol>
+${flowSteps([
+          ['i-step1', 'Conversación inicial sin costo', 'Nos cuentas cómo opera tu negocio y dónde se te va el tiempo.'],
+          ['i-step2', 'Propuesta de alcance', 'Te decimos qué incluye, cuántas sesiones toma y cuánto cuesta antes de empezar.'],
+          ['i-step4', 'Sesiones y entrega', 'Trabajamos sobre tu operación real. Al final sabes qué hacer, cómo y con qué.']
+        ], 'pasos')}
       </div>
     </section>
 

@@ -52,7 +52,7 @@ function QA_LIB() {
     return `${e.tagName.toLowerCase()}${c}${t ? ' «' + t + '»' : ''}`;
   };
   // Components: checked as one block (their inside is not on the page grid).
-  Q.COMP = '.mock-card,.doc-preview,.doc-card,.dash,.wa-mock,.collage-wrap,.collage,.compare,.plan,.plans,.step,.steps,.journey-steps,.stages,.journey-panel,.rules-panel,.faq-list,#faqList,.routes,.proj-list,.case-index,.case-media,.portrait,.chips,.contact-founder,.info-card,table,.meta-row,.btn,.btn-secondary,.nf-links,.flow,.assure,.head-actions,.hero-ctas,.closing-inner,.footer-links,.legal-toc,.sector-chips,.contact-secondary,.feed-card,.day-card,.next-link,.plans-foot,.stage-svc';
+  Q.COMP = '.mock-card,.fstep,.flow-steps,.steps-wrap,.rules-card,.sol-strip .link,.doc-preview,.doc-card,.dash,.wa-mock,.collage-wrap,.collage,.compare,.plan,.plans,.step,.steps,.journey-steps,.stages,.journey-panel,.rules-panel,.faq-list,#faqList,.routes,.proj-list,.case-index,.case-media,.portrait,.chips,.contact-founder,.info-card,table,.meta-row,.btn,.btn-secondary,.nf-links,.flow,.assure,.head-actions,.hero-ctas,.closing-inner,.footer-links,.legal-toc,.sector-chips,.contact-secondary,.feed-card,.day-card,.next-link,.plans-foot,.stage-svc';
   Q.LEAF = 'p,h1,h2,h3,h4,li,figcaption,blockquote,a,button,img,figure,dt,dd,label';
   Q.isHeader = e => !!e.closest('.section-head,.page-head,.faq-head,.legal-hero,.casos-intro') || e.matches('.eyebrow,h1,h2,.lead,.hero-eyebrow');
   Q.stickyRect = e => {
@@ -275,7 +275,8 @@ function QA_LIB() {
       if (kind !== 'loop' && kind !== 'once') return;
       const r = root.getBoundingClientRect();
       const inView = r.bottom > 0 && r.top < vh && r.width > 0;
-      roots.set(root.getAttribute('data-motion'), { inView, kind });
+      // Parts of one component (e.g. the mockups of the Soluciones panel) share a group name.
+      roots.set(root.getAttribute('data-motion-group') || root.getAttribute('data-motion'), { inView, kind });
     });
     return { inView: [...roots].filter(([, v]) => v.inView).map(([k]) => k), all: [...roots.keys()], stray: [...new Set(stray)] };
   };

@@ -249,13 +249,13 @@
     // Desktop: the rows sit in a track inside a list of fixed height; a new row
     // enters at the top and the track slides down (transform only, so nothing
     // around the card moves); the row pushed out at the bottom is then removed.
-    var track = document.createElement('div');
-    track.className = 'feed-track';
-    while (feedList.firstChild) track.appendChild(feedList.firstChild);
-    feedList.appendChild(track);
+    var feedTrack = document.createElement('div');
+    feedTrack.className = 'feed-track';
+    while (feedList.firstChild) feedTrack.appendChild(feedList.firstChild);
+    feedList.appendChild(feedTrack);
     var lockList = function () {
       feedList.style.height = '';
-      if (window.matchMedia('(min-width: 1024px)').matches) feedList.style.height = track.offsetHeight + 'px';
+      if (window.matchMedia('(min-width: 1024px)').matches) feedList.style.height = feedTrack.offsetHeight + 'px';
     };
     lockList();
     addEventListener('resize', debounce(lockList, 200));
@@ -263,11 +263,11 @@
     var pushEvent = function () {
       var row = makeRow(EVENTS[cursor % EVENTS.length]);
       cursor++;
-      track.insertBefore(row, track.firstChild);
+      feedTrack.insertBefore(row, feedTrack.firstChild);
       stampTimes();
-      var trim = function () { var items = track.querySelectorAll('.feed-item'); for (var i = 4; i < items.length; i++) track.removeChild(items[i]); };
-      if (!track.animate) { trim(); return; }
-      track.animate([{ transform: 'translateY(' + (-row.offsetHeight) + 'px)' }, { transform: 'translateY(0)' }], { duration: 560, easing: 'cubic-bezier(.2,.7,.2,1)' }).onfinish = trim;
+      var trim = function () { var items = feedTrack.querySelectorAll('.feed-item'); for (var i = 4; i < items.length; i++) feedTrack.removeChild(items[i]); };
+      if (!feedTrack.animate) { trim(); return; }
+      feedTrack.animate([{ transform: 'translateY(' + (-row.offsetHeight) + 'px)' }, { transform: 'translateY(0)' }], { duration: 560, easing: 'cubic-bezier(.2,.7,.2,1)' }).onfinish = trim;
       row.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 120, easing: 'ease-out', fill: 'backwards' });
     };
     // Below 1024px the rows are fixed-height slots: contents fade out, move
@@ -510,6 +510,151 @@
     });
   }
 
+  /* ---------- Demo helpers ----------
+     settle(): when every animation of a demo has finished, mark the final state
+     and drop the animations (the final state is plain CSS). */
+  var EASE_OUT = 'cubic-bezier(.2,.7,.2,1)';
+  var settle = function (anims, done) {
+    anims = anims.filter(Boolean);
+    if (!anims.length || !window.Promise) { done(); return; }
+    Promise.all(anims.map(function (a) { return a.finished; })).then(function () {
+      done();
+      anims.forEach(function (a) { a.cancel(); });
+    }, function () { /* cancelled by a replay */ });
+  };
+  var rise = function (el, delay, dur, dy) {
+    return Motion.anim(el, [{ opacity: 0, transform: 'translateY(' + (dy || 6) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: dur || 300, delay: delay, easing: EASE_OUT, fill: 'both' });
+  };
+  var pop = function (el, delay) {
+    return Motion.anim(el, [{ opacity: 0, transform: 'scale(.88)' }, { opacity: 1, transform: 'none' }], { duration: 280, delay: delay, easing: EASE_OUT, fill: 'both' });
+  };
+  var grow = function (el, delay, axis) {
+    var k = axis === 'y' ? 'scaleY' : 'scaleX';
+    return Motion.anim(el, [{ opacity: 1, transform: k + '(0)' }, { opacity: 1, transform: k + '(1)' }], { duration: 600, delay: delay, easing: EASE_OUT, fill: 'both' });
+  };
+  var all = function (root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); };
+
+  /* ---------- Asesoría: the diagnostic fills itself once in view ----------
+     Rows appear one by one, each priority tag pops, effort and impact bars grow. ~1.5s. */
+  var docCard = document.querySelector('.doc-card[data-motion]');
+  if (docCard) {
+    Motion.once(docCard, function (done) {
+      var list = [];
+      all(docCard, '.doc-row').forEach(function (r, i) {
+        var t = 120 + i * 160;
+        list.push(rise(r, t));
+        list.push(pop(r.querySelector('.doc-tag'), t + 140));
+        all(r, '.doc-bar i').forEach(function (b, j) { list.push(grow(b, t + 200 + j * 90)); });
+      });
+      list.push(rise(docCard.querySelector('.doc-foot'), 860, 300, 0));
+      settle(list, done);
+    }, 0.5);
+  }
+
+  /* ---------- Steps (Soluciones, Asesoría): the flow passes through the cards once ----------
+     A thin path joins the step icons behind the cards. At 50% in view an emerald
+     dot travels from the first step to the last (2.4s), the path lights up behind
+     it and each card glows briefly as it is reached; the path stays lit. */
+  all(document, '.steps-wrap[data-motion]').forEach(function (wrap) {
+    var svg = wrap.querySelector('.steps-flow'), cards = all(wrap, '.fstep'), S = {};
+    var build = function () {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      S.path = null;
+      var wr = wrap.getBoundingClientRect();
+      if (!wr.width || !cards.length) return;
+      svg.setAttribute('viewBox', '0 0 ' + wr.width.toFixed(1) + ' ' + wr.height.toFixed(1));
+      var pts = cards.map(function (c) { var t = c.querySelector('.tile').getBoundingClientRect(); return [t.left + t.width / 2 - wr.left, t.top + t.height / 2 - wr.top]; });
+      var d = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
+      S.path = svgEl('path', { 'class': 'sf-path', d: d }, svg);
+      S.L = S.path.getTotalLength();
+      S.trail = svgEl('path', { 'class': 'sf-trail', d: d, 'stroke-dasharray': S.L.toFixed(1), 'stroke-dashoffset': S.L.toFixed(1) }, svg);
+      var acc = 0;
+      S.stops = pts.map(function (p, i) { if (i) acc += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]); return S.L ? acc / S.L : 0; });
+      S.dot = svgEl('g', { 'class': 'sf-dot' }, svg);
+      svgEl('circle', { 'class': 'halo', r: 9 }, S.dot);
+      svgEl('circle', { r: 3.2 }, S.dot);
+    };
+    build();
+    addEventListener('resize', debounce(build, 200));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+    Motion.once(wrap, function (done) {
+      if (!S.path) build();
+      if (!S.path || !S.dot.animate) { done(); return; }
+      var dur = 2400, list = [];
+      list.push(Motion.anim(S.dot, pathFrames(S.path, 48), { duration: dur, easing: 'linear', fill: 'both' }));
+      list.push(Motion.anim(S.dot, [{ opacity: 0 }, { opacity: 1, offset: 0.04 }, { opacity: 1, offset: 0.96 }, { opacity: 0 }], { duration: dur, fill: 'both' }));
+      list.push(Motion.anim(S.trail, [{ strokeDashoffset: S.L }, { strokeDashoffset: 0 }], { duration: dur, easing: 'linear', fill: 'both' }));
+      cards.forEach(function (c, i) {
+        var t = S.stops[i] * dur;
+        list.push(Motion.anim(c, [{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 0 }], { duration: 900, delay: Math.max(0, t - 120) }, '::after'));
+        list.push(Motion.anim(c.querySelector('.tile'), [{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: t, easing: EASE_OUT, fill: 'both' }, '::after'));
+      });
+      settle(list, done);
+    }, 0.5);
+  });
+
+  /* ---------- Mockup demos (Soluciones stages, Casos) ----------
+     One short sequence per mockup, built from what it shows: chat bubbles appear
+     (Casos: the system types, then confirms the payment), leads arrive and get
+     qualified, appointments get confirmed, follow-ups are sent, dashboard bars
+     grow, Excel rows fill in, the e-mail arrives with its analysis. 1.2–1.8s. */
+  var mockDemo = function (root, t) {
+    var list = [], when = new Map();
+    var add = function (a) { if (a) list.push(a); };
+    var wa = root.querySelector('.wa-mock');
+    if (wa) {
+      var bubbles = all(wa, '.bubble'), typing = wa.querySelector('.typing');
+      if (typing && bubbles.length > 4) {
+        var head = bubbles.slice(0, 4), tail = bubbles.slice(4);
+        head.forEach(function (b, i) { add(rise(b, t + i * 120, 280)); });
+        var tt = t + head.length * 120 + 60;
+        // The typing indicator shows where the next message will appear (no layout change).
+        var wr = wa.getBoundingClientRect(), zoom = wr.width / (wa.offsetWidth || wr.width), ar = tail[0].getBoundingClientRect();
+        typing.style.cssText = 'display:flex;position:absolute;left:' + ((ar.left - wr.left) / zoom).toFixed(1) + 'px;top:' + ((ar.top - wr.top) / zoom).toFixed(1) + 'px';
+        var ty = Motion.anim(typing, [{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }], { duration: 900, delay: tt, fill: 'both' });
+        if (ty) { add(ty); ty.finished.then(function () { typing.style.cssText = ''; }, function () { typing.style.cssText = ''; }); }
+        tail.forEach(function (b, i) { add(rise(b, tt + 900 + i * 220, 300)); });
+      } else bubbles.forEach(function (b, i) { add(rise(b, t + i * 200, 300)); });
+    }
+    var mini = all(root, '.mini-row');
+    mini.forEach(function (r, i) { add(rise(r, t + i * 130, 300, -8)); });
+    all(root, '.mini-mock .ok-pill').forEach(function (p, i) { when.set(p, true); add(pop(p, t + mini.length * 130 + 60 + i * 160)); });
+    var bars = all(root, '.chart .bar');
+    bars.forEach(function (b, i) { add(grow(b, t + i * 80, 'y')); });
+    all(root, '.act-row').forEach(function (r, i) { add(rise(r, t + bars.length * 80 + 160 + i * 140)); });
+    var t3 = t, mail = root.querySelector('.mail-row'), xh = root.querySelector('.extract-head');
+    if (mail) { add(rise(mail, t, 320, -8)); }
+    if (xh) { when.set(xh, t + 420); add(rise(xh, t + 420, 280)); t3 = t + 620; }
+    var trs = all(root, '.partner-table tbody tr');
+    trs.forEach(function (r, i) {
+      var d = t3 + i * 130;
+      when.set(r, d); add(rise(r, d, 260, 4));
+      all(r, '.skel').forEach(function (k, j) { add(grow(k, d + 80 + j * 40)); });
+    });
+    all(root, '.import-row').forEach(function (r) { add(rise(r, t3 + trs.length * 130 + 120, 300)); });
+    var iso = root.querySelector('.iso-badge');
+    if (iso) add(pop(iso, t3 + trs.length * 130 + 300));
+    // Status pills inside rows pop right after their row.
+    all(root, '.ok-pill').forEach(function (p) {
+      if (when.get(p)) return;
+      var host = p.closest('tr, .extract-head');
+      add(pop(p, (host && when.get(host) || t) + 180));
+    });
+    return list;
+  };
+  var stopDemo = function (el) {
+    if (el.__anims) { el.__anims.forEach(function (a) { a.cancel(); }); el.__anims = null; }
+    if (el.__end) el.__end();
+  };
+  var playMock = function (el, t, after) {
+    Motion.play(el, function (done) {
+      var list = mockDemo(el, t);
+      if (after) list = list.concat(after(el, list)).filter(Boolean);
+      el.__anims = list;
+      settle(list, function () { el.__anims = null; done(); });
+    });
+  };
+
   /* ---------- Control switch (Modo manual / Con Automa) ---------- */
   var dayCard = document.getElementById('dayCard');
   var dayClose = document.getElementById('dayClose');
@@ -695,16 +840,32 @@
       track.style.top = top + 'px'; track.style.bottom = 'auto'; track.style.height = (bottom - top) + 'px';
     };
     var current = 0;
+    // Desktop panel: the mockup of the stage that becomes active plays its demo once
+    // (after the 120ms crossfade); the previous stage's demo stops in its final state.
+    var panelShown = function () { var p = journey.querySelector('.journey-panel'); return !!(p && p.offsetParent); };
+    var stageDemo = function (i) {
+      jpItems.forEach(function (x, j) { if (j !== i) stopDemo(x); });
+      if (!jpItems[i]) return;
+      if (!panelShown()) { Motion.final(jpItems[i]); return; }
+      playMock(jpItems[i], 160);
+    };
     var setStage = function (i) {
+      var prev = current;
       current = i;
       stages.forEach(function (s, j) { s.classList.toggle('is-active', j === i); s.classList.toggle('is-passed', j < i); });
       jpItems.forEach(function (it, j) { it.classList.toggle('is-on', j === i); });
       var h = track.offsetHeight || 1;
       journey.style.setProperty('--jp', Math.max(0, Math.min(1, (nodeY(stages[i]) - track.offsetTop) / h)).toFixed(3));
+      if (i !== prev) stageDemo(i);
     };
     fitTrack();
     if (!reduceMotion) journey.classList.add('is-live');
     setStage(0);
+    // The first stage plays when the panel first comes into view.
+    if (jpItems[0]) {
+      if (panelShown()) Motion.once(jpItems[0], function (done) { var l = mockDemo(jpItems[0], 160); jpItems[0].__anims = l; settle(l, function () { jpItems[0].__anims = null; done(); }); }, 0.5);
+      else jpItems.forEach(Motion.final);
+    }
     var stageObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) setStage(+en.target.getAttribute('data-stage')); });
     }, { rootMargin: '-45% 0px -45% 0px' });
