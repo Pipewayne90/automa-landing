@@ -140,7 +140,7 @@
         </div>
 
         <div class="about-grid">
-          <figure class="portrait portrait--crop" style="--portrait-w:320px">
+          <figure class="portrait portrait--crop" style="--portrait-w:320px" data-motion="parallax" data-motion-kind="scroll">
             <img src="/Foto_CV.jpg" alt="Juan Campo, fundador de Automa" width="1224" height="1848" loading="eager" decoding="async" style="width:382.500%;left:-155.625%;top:-86.500%">
           </figure>
           <div class="about-text reveal">
@@ -158,11 +158,13 @@
     <!-- ============================================================
          CITA
     ============================================================ -->
-    <section class="about-quote">
+    <section class="about-quote has-panel">
+      <div class="panel-mint">
       <div class="container">
-        <blockquote class="pull reveal">
+        <blockquote class="pull" data-motion="cita" data-motion-kind="once" data-motion-state="ready">
           <p>«No construimos tecnología por construirla. Construimos sistemas que liberan tiempo real para personas reales.»</p>
         </blockquote>
+      </div>
       </div>
     </section>
 

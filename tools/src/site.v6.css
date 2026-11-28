@@ -311,3 +311,27 @@ main > section#inversion + section { padding-top: var(--s-compact); }
   .plans-panel .plan:not(.plan--rec) { padding: 0; }
   .plans-foot .btn { width: 100%; }
 }
+
+/* ---------- Nosotros · 4/8: the photo stays in view while the bio is read ---------- */
+@media (min-width: 1024px) {
+  .about-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px; }
+  .about-grid > .portrait { grid-column: 1 / 5; width: 100%; max-width: none; position: sticky; top: 120px; }
+  .about-grid > .about-text { grid-column: 5 / 13; max-width: none; }
+}
+/* Gentle parallax on the photo: 24px over the first screen of scroll (scroll-driven, no JS). */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .portrait img { scale: 1.08; animation: photoDrift linear both; animation-timeline: scroll(root block); animation-range: 0 900px; }
+  }
+}
+@keyframes photoDrift { from { transform: translateY(-12px); } to { transform: translateY(12px); } }
+
+/* ---------- Nosotros · the quote in its mint panel, across ten columns ---------- */
+.about-quote .pull { max-width: none; padding: 0; border: 0; }
+.about-quote .pull p { max-width: none; }
+.pull .qline { display: block; }
+@media (min-width: 1024px) {
+  .about-quote .container { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .about-quote .pull { grid-column: 1 / 11; }
+}
+main > section.has-panel + section.closing .closing-inner { padding-top: 0; }

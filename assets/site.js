@@ -655,6 +655,23 @@
     });
   };
 
+  /* ---------- Nosotros: the quote appears line by line, once (all lines in under 0.9s) ----------
+     Words are measured into lines, each line fades up 120ms after the previous
+     one, then the original markup is restored (the text never moves again). */
+  var pull = document.querySelector('.pull[data-motion]');
+  if (pull) {
+    Motion.once(pull, function (done) {
+      var p = pull.querySelector('p'), html = p.innerHTML;
+      var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+      p.innerHTML = p.textContent.split(/\s+/).filter(Boolean).map(function (w) { return '<span class="qw">' + esc(w) + '</span>'; }).join(' ');
+      var lines = [], top = null;
+      all(p, '.qw').forEach(function (w) { if (w.offsetTop !== top) { lines.push([]); top = w.offsetTop; } lines[lines.length - 1].push(esc(w.textContent)); });
+      p.innerHTML = lines.map(function (l) { return '<span class="qline">' + l.join(' ') + '</span>'; }).join('');
+      var list = all(p, '.qline').map(function (l, i) { return rise(l, i * 120, 420, 10); });
+      settle(list, function () { p.innerHTML = html; done(); });
+    }, 0.4);
+  }
+
   /* ---------- Control switch (Modo manual / Con Automa) ---------- */
   var dayCard = document.getElementById('dayCard');
   var dayClose = document.getElementById('dayClose');

@@ -764,7 +764,7 @@ ${nextStep('Conoce a quien <em class="accent">está detrás.</em>', '/nosotros')
     const style = c
       ? `width:${(PHOTO.width / c.w * 100).toFixed(3)}%;left:${(-c.x / c.w * 100).toFixed(3)}%;top:${(-c.y / h * 100).toFixed(3)}%`
       : `object-position:${PHOTO.position}`;
-    return `<figure class="portrait${c ? ' portrait--crop' : ''}" style="--portrait-w:${PHOTO.frame}px">
+    return `<figure class="portrait${c ? ' portrait--crop' : ''}" style="--portrait-w:${PHOTO.frame}px" data-motion="parallax" data-motion-kind="scroll">
             <img src="${PHOTO.src}" alt="Juan Campo, fundador de Automa" width="${PHOTO.width}" height="${PHOTO.height}" loading="eager" decoding="async" style="${style}">
           </figure>`;
   };
@@ -801,11 +801,13 @@ ${nextStep('Conoce a quien <em class="accent">está detrás.</em>', '/nosotros')
     <!-- ============================================================
          CITA
     ============================================================ -->
-    <section class="about-quote">
+    <section class="about-quote has-panel">
+      <div class="panel-mint">
       <div class="container">
-        <blockquote class="pull reveal">
+        <blockquote class="pull" data-motion="cita" data-motion-kind="once" data-motion-state="ready">
           <p>«No construimos tecnología por construirla. Construimos sistemas que liberan tiempo real para personas reales.»</p>
         </blockquote>
+      </div>
       </div>
     </section>
 
