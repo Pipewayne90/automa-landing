@@ -31,8 +31,7 @@ main > section:nth-of-type(odd):not(:first-child)::before {
 /* ---------- Siguiente paso (page ending) ---------- */
 section.next-step { padding: var(--s-compact) 0 8px; }
 .next-step .eyebrow { margin-bottom: 16px; }
-.next-route { grid-template-columns: minmax(0, 1fr) 48px; padding: 32px 0 0; border-top: 1px solid var(--line); border-bottom: 0; }
-.next-route .route-title { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.08; }
+
 main.ruled + .footer { border-top: 0; }
 
 /* ---------- Footer: one quiet line, hairline, columns, legal bar ---------- */
@@ -41,8 +40,7 @@ footer { padding: 72px 0 40px; }
 .footer-bottom { margin-top: 56px; }
 
 @media (max-width: 767px) {
-  .next-route { padding: 24px 0; }
-  .next-route .route-title { font-size: 1.875rem; }
+
   footer { padding-top: 56px; }
 }
 
@@ -207,7 +205,6 @@ main > section#casos.casos-page:has(+ section) { padding-bottom: 0; }
 section.about-quote { padding-top: var(--s-standard); }
 section.closing.direct { padding-top: var(--s-standard); }
 section.next-step { padding-top: var(--s-standard); }
-
 
 /* ---------- Soluciones · panel crossfade without muddy overlaps ----------
    Outgoing mockup fades out in 120ms; the incoming one waits those 120ms and
