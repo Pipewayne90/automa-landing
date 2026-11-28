@@ -1351,35 +1351,53 @@ footer { padding: 72px 0 40px; }
   .contact-founder p { font-size: .9375rem; }
 }
 
-/* ---------- Asesoría · comparison (rows align across both columns) ---------- */
+/* ---------- Asesoría · comparison in a white card ----------
+   Rows line up across both columns (subgrid). Each row is separated by a
+   hairline that runs across both columns (cells carry the horizontal padding,
+   so the two halves meet at the divider); a thin vertical divider separates the
+   columns. Below 768px a segmented control shows one column at a time. */
+.page-top .adv-top:last-child { margin-bottom: 0; }
 .compare-switch { display: none; }
-.compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); background: #fff; border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: var(--shadow-card); }
-.cmp-col { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; padding: 0 40px; scroll-margin-top: 96px; }
-.cmp-col + .cmp-col { border-left: 1px solid var(--line); }
-h2.cmp-head { padding: 36px 0 28px; font-size: clamp(2rem, 2.6vw, 2.25rem); line-height: 1.1; max-width: none; }
+.compare-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: 0;
+  padding: 40px; background: #fff; border: 1px solid rgba(11,18,32,.06); border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(11,18,32,.04), 0 28px 56px -32px rgba(11,18,32,.18);
+}
+.cmp-col { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; padding: 0; scroll-margin-top: 96px; }
+.cmp-col + .cmp-col { border-left: 1px solid rgba(11,18,32,.08); }
+.cmp-col > * { padding: 24px 40px 24px 0; }
+.cmp-col + .cmp-col > * { padding: 24px 0 24px 40px; }
+.cmp-col > * + * { border-top: 1px solid rgba(11,18,32,.08); }
+.cmp-col > :first-child { padding-top: 0; }
+.cmp-col > :last-child { padding-bottom: 0; }
+.cmp-head { max-width: none; }
 .cmp-head .accent { display: block; }
-.cmp-cell { padding: 22px 0; border-top: 1px solid var(--line); }
-.cmp-label { margin-bottom: 8px; font-size: .75rem; font-weight: 600; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cmp-label { margin-bottom: 10px; color: var(--ink-2); }
 .cmp-cell .body { max-width: none; }
-.cmp-cta { padding: 12px 0 40px; align-self: end; }
-.cmp-cta .btn { width: 100%; }
+.cmp-col > .cmp-cta { padding-top: 28px; }
+.cmp-cta .btn { width: auto; }
 .cmp-col:focus-visible { outline-offset: -4px; }
 
 @media (max-width: 1023px) {
-  .cmp-col { padding: 0 28px; }
+  .compare-grid { padding: 32px; }
+  .cmp-col > * { padding-right: 28px; }
+  .cmp-col + .cmp-col > * { padding-left: 28px; }
 }
 @media (max-width: 767px) {
   .compare.switch-on .compare-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; margin-bottom: 16px; background: #E6ECEA; border-radius: 14px; }
-  .cmp-tab { min-height: 48px; padding: 6px 8px; border-radius: 10px; font-size: .9375rem; font-weight: 600; line-height: 1.25; color: var(--muted); cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease); }
+  .cmp-tab { min-height: 48px; padding: 6px 8px; border-radius: 10px; line-height: 1.25; color: var(--muted); cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease); }
   .cmp-tab[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(11,18,32,.08), 0 4px 12px rgba(11,18,32,.06); }
-  .compare-grid { grid-template-columns: 1fr; grid-template-rows: none; }
-  .cmp-col { display: block; grid-row: auto; padding: 0 20px; }
-  .cmp-col + .cmp-col { border-left: 0; border-top: 1px solid var(--line); }
+  .compare-grid { grid-template-columns: 1fr; grid-template-rows: none; padding: 24px; }
+  .cmp-col { display: block; grid-row: auto; }
+  .cmp-col > *, .cmp-col + .cmp-col > * { padding: 20px 0; }
+  .cmp-col > :first-child { padding-top: 0; }
+  .cmp-col > :last-child { padding-bottom: 0; }
+  /* Without the control (no JS) both columns stack inside the card. */
+  .cmp-col + .cmp-col { border-left: 0; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(11,18,32,.08); }
   .compare.switch-on .cmp-col[data-inactive] { display: none; }
-  .compare.switch-on .cmp-col + .cmp-col { border-top: 0; }
-  h2.cmp-head { padding: 28px 0 20px; font-size: 1.875rem; }
-  .cmp-cell { padding: 18px 0; }
-  .cmp-cta { padding: 8px 0 28px; }
+  .compare.switch-on .cmp-col + .cmp-col { margin-top: 0; padding-top: 0; border-top: 0; }
+  .cmp-col > .cmp-cta { padding-top: 24px; }
+  .cmp-cta .btn { width: 100%; }
 }
 
 /* ---------- Soluciones · customer journey ---------- */
@@ -1613,36 +1631,9 @@ footer { padding: 96px 0 40px; }
   .footer-bottom { margin-top: 56px; }
 }
 
-/* ---------- Asesoría · open comparison ----------
-   Two open columns: no container, no vertical divider, no row separators.
-   Rows still line up through subgrid; spacing and small row labels carry the
-   structure. Column CTAs are secondary so the header CTA stays the one primary. */
-.compare-grid { background: transparent; border: 0; border-radius: 0; box-shadow: none; column-gap: 72px; }
-.cmp-col { padding: 0; }
-.cmp-col + .cmp-col { border-left: 0; }
-h2.cmp-head { padding: 0 0 8px; }
-.cmp-cell { border-top: 0; padding: 28px 0 0; }
-.cmp-label { margin-bottom: 10px; }
-.cmp-cta { padding: 36px 0 0; }
-.cmp-cta .btn { width: auto; }
+/* ---------- Secondary button (comparison CTAs keep the header CTA the one primary) ---------- */
 .btn-secondary { background: transparent; color: var(--accent-strong); border: 1.5px solid var(--accent-strong); box-shadow: none; min-height: 52px; padding: 14px 24px; font-size: 1rem; }
 .btn-secondary:hover { background: var(--accent-tint); transform: translateY(-1px); }
-@media (max-width: 1023px) {
-  .compare-grid { column-gap: 40px; }
-  .cmp-col { padding: 0; }
-}
-@media (max-width: 767px) {
-  .cmp-col, .cmp-col + .cmp-col { padding: 0; border-top: 0; }
-  .compare-grid { row-gap: 56px; }
-  h2.cmp-head { padding: 8px 0 4px; }
-  .cmp-cell { padding-top: 24px; }
-  .cmp-cta { padding: 32px 0 0; }
-  .cmp-cta .btn { width: 100%; }
-}
-/* Open comparison: without a container, the column titles carry the structure. */
-h2.cmp-head { font-size: clamp(2.25rem, 3.2vw, 2.875rem); line-height: 1.06; padding-bottom: 12px; }
-.cmp-label { color: var(--ink-2); }
-@media (max-width: 767px) { h2.cmp-head { font-size: 2.125rem; } }
 
 /* ============================================================
    26 · TYPE SYSTEM — one strict set of tokens for every page.
@@ -1688,7 +1679,7 @@ h2, .contact-inner h2, .faq-center .faq-head h2,
   font-size: var(--t-heading); line-height: var(--lh-heading); letter-spacing: -0.015em;
 }
 
-.route-title, h2.stage-title, h2.cmp-head, h2.case-title, h2.about-name, h3.rules-title,
+.route-title, h2.stage-title, h3.cmp-head, h2.case-title, h2.about-name, h3.rules-title,
 .plan-figure.plan-figure--text {
   font-size: var(--t-sub); line-height: var(--lh-sub); letter-spacing: -0.01em; font-weight: 400;
 }
@@ -1707,7 +1698,7 @@ h2.case-title { color: var(--ink); max-width: 22ch; }
 }
 
 /* Label: sans item titles and standalone text links (500). */
-h3:not(.rules-title), h4, .faq-q, .faq-q-text, .ci-title, .cases-on .ci-row[aria-selected="true"] .ci-title,
+h3:not(.rules-title):not(.cmp-head), h4, .faq-q, .faq-q-text, .ci-title, .cases-on .ci-row[aria-selected="true"] .ci-title,
 .proj-list a, .contact-founder p, .link, .plan-link {
   font-family: var(--font-sans); font-size: var(--t-label); line-height: var(--lh-label); font-weight: 500; letter-spacing: -0.005em;
 }

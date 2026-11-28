@@ -43,7 +43,7 @@ h2, .contact-inner h2, .faq-center .faq-head h2,
   font-size: var(--t-heading); line-height: var(--lh-heading); letter-spacing: -0.015em;
 }
 
-.route-title, h2.stage-title, h2.cmp-head, h2.case-title, h2.about-name, h3.rules-title,
+.route-title, h2.stage-title, h3.cmp-head, h2.case-title, h2.about-name, h3.rules-title,
 .plan-figure.plan-figure--text {
   font-size: var(--t-sub); line-height: var(--lh-sub); letter-spacing: -0.01em; font-weight: 400;
 }
@@ -62,7 +62,7 @@ h2.case-title { color: var(--ink); max-width: 22ch; }
 }
 
 /* Label: sans item titles and standalone text links (500). */
-h3:not(.rules-title), h4, .faq-q, .faq-q-text, .ci-title, .cases-on .ci-row[aria-selected="true"] .ci-title,
+h3:not(.rules-title):not(.cmp-head), h4, .faq-q, .faq-q-text, .ci-title, .cases-on .ci-row[aria-selected="true"] .ci-title,
 .proj-list a, .contact-founder p, .link, .plan-link {
   font-family: var(--font-sans); font-size: var(--t-label); line-height: var(--lh-label); font-weight: 500; letter-spacing: -0.005em;
 }

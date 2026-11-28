@@ -517,7 +517,7 @@ ${contactBand()}
       cta: 'Quiero acompañamiento', msg: 'acompanamiento' }
   ];
   const cmpCol = (f, i) => `            <article class="cmp-col" id="${f.id}">
-              <h2 class="cmp-head">${f.name}<em class="accent wraps">${f.q}</em></h2>
+              <h3 class="cmp-head">${f.name}<em class="accent wraps">${f.q}</em></h3>
               <div class="cmp-cell"><p class="cmp-label">Para quién</p><p class="body">${f.who}</p></div>
               <div class="cmp-cell"><p class="cmp-label">${f.label}</p><ul class="format-list">
 ${f.items.map(t => `                <li>${chk}${t}</li>`).join('\n')}
@@ -561,8 +561,20 @@ ${DOC_ROWS.map(([p, tag, cls, eff, imp]) => `              <div class="doc-row" 
             <figcaption class="caption">Ejemplo ilustrativo</figcaption>
           </figure>
         </div>
+      </div>
+    </section>
 
-        <!-- Two formats compared row by row. Below 768px a segmented control shows one column at a time. -->
+    <!-- ============================================================
+         FORMATOS — los dos formatos comparados fila por fila
+    ============================================================ -->
+    <section class="formats">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Dos formatos</p>
+          <h2>Elige cómo&nbsp;<em class="accent">empezar.</em></h2>
+        </div>
+
+        <!-- Two formats compared row by row, in a white card. Below 768px a segmented control shows one column at a time. -->
         <div class="compare reveal" id="formatos">
           <div class="compare-switch" role="tablist" aria-label="Formatos de asesoría">
 ${FORMATS.map((f, i) => `            <button type="button" class="cmp-tab" role="tab" id="cmpTab${i + 1}" aria-controls="${f.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${f.tab}</button>`).join('\n')}
