@@ -1560,3 +1560,28 @@ section.next-step { padding-top: var(--s-standard); }
 .plan--rec { border-radius: var(--r-card); }
 .rule-col h4 { font-size: 1.0625rem; }
 @media (max-width: 767px) { .plan--rec { margin-inline: -20px; } }
+
+/* ---------- Background: one warm off-white surface, two emerald glows ----------
+   No gray washes. A glow at the top of every page (behind the hero area) and,
+   on the home page, one that leads into the dark Contacto band. */
+:root { --bg: #FAF9F6; --bg-soft: #F2F1EC; }
+body { background: var(--bg); }
+.nav { background: rgba(250,249,246,.88); }
+.mobile-panel { background: var(--bg); }
+.m-bar { background: rgba(250,249,246,.96); }
+.step:not(:last-child)::after { background: var(--bg); }
+main > section:not(:first-child)::before { content: none; }
+.hero-glow { display: none; }
+main { position: relative; }
+main::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: -360px; left: 50%; width: min(1600px, 220vw); height: 1100px;
+  transform: translateX(-56%);
+  background: radial-gradient(closest-side, rgba(16,185,129,.085), rgba(16,185,129,.03) 55%, rgba(16,185,129,0));
+}
+#contacto::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: 50%; top: -260px; width: min(1300px, 190vw); height: 720px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(16,185,129,.085), rgba(16,185,129,0));
+}

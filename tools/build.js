@@ -142,7 +142,7 @@ ${p.preHead || ''}
   <meta name="description" content="${p.desc}">
   <meta name="author" content="Juan Campo">
   <meta name="robots" content="${p.noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large'}">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)">
 ${p.noindex ? '' : `
   <!-- ===================== CANONICAL & HREFLANG ===================== -->
@@ -345,7 +345,7 @@ function legal(file) {
 
   ${keepHead.replace(/https:\/\/www\.flowautoma\.com\/(privacidad|terminos)\.html/g, SITE + '/$1')}
 
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
