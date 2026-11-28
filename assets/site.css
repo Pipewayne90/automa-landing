@@ -1585,3 +1585,17 @@ main::before {
   transform: translateX(-50%);
   background: radial-gradient(closest-side, rgba(16,185,129,.085), rgba(16,185,129,0));
 }
+
+/* ---------- Alignment: everything starts on the container's left edge ----------
+   The only centered block on the site is the dark Contacto band on the home page. */
+.caption, .collage-wrap .caption, .doc-preview .caption, .jp-sticky .caption { text-align: left; }
+.faq-center { margin-inline: 0; }
+.faq-center .faq-head { text-align: left; }
+.faq-center .faq-head .eyebrow { justify-content: flex-start; }
+.faq-center .faq-head h2, .faq-center .faq-head .lead { margin-inline: 0; }
+.plans-hint { text-align: left; }
+.plans-note { margin: 56px 0 0; max-width: 680px; text-align: left; }
+.plans-note .small { margin-inline: 0; }
+@media (max-width: 1023px) {
+  .collage-wrap .caption { text-align: left; }
+}
