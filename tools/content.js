@@ -524,7 +524,7 @@ ${f.items.map(t => `                <li>${chk}${t}</li>`).join('\n')}
               </ul></div>
               <div class="cmp-cell"><p class="cmp-label">Formato</p><p class="body">${f.format}</p></div>
               <div class="cmp-cell"><p class="cmp-label">Inversión</p><p class="body">Se cotiza según el tamaño de tu operación.</p></div>
-              <div class="cmp-cta">${waBtn('btn-primary', f.cta, ` data-wa-msg="${f.msg}" data-wa-inline="bar"`)}</div>
+              <div class="cmp-cta">${waBtn('btn-secondary', f.cta, ` data-wa-msg="${f.msg}" data-wa-inline="bar"`)}</div>
             </article>`;
 
   const asesoria = {
