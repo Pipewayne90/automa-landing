@@ -1643,3 +1643,98 @@ h2.cmp-head { padding: 0 0 8px; }
 h2.cmp-head { font-size: clamp(2.25rem, 3.2vw, 2.875rem); line-height: 1.06; padding-bottom: 12px; }
 .cmp-label { color: var(--ink-2); }
 @media (max-width: 767px) { h2.cmp-head { font-size: 2.125rem; } }
+
+/* ============================================================
+   26 · TYPE SYSTEM — one strict set of tokens for every page.
+   Every text element maps to exactly one token. Sizes are fixed at
+   the token value on desktop (>=1440) and on phones (<=390) and scale
+   fluidly in between. Weights: 400, 500, 600 (600 only for eyebrows
+   and buttons).
+============================================================ */
+:root {
+  /* Serif — Instrument Serif 400 */
+  --t-display: clamp(44px, 6.4vw, 92px);   /* home hero h1 */
+  --t-title: clamp(38px, 4.2vw, 60px);     /* h1 of every other page */
+  --t-heading: clamp(30px, 3.1vw, 44px);   /* section h2, Siguiente paso, pull quote, Contacto */
+  --t-sub: clamp(24px, 2.1vw, 30px);       /* serif titles inside blocks */
+  --t-price: clamp(40px, 3.4vw, 48px);     /* price figures */
+  /* Sans — Geist */
+  --t-lead: 19px;      /* 400, intros under titles */
+  --t-body: 16px;      /* 400, running text */
+  --t-label: 17px;     /* 500, sans item titles and standalone links */
+  --t-small: 14px;     /* 400, secondary info, notes, footer */
+  --t-caption: 13px;   /* 400, mockup captions */
+  --t-eyebrow: 12px;   /* 600, uppercase, 0.12em */
+  --lh-display: 1.02; --lh-heading: 1.08; --lh-sub: 1.15;
+  --lh-lead: 1.55; --lh-body: 1.65; --lh-small: 1.55; --lh-label: 1.4;
+  /* Vertical rhythm inside blocks */
+  --gap-eyebrow: 16px; --gap-intro: 20px; --gap-head: 48px;
+}
+@media (max-width: 767px) {
+  :root { --t-lead: 17px; --t-body: 17px; --gap-intro: 16px; --gap-head: 32px; }
+}
+
+/* ---------- Serif ---------- */
+h1, h2, h3, h4,
+.route-title, .stage-title, .cmp-head, .case-title, .about-name, .rules-title,
+.plan-figure, .next-link, .pull p, .closing-line, .step-num {
+  font-family: var(--font-display); font-weight: 400; font-style: normal;
+}
+h1, h1.h-section { font-size: var(--t-title); line-height: var(--lh-display); letter-spacing: -0.02em; }
+.hero h1 { font-size: var(--t-display); line-height: var(--lh-display); }
+
+h2, .contact-inner h2, .faq-center .faq-head h2,
+.next-link, .pull p, .closing-line, .step-num {
+  font-size: var(--t-heading); line-height: var(--lh-heading); letter-spacing: -0.015em;
+}
+
+.route-title, h2.stage-title, h2.cmp-head, h2.case-title, h2.about-name, h3.rules-title,
+.plan-figure.plan-figure--text {
+  font-size: var(--t-sub); line-height: var(--lh-sub); letter-spacing: -0.01em; font-weight: 400;
+}
+h2.case-title { color: var(--ink); max-width: 22ch; }
+
+.plan-figure:not(.plan-figure--text) { font-size: var(--t-price); line-height: 1; letter-spacing: -0.01em; }
+
+/* ---------- Sans ---------- */
+.lead, .hero .lead, .section-head .lead, .page-head .lead, .proof-copy .lead, .casos-intro .lead,
+.faq-center .faq-head .lead, .contact-inner .lead, .nf .lead {
+  font-family: var(--font-sans); font-size: var(--t-lead); line-height: var(--lh-lead); font-weight: 400;
+}
+
+.body, .route-line, .format-list li, .plan-list li, .faq-panel p, .about-text .body, .cmp-cell .body {
+  font-family: var(--font-sans); font-size: var(--t-body); line-height: var(--lh-body); font-weight: 400;
+}
+
+/* Label: sans item titles and standalone text links (500). */
+h3:not(.rules-title), h4, .faq-q, .faq-q-text, .ci-title, .cases-on .ci-row[aria-selected="true"] .ci-title,
+.proj-list a, .contact-founder p, .link, .plan-link {
+  font-family: var(--font-sans); font-size: var(--t-label); line-height: var(--lh-label); font-weight: 500; letter-spacing: -0.005em;
+}
+.step h3, .rule-col h4 { margin-bottom: 6px; }
+
+/* Small: secondary info, notes, "Hecho con", footer. Links inside notes stay 400. */
+.small, .case-made, .plan-text, .plan-sub, .plan-figure .plan-text, .assure li, .hero .assure li,
+.sol-operating, .sol-operating a, .plans-hint, .plans-hint a, .plans-note .small,
+.stage-svc a, .stage-svc span, .chip, .chip-label, .contact-secondary a,
+.footer-links a, .footer-brand .small, .footer-bottom, .footer-bottom p, .footer-legal a {
+  font-family: var(--font-sans); font-size: var(--t-small); line-height: var(--lh-small); font-weight: 400;
+}
+.case-made { color: var(--muted); }
+
+.caption { font-size: var(--t-caption); line-height: 1.5; font-weight: 400; letter-spacing: .01em; }
+
+/* Eyebrow: 12px uppercase 600 with 0.12em tracking. */
+.eyebrow, .cmp-label, .plan-name, .case-meta, .ci-sector, .about-role, .footer-h {
+  font-family: var(--font-sans); font-size: var(--t-eyebrow); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; line-height: 1.4;
+}
+
+/* Buttons: label size, 600. */
+.btn, .btn-secondary, .cmp-tab { font-size: var(--t-label); font-weight: 600; }
+
+/* Only 400/500 outside eyebrows and buttons. */
+strong, b { font-weight: 500; }
+h2.case-title { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
+.rule-col h4 { font-weight: 500; }
+/* Inline emphasis keeps the size and weight of its text; it stands out by color. */
+strong, b, .legal-content strong, .legal-hero .meta-item strong { font-weight: inherit; color: var(--ink); }

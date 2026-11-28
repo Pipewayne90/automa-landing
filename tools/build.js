@@ -9,7 +9,7 @@ const read = f => fs.readFileSync(path.join(SRC, f), 'utf8').replace(/\r\n/g, '\
 
 /* ---------------- assets ---------------- */
 fs.mkdirSync(path.join(REPO, 'assets'), { recursive: true });
-fs.writeFileSync(path.join(REPO, 'assets/site.css'), read('site.base.css') + read('site.add.css') + read('site.v3.css') + read('site.v4.css') + read('site.v5.css'));
+fs.writeFileSync(path.join(REPO, 'assets/site.css'), read('site.base.css') + read('site.add.css') + read('site.v3.css') + read('site.v4.css') + read('site.v5.css') + read('site.type.css'));
 
 /* ---------------- sprite ---------------- */
 const NEW_ICONS = [
@@ -354,10 +354,6 @@ function legal(file) {
   <link rel="preload" href="/fonts/geist-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
-  <!-- Geist Mono: only for the legal meta chips and table headers. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
 
   <style>
 ${legalCss}  </style>

@@ -46,10 +46,6 @@
   <link rel="preload" href="/fonts/geist-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
-  <!-- Geist Mono: only for the legal meta chips and table headers. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
 
   <style>
     /* Legal body styles, unchanged from the one-page version. Nav, footer,
@@ -216,6 +212,21 @@
     .legal-content table th:first-child, .legal-content table td:first-child { padding-left: 0; }
     .info-card { background: transparent; border: 0; border-radius: 0; box-shadow: none; gap: 24px 40px; }
     .info-card .info-row { background: transparent; padding: 0; }
+
+    /* ============================================================
+       Type tokens on the legal pages (styling only, legal text untouched).
+       Geist Mono is no longer used: chips and table headers use the sans tokens.
+    ============================================================ */
+    .legal-hero h1 { font-size: var(--t-title); line-height: var(--lh-display); letter-spacing: -0.02em; }
+    .legal-hero .back-link { font-family: var(--font-sans); font-size: var(--t-label); font-weight: 500; }
+    .legal-hero .meta-item { font-family: var(--font-sans); font-size: var(--t-small); line-height: var(--lh-small); font-weight: 400; }
+    .legal-content h2 { font-size: var(--t-sub); line-height: var(--lh-sub); letter-spacing: -0.01em; }
+    .legal-content h3 { font-family: var(--font-sans); font-size: var(--t-label); line-height: var(--lh-label); font-weight: 500; }
+    .legal-content p, .legal-content ul li, .info-card .info-value { font-size: var(--t-body); line-height: var(--lh-body); }
+    .legal-content strong, .legal-hero .meta-item strong { font-weight: 500; }
+    .legal-content table th, .info-card .info-label { font-family: var(--font-sans); font-size: var(--t-eyebrow); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; line-height: 1.4; }
+    .legal-content table td { font-size: var(--t-small); line-height: var(--lh-small); }
+    .legal-content strong, .legal-hero .meta-item strong { font-weight: inherit; color: var(--ink-0); }
   </style>
 </head>
 
