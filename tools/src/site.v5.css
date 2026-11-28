@@ -229,3 +229,38 @@ section.next-step { padding-top: var(--s-standard); }
 .cases-on .ci-row[aria-selected="true"] .ci-sector { color: var(--ink); }
 .cases-on .ci-row[aria-selected="true"] .ci-title { color: var(--ink); font-weight: 600; }
 .ci-row { transition: background .2s var(--ease); }
+
+/* ============================================================
+   25 · V5b — calm pass. Line budget: only separators between the
+   items of a list people scan (Tres caminos, project lists, Casos
+   index, FAQ, mobile menu), step connectors, the journey line, one
+   hairline above the footer legal bar and lines inside mockups.
+   Everything else is spacing and typographic hierarchy.
+============================================================ */
+/* Lists: separators between items only (no line above the first or below the last). */
+.routes, .proj-list, .case-index, .faq-list, #faqList { border-top: 0; }
+.route, .routes .route, .proj-list a, .case-index .ci-row, .faq-item, .mobile-panel .m-link { border-bottom: 0; }
+.routes .route + .route, .proj-list li + li a, .case-index .ci-row + .ci-row, .faq-item + .faq-item, .mobile-panel .m-link + .m-link { border-top: 1px solid var(--line); }
+
+/* Lines removed; spacing carries the separation instead. */
+.hero .assure { border-top: 0; padding-top: 0; margin-top: 28px; }
+.contact-secondary { border-top: 0; padding-top: 0; margin-top: 32px; }
+.sol-operating { border-top: 0; padding-top: 0; }
+.rules-cols .rule-col { border-top: 0; padding-top: 0; }
+.case-made { border-top: 0; padding-top: 0; margin-top: 16px; color: var(--muted); }
+.plan, .plan--rec { border-top: 0; }
+.plan-list, .plan--rec .plan-list { border-top: 0; padding-top: 0; }
+.pull { border-top: 0; padding-top: 0; }
+.closing-inner { border-top: 0; }
+.footer-top { border-bottom: 0; }
+
+/* Sticky header and mobile bar: a soft shadow instead of a hairline. */
+.nav, .nav.scrolled { border-bottom-color: transparent; }
+.nav { transition: box-shadow .25s var(--ease); }
+.nav.scrolled { box-shadow: 0 10px 30px -18px rgba(11,18,32,.22); }
+.m-bar { border-top: 0; box-shadow: 0 -10px 30px -18px rgba(11,18,32,.22); }
+/* Precios: open columns start on the container edge; only the recommended one keeps its tinted panel. */
+.plan:not(.plan--rec) { padding-left: 0; padding-right: 8px; }
+.plan--rec { border-radius: var(--r-card); }
+.rule-col h4 { font-size: 1.0625rem; }
+@media (max-width: 767px) { .plan--rec { margin-inline: -20px; } }
