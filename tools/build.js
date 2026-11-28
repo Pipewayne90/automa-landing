@@ -212,7 +212,13 @@ const waBtn = (cls, label, attrs = '') => `<a class="btn ${cls} js-wa"${attrs} h
               ${label}
             </a>`;
 const arrow = '<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>';
-const link = (href, text) => `<a class="link" href="${href}">${text}${arrow}</a>`;
+// Text link. The last word and the arrow are kept together, so when the link wraps the arrow
+// follows the last word instead of being pushed to the right edge.
+const link = (href, text) => {
+  const i = text.lastIndexOf(' ');
+  const head = i < 0 ? '' : text.slice(0, i + 1), last = i < 0 ? text : text.slice(i + 1);
+  return `<a class="link" href="${href}"><span>${head}<span class="nw">${last}${arrow}</span></span></a>`;
+};
 
 function contactBand(lead) {
   return `    <!-- ============================================================
