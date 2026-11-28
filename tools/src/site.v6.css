@@ -273,3 +273,41 @@ main::before, #contacto::before { content: none; }
 .case-row .typing { display: none; }
 /* The live dot pulses once per selected case (site.js), not in a loop. */
 .live-dot::after { animation: none; opacity: 0; }
+
+/* ---------- Precios · plans in a mint panel; Mantenimiento is the elevated white card ---------- */
+#inversion { padding-bottom: 0; }
+#inversion .page-head { margin-bottom: var(--gap-head); }
+.plans-panel { padding-block: var(--s-compact); }
+main > section#inversion + section { padding-top: var(--s-compact); }
+.plans-panel .plan { border-top: 0; }
+.plans-panel .plan:not(.plan--rec) { padding: 28px 8px 32px 0; }
+.plans-panel .plan--rec { position: relative; padding: 28px 28px 32px; background: #fff; border: 1px solid var(--card-border); border-radius: 24px; box-shadow: var(--card-shadow); }
+/* Sheen: a band of light runs once around the card's border on hover (transform only, border ring by mask). */
+.rec-sheen { position: absolute; inset: -1px; padding: 1.5px; border-radius: inherit; overflow: hidden; pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.rec-sheen i { position: absolute; top: -60%; bottom: -60%; left: 0; width: 45%; background: linear-gradient(90deg, rgba(16,185,129,0), rgba(16,185,129,.95), rgba(16,185,129,0)); opacity: 0; transform: translateX(-110%) rotate(12deg); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .plan--rec:hover .rec-sheen i, .plan--rec:focus-within .rec-sheen i { animation: recSheen .9s cubic-bezier(.4,0,.2,1) 1; }
+}
+@keyframes recSheen {
+  0% { opacity: 0; transform: translateX(-110%) rotate(12deg); }
+  15%, 80% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(330%) rotate(12deg); }
+}
+/* Closing row inside the panel: 8/4. */
+.plans-foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; margin-top: 64px; }
+.plans-foot-copy { grid-column: 1 / 9; }
+.plans-foot .plans-hint { margin: 0; }
+.plans-foot .small { margin-top: 12px; max-width: var(--measure); color: var(--muted); }
+.plans-foot .btn { grid-column: 9 / 13; justify-self: start; margin: 0; }
+@media (max-width: 1023px) {
+  .plans-foot { display: block; margin-top: 48px; }
+  .plans-foot .btn { margin-top: 28px; }
+}
+@media (max-width: 767px) {
+  .plans-panel .plan--rec { margin-inline: 0; padding: 24px; }
+  .plans-panel .plans { gap: 40px; }
+  .plans-panel .plan:not(.plan--rec) { padding: 0; }
+  .plans-foot .btn { width: 100%; }
+}

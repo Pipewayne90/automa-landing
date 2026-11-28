@@ -686,7 +686,12 @@ ${nextStep('Sabes cuánto cuesta <em class="accent">antes de empezar.</em>', '/p
           <p class="lead">La implementación y el mantenimiento tienen un precio de partida. La asesoría se cotiza según el tamaño de tu operación.</p>
         </div>
 
-        <!-- Three text styles per column: label, serif figure, text. -->
+      </div>
+
+      <!-- Mint panel: the three plans (Mantenimiento is the elevated white card) and, below, an 8/4 row:
+           the hint and the legal note | the primary button. -->
+      <div class="panel-mint plans-panel">
+      <div class="container">
         <div class="plans">
           <article class="plan reveal" id="plan-asesoria">
             <div class="plan-head"><p class="plan-name">Asesoría</p></div>
@@ -711,7 +716,8 @@ ${nextStep('Sabes cuánto cuesta <em class="accent">antes de empezar.</em>', '/p
             </ul>
           </article>
 
-          <article class="plan plan--rec reveal">
+          <article class="plan plan--rec reveal" data-motion="brillo" data-motion-kind="hover">
+            <span class="rec-sheen" aria-hidden="true"><i></i></span>
             <div class="plan-head"><p class="plan-name">Mantenimiento</p><span class="plan-name plan-rec">Recomendado</span></div>
             <p class="plan-figure"><span class="plan-text">desde</span> $400.000</p>
             <p class="plan-text plan-sub">COP al mes · sin permanencia</p>
@@ -725,15 +731,17 @@ ${nextStep('Sabes cuánto cuesta <em class="accent">antes de empezar.</em>', '/p
           </article>
         </div>
 
-        <p class="plans-hint reveal">¿No sabes cuál necesitas? <a href="/asesoria">Empieza por el diagnóstico${arrow}</a></p>
-
-        <div class="plans-note reveal">
-          <p class="small">El valor final depende de la complejidad del proceso, del uso de inteligencia artificial y de cuántas herramientas hay que conectar. La pauta se cotiza aparte; el presupuesto publicitario lo pagas directamente a Meta o Google.</p>
+        <div class="plans-foot reveal">
+          <div class="plans-foot-copy">
+            <p class="plans-hint">¿No sabes cuál necesitas? <a href="/asesoria">Empieza por el diagnóstico${arrow}</a></p>
+            <p class="small">El valor final depende de la complejidad del proceso, del uso de inteligencia artificial y de cuántas herramientas hay que conectar. La pauta se cotiza aparte; el presupuesto publicitario lo pagas directamente a Meta o Google.</p>
+          </div>
           <a class="btn btn-primary" id="ctaPricing" data-wa-inline="bar" href="https://wa.me/573178878200" ${ext}>
             <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
             Preguntar por mi caso
           </a>
         </div>
+      </div>
       </div>
     </section>
 

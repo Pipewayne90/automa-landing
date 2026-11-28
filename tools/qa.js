@@ -66,7 +66,10 @@ function QA_LIB() {
     const out = [];
     const sections = [...document.querySelectorAll('main > section, main > div > section, footer')];
     for (const sec of sections) {
-      const root = sec.querySelector('.container'); if (!root || !Q.vis(root)) continue;
+      // Every top-level container of the section (e.g. a header and a mint panel below it) is read together.
+      const roots = [...sec.querySelectorAll('.container')].filter(c => Q.vis(c) && !c.parentElement.closest('.container'));
+      if (!roots.length) continue;
+      const root = roots[0];
       const G = Q.grid(root), name = sec.id ? '#' + sec.id : Q.label(sec).split(' ')[0];
       const centered = sec.id === 'contacto';
       // blocks for the bands
@@ -81,7 +84,7 @@ function QA_LIB() {
           } else walk(c);
         }
       };
-      walk(root);
+      roots.forEach(walk);
       blocks.sort((a, b) => a.t - b.t);
       const bands = [];
       for (const k of blocks) {
@@ -120,7 +123,7 @@ function QA_LIB() {
         }
       };
       if (!centered) {
-        lw(root);
+        roots.forEach(lw);
         const seen = new Set();
         for (const n of nodes) {
           const x = n.getBoundingClientRect().left;
