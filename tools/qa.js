@@ -226,15 +226,26 @@ function QA_LIB() {
       if (!h || !/^H[12]$/.test(h.tagName)) return;
       const ebR = eb.getBoundingClientRect(), hR = h.getBoundingClientRect();
       const row = { where: Q.label(h).slice(0, 44), eh: Math.round(hR.top - ebR.bottom) };
-      const lead = h.nextElementSibling;
-      if (lead && lead.matches('.lead')) row.hl = Math.round(lead.getBoundingClientRect().top - hR.bottom);
+      // The intro may sit right after the heading or in the next column block (home hero).
+      let lead = h.nextElementSibling;
+      if (!lead || !lead.matches('.lead')) {
+        const sec = h.closest('section');
+        lead = sec && [...sec.querySelectorAll('.lead')].find(l => Q.vis(l) && (h.compareDocumentPosition(l) & Node.DOCUMENT_POSITION_FOLLOWING) && l.getBoundingClientRect().top - hR.bottom < 64);
+      }
+      if (lead) row.hl = Math.round(lead.getBoundingClientRect().top - hR.bottom);
       const head = eb.parentElement;
-      const isHead = head.matches('.section-head,.page-head,.faq-head');
+      const isHead = head.matches('.section-head,.page-head,.faq-head,.casos-intro');
       if (isHead) {
         const cs = getComputedStyle(head.parentElement);
         const split = /grid/.test(cs.display) && cs.gridTemplateColumns.split(' ').length >= 2 && head.getBoundingClientRect().width < head.parentElement.getBoundingClientRect().width * 0.7;
-        let next = head.nextElementSibling; while (next && (!Q.vis(next) || getComputedStyle(next).position === 'absolute')) next = next.nextElementSibling;
-        if (split) row.hc = 'split';
+        // Next visible block after the header, also across containers (a mint panel below a page header).
+        let next = null;
+        for (let a = head; a && !next && !a.matches('main'); a = a.parentElement) {
+          let n = a.nextElementSibling;
+          while (n && (!Q.vis(n) || getComputedStyle(n).position === 'absolute')) n = n.nextElementSibling;
+          next = n;
+        }
+        if (split || head.closest('.faq-split')) row.hc = 'split';
         else if (next) row.hc = Math.round(next.getBoundingClientRect().top - head.getBoundingClientRect().bottom);
       }
       out.push(row);

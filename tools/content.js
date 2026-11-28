@@ -758,14 +758,16 @@ ${nextStep('Conoce a quien <em class="accent">está detrás.</em>', '/nosotros')
      `crop: null` (object-fit: cover) and raise `frame` to enlarge it. `frame` is
      the display width in CSS px; keep it at or below the crop width so the photo
      is never upscaled beyond the source. */
-  const PHOTO = { src: '/Foto_CV.jpg', width: 1224, height: 1848, frame: 320, crop: { x: 498, y: 346, w: 320 }, position: '50% 20%' };
+  // foto-juan-v1.jpg is the head-and-shoulders window of Foto_CV.jpg (source x 458, y 296, 400×500) with a
+  // margin around the visible 320×400 crop for the parallax; 30 KB instead of 190 KB.
+  const PHOTO = { src: '/foto-juan-v1.jpg', width: 400, height: 500, frame: 320, crop: { x: 40, y: 50, w: 320 }, position: '50% 20%' };
   const portrait = () => {
     const c = PHOTO.crop, h = c ? c.w * 5 / 4 : 0;
     const style = c
       ? `width:${(PHOTO.width / c.w * 100).toFixed(3)}%;left:${(-c.x / c.w * 100).toFixed(3)}%;top:${(-c.y / h * 100).toFixed(3)}%`
       : `object-position:${PHOTO.position}`;
     return `<figure class="portrait${c ? ' portrait--crop' : ''}" style="--portrait-w:${PHOTO.frame}px" data-motion="parallax" data-motion-kind="scroll">
-            <img src="${PHOTO.src}" alt="Juan Campo, fundador de Automa" width="${PHOTO.width}" height="${PHOTO.height}" loading="eager" decoding="async" style="${style}">
+            <img src="${PHOTO.src}" alt="Juan Campo, fundador de Automa" width="${PHOTO.width}" height="${PHOTO.height}" loading="eager" fetchpriority="high" decoding="async" style="${style}">
           </figure>`;
   };
   const nosotros = {

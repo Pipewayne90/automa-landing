@@ -303,7 +303,7 @@
     var badgeDot = feedCard.querySelector('.feed-sample i');
     var EASE_F = 'cubic-bezier(.45,0,.25,1)';
     var F = { paths: [], trails: [], dot: null, ring: null, ok: false };
-    var fCur = [], fWait = null, fLeg = false;
+    var fCur = [], fWait = null, fLeg = false, fStarted = false;
     var buildFlow = function () {
       while (flowSvg.firstChild) flowSvg.removeChild(flowSvg.firstChild);
       F.paths = []; F.trails = []; F.ok = false;
@@ -367,7 +367,9 @@
       var resumed = false;
       fCur.forEach(function (a) { if (a && a.playState === 'paused') { a.play(); resumed = true; } });
       if (fLeg) return;  // the running leg continues the chain when it finishes
-      if (!fWait) fWait = setTimeout(function () { fWait = null; runLeg(); }, resumed ? 1400 : 700);
+      // The first event waits for the page to settle (as the feed always did); later resumes are quicker.
+      if (!fWait) fWait = setTimeout(function () { fWait = null; runLeg(); }, resumed ? 1400 : (fStarted ? 700 : 2400));
+      fStarted = true;
     };
     var flowLoop = null;
     var rebuildFlow = function () {
