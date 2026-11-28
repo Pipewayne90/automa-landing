@@ -1317,18 +1317,7 @@ main > section:nth-of-type(odd):not(:first-child)::before {
   background: radial-gradient(closest-side, rgba(100,116,139,.065), rgba(100,116,139,0));
 }
 
-/* Two faint guides on the container edges, full page height (desktop only).
-   The dark Contacto band covers them, so they stop there. */
-@media (min-width: 1024px) {
-  body {
-    background-image: linear-gradient(rgba(11,18,32,.055), rgba(11,18,32,.055)), linear-gradient(rgba(11,18,32,.055), rgba(11,18,32,.055));
-    background-size: 1px 100%, 1px 100%;
-    background-repeat: no-repeat;
-    background-position: max(24px, calc(50% - 546px)) 0, min(calc(100% - 25px), calc(50% + 545px)) 0;
-  }
-}
-
-/* Rows that are links sit exactly between the guides (no bleed past them). */
+/* Rows that are links sit exactly on the container edges (no bleed past them). */
 .routes { margin-inline: 0; }
 .route, .routes .route { padding-inline: 0; margin-inline: 0; }
 .route:hover, .route:focus-visible, .route:active { background: transparent; }
@@ -1458,7 +1447,7 @@ h2.stage-title { font-size: clamp(2rem, 3vw, 2.5rem); line-height: 1.08; max-wid
 @media (prefers-reduced-motion: reduce) {
   .journey.is-live .journey-track i { transform: scaleY(1); }
 }
-/* The journey line sits on the container edge: on desktop it becomes the left guide. */
+/* The journey line sits on the container edge. */
 .journey-track { left: 0; }
 .stage-node { left: -7px; }
 @media (max-width: 767px) {
