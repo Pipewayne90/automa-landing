@@ -197,7 +197,7 @@
           <div class="journey-panel" aria-hidden="true">
             <div class="jp-sticky">
               <div class="jp-frame">
-                <div class="jp-item jp-leads is-on" data-stage="0">
+                <div class="jp-item jp-leads is-on" data-stage="0" data-motion="etapa-1" data-motion-group="recorrido" data-motion-kind="once" data-motion-state="ready">
           <div class="dash mini-mock">
             <div class="dash-top"><span class="dash-name">Interesados de la campaña</span><span class="mini-src">Meta · Google</span></div>
             <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:96px"></span><span class="mini-src">Meta</span><span class="ok-pill">Calificado</span></div>
@@ -207,7 +207,7 @@
             <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:90px"></span><span class="mini-src">Meta</span><span class="mini-pill">Por revisar</span></div>
           </div>
                 </div>
-                <div class="jp-item jp-chat" data-stage="1">
+                <div class="jp-item jp-chat" data-stage="1" data-motion="etapa-2" data-motion-group="recorrido" data-motion-kind="once" data-motion-state="ready">
           <div class="wa-mock" data-mock>
   <div class="wa-head">
     <span class="wa-avatar" aria-hidden="true">R</span>
@@ -227,7 +227,7 @@
   <p class="bubble out"><svg class="inline-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Pago verificado. Tu pedido ya está en cocina. Llega en 35 minutos.<time>7:45 p. m.</time></p>
 </div>
                 </div>
-                <div class="jp-item jp-agenda" data-stage="2">
+                <div class="jp-item jp-agenda" data-stage="2" data-motion="etapa-3" data-motion-group="recorrido" data-motion-kind="once" data-motion-state="ready">
           <div class="dash mini-mock">
             <div class="dash-top"><span class="dash-name">Agenda de mañana</span><span class="mini-src">Confirmaciones</span></div>
             <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:88px"></span><span class="mini-src">Cita</span><span class="ok-pill">Confirmada</span></div>
@@ -236,7 +236,7 @@
             <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:62px"></span><span class="mini-src">Cita</span><span class="ok-pill">Recordatorio enviado</span></div>
           </div>
                 </div>
-                <div class="jp-item jp-follow" data-stage="3">
+                <div class="jp-item jp-follow" data-stage="3" data-motion="etapa-4" data-motion-group="recorrido" data-motion-kind="once" data-motion-state="ready">
           <div class="dash mini-mock">
             <div class="dash-top"><span class="dash-name">Seguimiento</span><span class="mini-src">Automático</span></div>
             <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:90px"></span><span class="mini-src">Sin respuesta</span><span class="ok-pill">Mensaje enviado</span></div>
@@ -245,7 +245,7 @@
             <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:66px"></span><span class="mini-src">Cliente inactivo</span><span class="ok-pill">Mensaje enviado</span></div>
           </div>
                 </div>
-                <div class="jp-item jp-fund" data-stage="4">
+                <div class="jp-item jp-fund" data-stage="4" data-motion="etapa-5" data-motion-group="recorrido" data-motion-kind="once" data-motion-state="ready">
           <div class="dash" data-mock role="img" aria-label="Plataforma del fondo de inversión inmobiliario: estado del fondo, 5 socios y actividad reciente">
   <div class="dash-top" aria-hidden="true">
     <span class="dash-name">Fondo inmobiliario</span>
@@ -280,14 +280,18 @@
           </div>
         </div>
 
-        <p class="sol-operating reveal">Ya operando en restaurantes, fondos de inversión inmobiliaria y distribución de repuestos diésel. <a href="/casos">Ver los proyectos<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></p>
+        <div class="sol-strip reveal">
+          <p class="small">Ya operando en restaurantes, fondos de inversión inmobiliaria y distribución de repuestos diésel.</p>
+          <a class="link" href="/casos">Ver los proyectos<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+        </div>
       </div>
     </section>
 
     <!-- ============================================================
          CÓMO TRABAJAMOS
     ============================================================ -->
-    <section id="proceso" class="soft tier-chapter">
+    <section id="proceso" class="has-panel">
+      <div class="panel-mint">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Cómo trabajamos</p>
@@ -295,15 +299,18 @@
           <p class="lead">Sabes qué pasa en cada etapa, cuánto cuesta y qué necesitamos de ti. Y la IA trabaja con reglas que no se negocian.</p>
         </div>
 
-        <ol class="steps">
-          <li class="step reveal"><span class="tile" aria-hidden="true"><svg><use href="#i-step1"/></svg></span><span class="step-num" aria-hidden="true">01</span><div><h3>Conversación</h3><p class="body">Nos cuentas qué te consume el día. Sin formularios largos ni propuestas antes de entender el problema.</p></div></li>
-          <li class="step reveal"><span class="tile" aria-hidden="true"><svg><use href="#i-step2"/></svg></span><span class="step-num" aria-hidden="true">02</span><div><h3>Propuesta clara</h3><p class="body">Qué vamos a automatizar, cómo funciona, cuánto cuesta y cómo se divide por etapas. En español, sin&nbsp;tecnicismos.</p></div></li>
-          <li class="step reveal"><span class="tile" aria-hidden="true"><svg><use href="#i-step3"/></svg></span><span class="step-num" aria-hidden="true">03</span><div><h3>Construcción</h3><p class="body">Lo probamos con datos reales de tu negocio. Lo ves funcionando antes del pago final.</p></div></li>
-          <li class="step reveal"><span class="tile" aria-hidden="true"><svg><use href="#i-step4"/></svg></span><span class="step-num" aria-hidden="true">04</span><div><h3>Entrega y soporte</h3><p class="body">Queda entregado, funcionando y monitoreado. Si tu negocio cambia, lo&nbsp;ajustamos.</p></div></li>
-        </ol>
+        <div class="steps-wrap" data-motion="pasos" data-motion-kind="once" data-motion-state="ready">
+          <svg class="steps-flow" aria-hidden="true" focusable="false"></svg>
+          <ol class="flow-steps flow-steps--4">
+            <li class="fstep"><div class="fstep-top"><span class="tile" aria-hidden="true"><svg><use href="#i-step1"/></svg></span><p class="eyebrow">Paso 1</p></div><h3>Conversación</h3><p class="body">Nos cuentas qué te consume el día. Sin formularios largos ni propuestas antes de entender el problema.</p></li>
+            <li class="fstep"><div class="fstep-top"><span class="tile" aria-hidden="true"><svg><use href="#i-step2"/></svg></span><p class="eyebrow">Paso 2</p></div><h3>Propuesta clara</h3><p class="body">Qué vamos a automatizar, cómo funciona, cuánto cuesta y cómo se divide por etapas. En español, sin&nbsp;tecnicismos.</p></li>
+            <li class="fstep"><div class="fstep-top"><span class="tile" aria-hidden="true"><svg><use href="#i-step3"/></svg></span><p class="eyebrow">Paso 3</p></div><h3>Construcción</h3><p class="body">Lo probamos con datos reales de tu negocio. Lo ves funcionando antes del pago final.</p></li>
+            <li class="fstep"><div class="fstep-top"><span class="tile" aria-hidden="true"><svg><use href="#i-step4"/></svg></span><p class="eyebrow">Paso 4</p></div><h3>Entrega y soporte</h3><p class="body">Queda entregado, funcionando y monitoreado. Si tu negocio cambia, lo&nbsp;ajustamos.</p></li>
+          </ol>
+        </div>
 
-        <!-- Text only: three columns with a top rule, no icons, no panel. -->
-        <div class="rules-open reveal" id="confianza">
+        <!-- Its own white card: three columns split by hairlines, a short emerald bar above each rule. No icons. -->
+        <div class="rules-card reveal" id="confianza">
           <h3 class="rules-title">Reglas que no negociamos</h3>
           <div class="rules-cols">
             <div class="rule-col"><h4>Hace solo lo que acordamos</h4><p class="body">Trabaja dentro de las reglas de tu negocio: precios, horarios, tono y límites.</p></div>
@@ -311,6 +318,7 @@
             <div class="rule-col"><h4>Tus datos no se mezclan</h4><p class="body">Cada cliente opera en un entorno separado, conforme a la Ley 1581 de 2012.</p></div>
           </div>
         </div>
+      </div>
       </div>
     </section>
 

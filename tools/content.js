@@ -87,7 +87,7 @@ ${svcs.map(([name, href]) => href ? `                  <li><a href="${href}">${n
           <div class="journey-panel" aria-hidden="true">
             <div class="jp-sticky">
               <div class="jp-frame">
-${JOURNEY.map((s, i) => `                <div class="jp-item jp-${s[5]}${i ? '' : ' is-on'}" data-stage="${i}">
+${JOURNEY.map((s, i) => `                <div class="jp-item jp-${s[5]}${i ? '' : ' is-on'}" data-stage="${i}" data-motion="etapa-${i + 1}" data-motion-group="recorrido" data-motion-kind="once" data-motion-state="ready">
           ${MINI[s[5]]()}
                 </div>`).join('\n')}
               </div>
@@ -96,7 +96,10 @@ ${JOURNEY.map((s, i) => `                <div class="jp-item jp-${s[5]}${i ? '' 
           </div>
         </div>
 
-        <p class="sol-operating reveal">Ya operando en restaurantes, fondos de inversión inmobiliaria y distribución de repuestos diésel. <a href="/casos">Ver los proyectos${arrow}</a></p>
+        <div class="sol-strip reveal">
+          <p class="small">Ya operando en restaurantes, fondos de inversión inmobiliaria y distribución de repuestos diésel.</p>
+          ${link('/casos', 'Ver los proyectos')}
+        </div>
       </div>
     </section>
 `;
@@ -111,7 +114,8 @@ ${JOURNEY.map((s, i) => `                <div class="jp-item jp-${s[5]}${i ? '' 
   const PROCESO_FULL = n => `    <!-- ============================================================
          CÓMO TRABAJAMOS
     ============================================================ -->
-    <section id="proceso" class="soft tier-chapter">
+    <section id="proceso" class="has-panel">
+      <div class="panel-mint">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Cómo trabajamos</p>
@@ -119,12 +123,10 @@ ${JOURNEY.map((s, i) => `                <div class="jp-item jp-${s[5]}${i ? '' 
           <p class="lead">Sabes qué pasa en cada etapa, cuánto cuesta y qué necesitamos de ti. Y la IA trabaja con reglas que no se negocian.</p>
         </div>
 
-        <ol class="steps">
-${STEPS4.map(([i, num, t, b]) => `          <li class="step reveal">${tile(i)}<span class="step-num" aria-hidden="true">${num}</span><div><h3>${t}</h3><p class="body">${b}</p></div></li>`).join('\n')}
-        </ol>
+${flowSteps(STEPS4.map(([i, , t, b]) => [i, t, b]), 'pasos')}
 
-        <!-- Text only: three columns with a top rule, no icons, no panel. -->
-        <div class="rules-open reveal" id="confianza">
+        <!-- Its own white card: three columns split by hairlines, a short emerald bar above each rule. No icons. -->
+        <div class="rules-card reveal" id="confianza">
           <h3 class="rules-title">Reglas que no negociamos</h3>
           <div class="rules-cols">
             <div class="rule-col"><h4>Hace solo lo que acordamos</h4><p class="body">Trabaja dentro de las reglas de tu negocio: precios, horarios, tono y límites.</p></div>
@@ -132,6 +134,7 @@ ${STEPS4.map(([i, num, t, b]) => `          <li class="step reveal">${tile(i)}<s
             <div class="rule-col"><h4>Tus datos no se mezclan</h4><p class="body">Cada cliente opera en un entorno separado, conforme a la Ley 1581 de 2012.</p></div>
           </div>
         </div>
+      </div>
       </div>
     </section>
 `;
