@@ -1764,3 +1764,30 @@ p, li, .route-line, .faq-panel p, .lead, .body { text-wrap: pretty; }
 .format-list, .plan-list { gap: 12px; }
 .legal-content ul li { margin-bottom: 12px; }
 .faq-center .faq-head .lead { margin-top: var(--gap-intro); }
+
+/* ---------- Touch targets (mobile): every link and button >= 44px ----------
+   Inline links grow their tap area with vertical padding, which does not move the text. */
+.contact-founder .link, .stage-svc a, .stage-svc span { min-height: 44px; }
+.sol-operating a, .plans-hint a, .legal-content table td a, .faq-panel a { padding-block: 12px; }
+.next-step .next-link { padding-block: 6px; }
+
+/* ---------- Soluciones · mobile: tighter space between journey stages ---------- */
+@media (max-width: 767px) {
+  .stage { padding: 14px 0 14px 28px; }
+  .stage:first-child { padding-top: 0; }
+  .stage:last-child { padding-bottom: 0; }
+  .stage-node { top: 16px; }
+  .stage:first-child .stage-node { top: 2px; }
+  .stage .eyebrow { margin-bottom: 12px; }
+  h2.stage-title { margin-bottom: 12px; }
+  .stage-svc { margin-top: 8px; }
+  .stage + .stage { margin-top: 18px; }
+}
+.legal-content table td a { padding-block: 13px; }
+@media (max-width: 767px) {
+  /* Stages separated by one 32px gap (the mobile heading→content step); the eyebrow keeps the 16px token. */
+  .stage, .stage:first-child, .stage:last-child { padding: 0 0 0 28px; }
+  .stage + .stage { margin-top: 32px; }
+  .stage-node, .stage:first-child .stage-node { top: 2px; }
+  .stage .eyebrow { margin-bottom: var(--gap-eyebrow); }
+}
