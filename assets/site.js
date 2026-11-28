@@ -303,7 +303,9 @@
     var badgeDot = feedCard.querySelector('.feed-sample i');
     var EASE_F = 'cubic-bezier(.45,0,.25,1)';
     var F = { paths: [], trails: [], dot: null, ring: null, ok: false };
-    var fCur = [], fWait = null, fLeg = false, fStarted = false;
+    // The first event waits for the page to settle (~2.4s after load, as the feed always did).
+    var fCur = [], fWait = null, fLeg = false, fFirst = Date.now() + 2400;
+    var fDelay = function (d) { return Math.max(d, fFirst - Date.now()); };
     var buildFlow = function () {
       while (flowSvg.firstChild) flowSvg.removeChild(flowSvg.firstChild);
       F.paths = []; F.trails = []; F.ok = false;
@@ -367,16 +369,14 @@
       var resumed = false;
       fCur.forEach(function (a) { if (a && a.playState === 'paused') { a.play(); resumed = true; } });
       if (fLeg) return;  // the running leg continues the chain when it finishes
-      // The first event waits for the page to settle (as the feed always did); later resumes are quicker.
-      if (!fWait) fWait = setTimeout(function () { fWait = null; runLeg(); }, resumed ? 1400 : (fStarted ? 700 : 2400));
-      fStarted = true;
+      if (!fWait) fWait = setTimeout(function () { fWait = null; runLeg(); }, fDelay(resumed ? 1400 : 700));
     };
     var flowLoop = null;
     var rebuildFlow = function () {
       fCur.forEach(function (a) { if (a) a.cancel(); });
       fCur = []; fLeg = false;
       buildFlow();
-      if (flowLoop && flowLoop.on) { if (fWait) clearTimeout(fWait); fWait = setTimeout(function () { fWait = null; runLeg(); }, 700); }
+      if (flowLoop && flowLoop.on) { if (fWait) clearTimeout(fWait); fWait = setTimeout(function () { fWait = null; runLeg(); }, fDelay(700)); }
     };
     buildFlow();
     flowLoop = Motion.loop(heroVisual, playFlow, pauseFlow);
