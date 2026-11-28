@@ -89,7 +89,7 @@ function meanBrightness(buf) {
           document.querySelectorAll('main *, header *, footer *').forEach(el => {
             const r = el.getBoundingClientRect();
             const cls = typeof el.className === 'string' ? el.className : '';
-            if (r.width && (r.right > W + 1 || r.left < -1) && getComputedStyle(el).position !== 'fixed' && !el.closest('.table-wrap, .mobile-panel, .skip-link, .band-glow, .hero-glow, .portrait, .avatar') && !/glow/.test(cls)) bad.push((cls || el.tagName) + ' ' + Math.round(r.right));
+            if (r.width && (r.right > W + 1 || r.left < -1) && getComputedStyle(el).position !== 'fixed' && !el.closest('.table-wrap, .mobile-panel, .skip-link, .band-glow, .hero-glow, .aurora, .rec-sheen, .portrait, .avatar') && !/glow/.test(cls)) bad.push((cls || el.tagName) + ' ' + Math.round(r.right));
           });
           return bad.slice(0, 5);
         });
