@@ -894,6 +894,22 @@
     var mqStack = window.matchMedia('(min-width: 1024px)');
     var resizeTimer = null;
     var animated = function (opt) { return !opt.init && !mqStack.matches && !reduceMotion; };
+    // The selected case plays its mockup demo once (the first one when it comes into view);
+    // at the end the «Entregado · Operando» dot pulses once.
+    var caseRows = Array.prototype.slice.call(caseList.querySelectorAll('.case-row'));
+    var pulseLive = function (row, list) {
+      var end = 0;
+      list.forEach(function (a) { var t = a.effect.getTiming(); end = Math.max(end, (t.delay || 0) + (t.duration || 0)); });
+      return [Motion.anim(row.querySelector('.live-dot'), [{ transform: 'scale(.7)', opacity: 0.55 }, { transform: 'scale(2.4)', opacity: 0 }], { duration: 900, delay: end, easing: 'ease-out' }, '::after')];
+    };
+    var caseDemo = function (i, opt) {
+      caseRows.forEach(function (r, j) { if (j !== i) stopDemo(r); });
+      var row = caseRows[i]; if (!row) return;
+      if (opt.init) {
+        Motion.once(row, function (done) { var l = mockDemo(row, 160); l = l.concat(pulseLive(row, l)).filter(Boolean); row.__anims = l; settle(l, function () { row.__anims = null; done(); }); }, 0.4);
+        caseRows.forEach(function (r, j) { if (j !== i && !reduceMotion) r.setAttribute('data-motion-state', 'ready'); });
+      } else playMock(row, 280, pulseLive);
+    };
     tabset({
       root: document.getElementById('casos'), cls: 'cases-on', mq: null, pushHash: true, setRoles: true,
       tabs: Array.prototype.slice.call(caseIndex.querySelectorAll('.ci-row')),
@@ -906,6 +922,7 @@
         caseList.classList.add('is-resizing');
       },
       onSelect: function (i, opt) {
+        caseDemo(i, opt);
         if (!animated(opt)) { caseList.style.height = ''; caseList.classList.remove('is-resizing'); return; }
         var from = caseList.offsetHeight;
         caseList.style.height = 'auto';

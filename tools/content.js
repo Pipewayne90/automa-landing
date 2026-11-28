@@ -291,7 +291,7 @@ ${flowSteps(STEPS4.map(([i, , t, b]) => [i, t, b]), 'pasos')}
   ];
 
   // One editorial row per case, alternating sides. Three text styles: label, title, body.
-  const caseRow = (c, i) => `          <article class="case case-row" id="case${i + 1}">
+  const caseRow = (c, i) => `          <article class="case case-row" id="case${i + 1}" data-motion="caso-${i + 1}" data-motion-group="casos" data-motion-kind="once" data-motion-state="ready">
             <div class="case-copy">
               <p class="case-meta"><span class="case-sector">${c.sector}</span><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span></p>
               <h2 class="case-title">${c.title}</h2>

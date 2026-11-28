@@ -52,7 +52,7 @@ function QA_LIB() {
     return `${e.tagName.toLowerCase()}${c}${t ? ' «' + t + '»' : ''}`;
   };
   // Components: checked as one block (their inside is not on the page grid).
-  Q.COMP = '.mock-card,.fstep,.flow-steps,.steps-wrap,.rules-card,.sol-strip .link,.doc-preview,.doc-card,.dash,.wa-mock,.collage-wrap,.collage,.compare,.plan,.plans,.step,.steps,.journey-steps,.stages,.journey-panel,.rules-panel,.faq-list,#faqList,.routes,.proj-list,.case-index,.case-media,.portrait,.chips,.contact-founder,.info-card,table,.meta-row,.btn,.btn-secondary,.nf-links,.flow,.assure,.head-actions,.hero-ctas,.closing-inner,.footer-links,.legal-toc,.sector-chips,.contact-secondary,.feed-card,.day-card,.next-link,.plans-foot,.stage-svc';
+  Q.COMP = '.mock-card,.mock-panel,.jp-frame,.fstep,.flow-steps,.steps-wrap,.rules-card,.sol-strip .link,.doc-preview,.doc-card,.dash,.wa-mock,.collage-wrap,.collage,.compare,.plan,.plans,.step,.steps,.journey-steps,.stages,.journey-panel,.rules-panel,.faq-list,#faqList,.routes,.proj-list,.case-index,.case-media,.portrait,.chips,.contact-founder,.info-card,table,.meta-row,.btn,.btn-secondary,.nf-links,.flow,.assure,.head-actions,.hero-ctas,.closing-inner,.footer-links,.legal-toc,.sector-chips,.contact-secondary,.feed-card,.day-card,.next-link,.plans-foot,.stage-svc';
   Q.LEAF = 'p,h1,h2,h3,h4,li,figcaption,blockquote,a,button,img,figure,dt,dd,label';
   Q.isHeader = e => !!e.closest('.section-head,.page-head,.faq-head,.legal-hero,.casos-intro') || e.matches('.eyebrow,h1,h2,.lead,.hero-eyebrow');
   Q.stickyRect = e => {

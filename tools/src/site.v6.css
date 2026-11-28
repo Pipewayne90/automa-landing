@@ -261,3 +261,15 @@ main::before, #contacto::before { content: none; }
   .sol-strip { display: block; }
   .sol-strip .link { margin-top: 12px; }
 }
+
+/* ---------- Casos · 7/5: the mockup on a mint plate | the case ---------- */
+@media (min-width: 1024px) {
+  .case-row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .case-row .case-visual { grid-column: 1 / 8; }
+  .case-row .case-copy { grid-column: 8 / 13; }
+}
+.mock-panel { background: var(--mint); }
+.case-row .wa-mock { position: relative; }
+.case-row .typing { display: none; }
+/* The live dot pulses once per selected case (site.js), not in a loop. */
+.live-dot::after { animation: none; opacity: 0; }
