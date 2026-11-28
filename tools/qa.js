@@ -240,7 +240,7 @@ function QA_LIB() {
         const split = /grid/.test(cs.display) && cs.gridTemplateColumns.split(' ').length >= 2 && head.getBoundingClientRect().width < head.parentElement.getBoundingClientRect().width * 0.7;
         // Next visible block after the header, also across containers (a mint panel below a page header).
         let next = null;
-        for (let a = head; a && !next && !a.matches('main'); a = a.parentElement) {
+        for (let a = head; a && !next && !a.matches('section, main'); a = a.parentElement) {
           let n = a.nextElementSibling;
           while (n && (!Q.vis(n) || getComputedStyle(n).position === 'absolute')) n = n.nextElementSibling;
           next = n;
