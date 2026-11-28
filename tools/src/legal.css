@@ -148,3 +148,17 @@
       .legal-content h2 { margin-top: 44px; padding-top: 24px; }
       .info-card { grid-template-columns: 1fr; }
     }
+
+    /* ============================================================
+       V5b · Line budget on the legal pages (styling only, legal text untouched):
+       sections separated by space, not rules; tables keep only the separators
+       between rows; the info card becomes an open key/value grid.
+    ============================================================ */
+    .legal-hero { border-bottom: 0; padding-bottom: 24px; }
+    .legal-hero .meta-item { background: rgba(11,18,32,.045); border: 0; box-shadow: none; }
+    .legal-content h2 { border-top: 0; padding-top: 0; margin-top: 72px; }
+    .legal-content .table-wrap { border: 0; border-radius: 0; box-shadow: none; }
+    .legal-content table, .legal-content table thead tr { background: transparent; }
+    .legal-content table th:first-child, .legal-content table td:first-child { padding-left: 0; }
+    .info-card { background: transparent; border: 0; border-radius: 0; box-shadow: none; gap: 24px 40px; }
+    .info-card .info-row { background: transparent; padding: 0; }
