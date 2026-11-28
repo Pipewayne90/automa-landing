@@ -332,6 +332,25 @@ const PAGES = [
   { file: '404.html', path: '/404', active: '', wa: 'general', noindex: true, ...C.notFound }
 ];
 
+/* No single word on a last line: the last space of each block's text becomes a non-breaking
+   space (spaces inside tags are skipped; the words do not change). Used for the legal pages,
+   whose source text is never edited. */
+function noWidow(html) {
+  return html.replace(/<(p|li|h1|h2|h3|td)(\s[^>]*)?>([\s\S]*?)<\/\1>/g, (m, tag, attrs, inner) => {
+    if (/<(p|li|ul|ol|div|table)\b/.test(inner)) return m;
+    let inTag = false, last = -1;
+    for (let i = 0; i < inner.length; i++) {
+      const c = inner[i];
+      if (c === '<') inTag = true;
+      else if (c === '>') inTag = false;
+      else if (!inTag && c === ' ' && /\S/.test(inner.slice(i + 1).replace(/<[^>]*>/g, ''))) last = i;
+    }
+    const words = inner.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length;
+    if (last < 0 || words < 3) return m;
+    return '<' + tag + (attrs || '') + '>' + inner.slice(0, last) + '&nbsp;' + inner.slice(last + 1) + '</' + tag + '>';
+  });
+}
+
 /* Legal pages: keep the legal body markup and its own CSS; swap the shell. */
 function legal(file) {
   const src = fs.readFileSync(path.join(SRC, 'legal', file), 'utf8').replace(/\r\n/g, '\n');
@@ -358,7 +377,7 @@ ${toc.join('\n')}
 `);
   if (!/ {4}<\/div>\n {2}<\/div>$/.test(laid) || !n) throw new Error('legal layout markers in ' + file);
   laid = laid.replace(/ {4}<\/div>\n {2}<\/div>$/, '    </div>\n    </div>\n  </div>');
-  const bodyMail = laid.replace(/flowautomainfo@gmail[.]com/g, EMAIL);
+  const bodyMail = noWidow(laid).replace(/flowautomainfo@gmail[.]com/g, EMAIL);
   return `<!DOCTYPE html>
 <html lang="es">
 <head>

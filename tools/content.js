@@ -130,7 +130,7 @@ ${flowSteps(STEPS4.map(([i, , t, b]) => [i, t, b]), 'pasos')}
           <h3 class="rules-title">Reglas que no negociamos</h3>
           <div class="rules-cols">
             <div class="rule-col"><h4>Hace solo lo que acordamos</h4><p class="body">Trabaja dentro de las reglas de tu negocio: precios, horarios, tono y límites.</p></div>
-            <div class="rule-col"><h4>Te pasa la conversación</h4><p class="body">Si una pregunta sale de lo previsto o necesita criterio, la atiende una persona de tu equipo.</p></div>
+            <div class="rule-col"><h4>Te pasa la conversación</h4><p class="body">Si una pregunta sale de lo previsto o necesita criterio, la atiende una persona de tu&nbsp;equipo.</p></div>
             <div class="rule-col"><h4>Tus datos no se mezclan</h4><p class="body">Cada cliente opera en un entorno separado, conforme a la Ley 1581 de 2012.</p></div>
           </div>
         </div>
@@ -623,7 +623,7 @@ ${flowSteps([
       </div>
     </section>
 
-${faqBlock(advFaq, false, 'Antes de empezar. <em class="accent wraps line">Lo que suelen preguntarnos.</em>')}
+${faqBlock(advFaq, false, 'Antes de empezar. <em class="accent wraps line">Lo que suelen&nbsp;preguntarnos.</em>')}
 ${nextStep('Mira proyectos que <em class="accent">ya están operando.</em>', '/casos')}
   </main>
 `
