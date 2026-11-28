@@ -1745,3 +1745,22 @@ strong, b, .legal-content strong, .legal-hero .meta-item strong { font-weight: i
 h1, h2, h3, h4, .route-title, .stage-title, .cmp-head, .case-title, .about-name, .rules-title,
 .faq-q-text, .ci-title, .next-step, .pull p, .closing-line, .proj-list a, .plan-figure--text { text-wrap: balance; }
 p, li, .route-line, .faq-panel p, .lead, .body { text-wrap: pretty; }
+
+/* ---------- Vertical rhythm inside blocks (same everywhere) ----------
+   eyebrow → title 16 · title → lead 20 (16 mobile) · heading → content 48 (32 mobile)
+   · between paragraphs 16 · between list items 12. */
+.eyebrow, .hero-eyebrow, .stage .eyebrow, .next-step .eyebrow, .faq-center .faq-head .eyebrow { margin-bottom: var(--gap-eyebrow); }
+.case-meta + h2.case-title { margin-top: var(--gap-eyebrow); }
+.hero h1 { margin-bottom: var(--gap-intro); }
+.problem-copy .lead, .contact-inner .lead, .nf .lead, h1 + .lead, h2 + .lead { margin-top: var(--gap-intro); }
+.problem-copy .lead + .lead { margin-top: 16px; }
+.contact-inner .lead { margin-bottom: var(--gap-head); }
+.proj-list, .case-index, .journey, .compare { margin-top: 0; }
+.proof-copy .proj-list { margin-top: var(--gap-head); }
+.section-head, .page-head, .faq-center .faq-head, .adv-top, .casos-top { margin-bottom: var(--gap-head); }
+.casos-top .case-index { margin-top: var(--gap-head); }
+.body + .body, .about-text .body + .body, .case-row .body + .body { margin-top: 16px; }
+.assure { gap: 12px; }
+.format-list, .plan-list { gap: 12px; }
+.legal-content ul li { margin-bottom: 12px; }
+.faq-center .faq-head .lead { margin-top: var(--gap-intro); }
