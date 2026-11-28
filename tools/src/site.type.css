@@ -146,3 +146,10 @@ p, li, .route-line, .faq-panel p, .lead, .body { text-wrap: pretty; }
   .stage-node, .stage:first-child .stage-node { top: 2px; }
   .stage .eyebrow { margin-bottom: var(--gap-eyebrow); }
 }
+
+/* Measure: "62ch" means ~62 characters per line. Geist's "0" is a wide tabular
+   figure, so the ch unit would allow ~90 characters; the cap is set in em instead
+   (about 60-70 characters at every size). */
+:root { --measure: 30em; }
+.lead, .body, .faq-panel p, .about-text .body, .cmp-cell .body, .case-row .body, .route-line,
+.sol-operating, .plans-hint, .plans-note .small, .legal-content p, .legal-content ul li, .format-list li, .plan-list li { max-width: var(--measure); }
