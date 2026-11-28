@@ -228,6 +228,22 @@
     .legal-content table th, .info-card .info-label { font-family: var(--font-sans); font-size: var(--t-eyebrow); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; line-height: 1.4; }
     .legal-content table td { font-size: var(--t-small); line-height: var(--lh-small); }
     .legal-content strong, .legal-hero .meta-item strong { font-weight: inherit; color: var(--ink-0); }
+
+    /* ---------- Grid: header across the container, then 4/8 (index | text) ---------- */
+    .legal-wrapper.container { max-width: 1140px; padding-inline: 24px; }
+    .legal-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+    .legal-toc { grid-column: 1 / 5; position: sticky; top: 120px; padding-top: 52px; }
+    .legal-toc ol { list-style: none; margin: 0; padding: 0; }
+    .legal-toc li { margin: 0; }
+    .legal-toc li::before { content: none; }
+    .legal-toc a { display: block; padding: 6px 16px 6px 0; font-family: var(--font-sans); font-size: 14px; line-height: 1.45; color: var(--muted); text-decoration: none; }
+    .legal-toc a:hover { color: var(--ink-0); }
+    .legal-content { grid-column: 5 / 13; min-width: 0; }
+    @media (max-width: 1023px) {
+      .legal-layout { display: block; }
+      .legal-toc { display: none; }
+    }
+    @media (max-width: 767px) { .legal-wrapper.container { padding-inline: 20px; } }
   </style>
 </head>
 
@@ -308,7 +324,7 @@
 
   <main id="main" class="ruled">
   <div class="aurora is-paused" aria-hidden="true" data-motion="aurora" data-motion-kind="loop"><i></i><i></i><i></i></div>
-  <div class="legal-wrapper">
+  <div class="legal-wrapper container">
 
     <!-- HERO -->
     <div class="legal-hero">
@@ -321,10 +337,30 @@
       </div>
     </div>
 
+    <div class="legal-layout">
+      <nav class="legal-toc" aria-label="Contenido">
+        <ol>
+          <li><a href="#s1">1. Identificación del Responsable del Tratamiento</a></li>
+          <li><a href="#s2">2. Marco Legal Aplicable</a></li>
+          <li><a href="#s3">3. Ámbito de Aplicación</a></li>
+          <li><a href="#s4">4. Datos Personales que Tratamos</a></li>
+          <li><a href="#s5">5. Finalidades del Tratamiento</a></li>
+          <li><a href="#s6">6. Base Legal del Tratamiento</a></li>
+          <li><a href="#s7">7. Transferencia de Datos a Terceros y Subprocesadores</a></li>
+          <li><a href="#s8">8. Derechos de los Titulares</a></li>
+          <li><a href="#s9">9. Medidas de Seguridad</a></li>
+          <li><a href="#s10">10. Conservación y Eliminación de Datos</a></li>
+          <li><a href="#s11">11. Cookies y Tecnologías de Rastreo</a></li>
+          <li><a href="#s12">12. Menores de Edad</a></li>
+          <li><a href="#s13">13. Cambios en esta Política</a></li>
+          <li><a href="#s14">14. Vigencia</a></li>
+        </ol>
+      </nav>
+
     <!-- CONTENT -->
     <div class="legal-content" id="contenido">
 
-      <h2>1. Identificación del Responsable del Tratamiento</h2>
+      <h2 id="s1">1. Identificación del Responsable del Tratamiento</h2>
       <div class="info-card">
         <div class="info-row">
           <span class="info-label">Razón social</span>
@@ -349,7 +385,7 @@
       </div>
       <p>En adelante, "Automa", "nosotros" o "la Agencia".</p>
 
-      <h2>2. Marco Legal Aplicable</h2>
+      <h2 id="s2">2. Marco Legal Aplicable</h2>
       <p>Esta Política se rige por las siguientes normas:</p>
       <ul>
         <li>Ley 1581 de 2012 — Régimen General de Protección de Datos Personales de Colombia</li>
@@ -360,7 +396,7 @@
       </ul>
       <p>Cuando exista conflicto entre estas normas, aplicaremos el estándar de protección más alto en favor del titular.</p>
 
-      <h2>3. Ámbito de Aplicación</h2>
+      <h2 id="s3">3. Ámbito de Aplicación</h2>
       <p>Esta Política aplica a:</p>
       <ul>
         <li><strong style="color:var(--white)">Clientes empresariales:</strong> personas naturales o jurídicas que contratan los servicios de Automa directamente.</li>
@@ -368,7 +404,7 @@
         <li><strong style="color:var(--white)">Visitantes del sitio web</strong> y contactos comerciales de Automa.</li>
       </ul>
 
-      <h2>4. Datos Personales que Tratamos</h2>
+      <h2 id="s4">4. Datos Personales que Tratamos</h2>
 
       <h3>4.1 Datos de clientes empresariales</h3>
       <div class="table-wrap">
@@ -410,7 +446,7 @@
       <h3>4.3 Datos que NO tratamos</h3>
       <p>Automa no recopila ni trata datos sensibles en los términos del artículo 6 de la Ley 1581 de 2012, tales como datos de salud, origen racial, orientación sexual, datos biométricos o afiliación política, salvo que el cliente opere en el sector salud y así lo haya informado expresamente.</p>
 
-      <h2>5. Finalidades del Tratamiento</h2>
+      <h2 id="s5">5. Finalidades del Tratamiento</h2>
 
       <h3>Para datos de clientes empresariales</h3>
       <ul>
@@ -430,7 +466,7 @@
       </ul>
       <p>Automa no utilizará los datos de usuarios finales para fines propios, distintos a los instruidos por el cliente responsable.</p>
 
-      <h2>6. Base Legal del Tratamiento</h2>
+      <h2 id="s6">6. Base Legal del Tratamiento</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -470,7 +506,7 @@
         </table>
       </div>
 
-      <h2>7. Transferencia de Datos a Terceros y Subprocesadores</h2>
+      <h2 id="s7">7. Transferencia de Datos a Terceros y Subprocesadores</h2>
       <p>Para prestar nuestros servicios, Automa utiliza herramientas de terceros que actúan como subencargados o procesadores de datos. Al contratar con Automa o interactuar con sus sistemas, usted reconoce que sus datos podrán ser transferidos a:</p>
       <div class="table-wrap">
         <table>
@@ -513,7 +549,7 @@
       <p>Transferencias internacionales de datos: Todos los proveedores anteriores tienen sede en Estados Unidos. Para titulares colombianos, estas transferencias se realizan bajo el marco del artículo 26 de la Ley 1581 de 2012. Para titulares en la Unión Europea o España, Automa verificará que existan garantías adecuadas conforme al Capítulo V del GDPR (Cláusulas Contractuales Tipo o equivalentes).</p>
       <p>Automa no vende, cede ni comercializa datos personales a terceros con fines distintos a los descritos en esta Política.</p>
 
-      <h2>8. Derechos de los Titulares</h2>
+      <h2 id="s8">8. Derechos de los Titulares</h2>
       <p>Conforme a la Ley 1581 de 2012 y al GDPR (para titulares europeos), usted tiene los siguientes derechos:</p>
       <div class="table-wrap">
         <table>
@@ -550,7 +586,7 @@
         <li>Unión Europea / España: Autoridad de control del país de residencia del titular (ej. AEPD en España)</li>
       </ul>
 
-      <h2>9. Medidas de Seguridad</h2>
+      <h2 id="s9">9. Medidas de Seguridad</h2>
       <p>Automa implementa medidas técnicas y organizativas para proteger los datos personales contra acceso no autorizado, pérdida, alteración o destrucción:</p>
       <ul>
         <li><strong style="color:var(--white)">Cifrado en tránsito:</strong> todas las comunicaciones entre sistemas usan HTTPS/TLS.</li>
@@ -560,7 +596,7 @@
         <li>Revisión periódica de permisos y accesos a los sistemas n8n y herramientas conectadas.</li>
       </ul>
 
-      <h2>10. Conservación y Eliminación de Datos</h2>
+      <h2 id="s10">10. Conservación y Eliminación de Datos</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -601,14 +637,14 @@
       </div>
       <p>Tras el vencimiento de estos plazos, los datos serán eliminados de forma segura o anonimizados de manera irreversible.</p>
 
-      <h2>11. Cookies y Tecnologías de Rastreo</h2>
+      <h2 id="s11">11. Cookies y Tecnologías de Rastreo</h2>
       <p>Esta sección aplica únicamente al sitio web de Automa.</p>
       <p>Nuestro sitio web puede utilizar cookies técnicas necesarias para su funcionamiento. Si utilizamos cookies analíticas o de terceros (Google Analytics, Meta Pixel, etc.), lo informaremos mediante un banner de cookies al ingresar al sitio, donde podrá gestionar sus preferencias.</p>
 
-      <h2>12. Menores de Edad</h2>
+      <h2 id="s12">12. Menores de Edad</h2>
       <p>Los servicios de Automa están dirigidos exclusivamente a empresas y personas mayores de 18 años. No recopilamos ni tratamos intencionalmente datos de menores de edad. Si un menor ha proporcionado datos a través de alguno de los sistemas que operamos, el titular o su representante legal puede solicitarnos su eliminación inmediata a través del correo indicado en el numeral 1.</p>
 
-      <h2>13. Cambios en esta Política</h2>
+      <h2 id="s13">13. Cambios en esta Política</h2>
       <p>Automa podrá modificar esta Política para reflejar cambios normativos, operativos o en las herramientas que utilizamos. Cuando los cambios sean sustanciales:</p>
       <ul>
         <li>Notificaremos a nuestros clientes por correo electrónico con al menos 15 días de anticipación.</li>
@@ -616,9 +652,10 @@
       </ul>
       <p>El uso continuado de los servicios tras la notificación implica aceptación de los cambios.</p>
 
-      <h2>14. Vigencia</h2>
+      <h2 id="s14">14. Vigencia</h2>
       <p>Esta Política rige a partir del 19 de mayo de 2026 y deroga cualquier versión anterior.</p>
 
+    </div>
     </div>
   </div>
   </main>

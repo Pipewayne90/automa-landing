@@ -838,17 +838,19 @@ ${nextStep('Conoce a quien <em class="accent">está detrás.</em>', '/nosotros')
     main: `  <main id="main" class="ruled">
 
     <section class="page-top nf">
-      <div class="container">
-        <p class="eyebrow">Error 404</p>
-        <h1 class="h-section">Esta página <em class="accent">no existe.</em></h1>
-        <p class="lead">Es posible que el enlace haya cambiado o que la dirección tenga un error. Estas son las páginas principales:</p>
-        <div class="link-row">
+      <div class="container nf-grid">
+        <div class="nf-main">
+          <p class="eyebrow">Error 404</p>
+          <h1 class="h-section">Esta página <em class="accent">no existe.</em></h1>
+          <p class="lead">Es posible que el enlace haya cambiado o que la dirección tenga un error. Estas son las páginas principales:</p>
+        </div>
+        <nav class="nf-links" aria-label="Páginas principales">
           ${link('/', 'Inicio')}
           ${link('/asesoria', 'Asesoría')}
           ${link('/soluciones', 'Soluciones')}
           ${link('/casos', 'Casos')}
-        </div>
-        ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' data-wa-inline')}
+        </nav>
+        <div class="nf-cta">${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' data-wa-inline')}</div>
       </div>
     </section>
 

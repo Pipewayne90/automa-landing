@@ -335,3 +335,19 @@ main > section#inversion + section { padding-top: var(--s-compact); }
   .about-quote .pull { grid-column: 1 / 11; }
 }
 main > section.has-panel + section.closing .closing-inner { padding-top: 0; }
+
+/* ---------- 404 · 7/5: the message and the button | the main pages ---------- */
+.nf-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+.nf-main { grid-column: 1 / 8; }
+.nf-cta { grid-column: 1 / 8; }
+.nf-cta .btn { margin-top: 40px; }
+.nf-links { grid-column: 8 / 13; grid-row: 1 / span 2; align-self: center; display: flex; flex-direction: column; }
+.nf-links .link { justify-content: space-between; width: 100%; min-height: 56px; text-decoration: none; }
+.nf-links .link + .link { border-top: 1px solid var(--hair); }
+@media (max-width: 1023px) {
+  .nf-grid { display: block; }
+  .nf-links { margin-top: 32px; }
+}
+/* Aurora: a static, very faint grain dithers the soft gradients so they show no bands. */
+.aurora::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }

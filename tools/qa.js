@@ -52,7 +52,7 @@ function QA_LIB() {
     return `${e.tagName.toLowerCase()}${c}${t ? ' «' + t + '»' : ''}`;
   };
   // Components: checked as one block (their inside is not on the page grid).
-  Q.COMP = '.mock-card,.mock-panel,.jp-frame,.fstep,.flow-steps,.steps-wrap,.rules-card,.sol-strip .link,.doc-preview,.doc-card,.dash,.wa-mock,.collage-wrap,.collage,.compare,.plan,.plans,.step,.steps,.journey-steps,.stages,.journey-panel,.rules-panel,.faq-list,#faqList,.routes,.proj-list,.case-index,.case-media,.portrait,.chips,.contact-founder,.info-card,table,.meta-row,.btn,.btn-secondary,.nf-links,.flow,.assure,.head-actions,.hero-ctas,.closing-inner,.footer-links,.legal-toc,.sector-chips,.contact-secondary,.feed-card,.day-card,.next-link,.plans-foot,.stage-svc';
+  Q.COMP = '.mock-card,.legal-toc,.nf-links,.meta-row,.mock-panel,.jp-frame,.fstep,.flow-steps,.steps-wrap,.rules-card,.sol-strip .link,.doc-preview,.doc-card,.dash,.wa-mock,.collage-wrap,.collage,.compare,.plan,.plans,.step,.steps,.journey-steps,.stages,.journey-panel,.rules-panel,.faq-list,#faqList,.routes,.proj-list,.case-index,.case-media,.portrait,.chips,.contact-founder,.info-card,table,.meta-row,.btn,.btn-secondary,.nf-links,.flow,.assure,.head-actions,.hero-ctas,.closing-inner,.footer-links,.legal-toc,.sector-chips,.contact-secondary,.feed-card,.day-card,.next-link,.plans-foot,.stage-svc';
   Q.LEAF = 'p,h1,h2,h3,h4,li,figcaption,blockquote,a,button,img,figure,dt,dd,label';
   Q.isHeader = e => !!e.closest('.section-head,.page-head,.faq-head,.legal-hero,.casos-intro') || e.matches('.eyebrow,h1,h2,.lead,.hero-eyebrow');
   Q.stickyRect = e => {
@@ -64,10 +64,10 @@ function QA_LIB() {
   // Rule 1: compositions per horizontal band, left edges on column lines, orphan shapes.
   Q.balance = () => {
     const out = [];
-    const sections = [...document.querySelectorAll('main > section, main > div > section, footer')];
+    const sections = [...document.querySelectorAll('main > section, main > div > section, main > .legal-wrapper, footer')];
     for (const sec of sections) {
       // Every top-level container of the section (e.g. a header and a mint panel below it) is read together.
-      const roots = [...sec.querySelectorAll('.container')].filter(c => Q.vis(c) && !c.parentElement.closest('.container'));
+      const roots = sec.matches('.container') ? [sec] : [...sec.querySelectorAll('.container')].filter(c => Q.vis(c) && !c.parentElement.closest('.container'));
       if (!roots.length) continue;
       const root = roots[0];
       const G = Q.grid(root), name = sec.id ? '#' + sec.id : Q.label(sec).split(' ')[0];

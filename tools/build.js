@@ -341,7 +341,24 @@ function legal(file) {
   if (wrapStart < 0 || wrapEnd < 0) throw new Error('legal markers missing in ' + file);
   const body = src.slice(wrapStart, wrapEnd).trimEnd().replace(/href="index\.html"/g, 'href="/"').replace(/href="(privacidad|terminos)\.html/g, 'href="/$1');
   const legalCss = read('legal.css');
-  const bodyMail = body.replace(/flowautomainfo@gmail[.]com/g, EMAIL);
+  // Grid: the header across the container, then 4/8 — an index of the sections that stays in view |
+  // the text. Headings only get ids for the index; the legal text is unchanged.
+  let n = 0; const toc = [];
+  let laid = body
+    .replace(/<h2>([^<]*)<\/h2>/g, (m, t) => { n++; toc.push(`          <li><a href="#s${n}">${t}</a></li>`); return `<h2 id="s${n}">${t}</h2>`; })
+    .replace('  <div class="legal-wrapper">', '  <div class="legal-wrapper container">');
+  laid = laid.replace('    <!-- CONTENT -->\n', `    <div class="legal-layout">
+      <nav class="legal-toc" aria-label="Contenido">
+        <ol>
+${toc.join('\n')}
+        </ol>
+      </nav>
+
+    <!-- CONTENT -->
+`);
+  if (!/ {4}<\/div>\n {2}<\/div>$/.test(laid) || !n) throw new Error('legal layout markers in ' + file);
+  laid = laid.replace(/ {4}<\/div>\n {2}<\/div>$/, '    </div>\n    </div>\n  </div>');
+  const bodyMail = laid.replace(/flowautomainfo@gmail[.]com/g, EMAIL);
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
