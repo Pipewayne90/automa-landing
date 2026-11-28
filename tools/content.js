@@ -733,7 +733,6 @@ ${nextStep('Conoce a quien <em class="accent">está detrás.</em>', '/nosotros')
     title: 'Nosotros: Juan Campo, fundador | Automa',
     desc: 'Ingeniero Industrial de la Javeriana con Máster en Dirección de Marketing y Gestión Comercial de ESIC. Pasó por Omnicom Media Group y Mars Inc. antes de fundar Automa en Bogotá.',
     ogTitle: 'Automa — Quién está detrás',
-    bodyClass: 'no-footer-cta', // its ending is already a contact block
     main: `  <main id="main" class="ruled">
 
     <!-- ============================================================

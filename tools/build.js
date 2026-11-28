@@ -68,10 +68,6 @@ const FOOTER = `  <!-- =========================================================
   ============================================================ -->
   <footer id="footer" class="footer">
     <div class="container">
-      <div class="footer-top">
-        <p class="footer-lead">¿Tienes un proceso en mente?</p>
-        <a class="footer-wa js-wa" href="https://wa.me/573178878200" ${ext}>Escríbenos por WhatsApp<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-      </div>
       <div class="footer-grid grid12">
         <div class="footer-brand">
           <p class="wordmark"><svg class="logo" viewBox="0 0 169.23 37.44" width="135.6" height="30" role="img" aria-label="Automa"><use href="#logo-automa"/></svg></p>
@@ -186,7 +182,7 @@ ${p.extraHead || ''}</head>
 
 function page(p) {
   return head(p) + `
-<body data-wa="${p.wa}"${p.bodyClass ? ` class="${p.bodyClass}"` : ''}>
+<body data-wa="${p.wa}">
   <!-- Icon sprite. Lucide icons (ISC License, lucide.dev) plus the WhatsApp mark. -->
 ${SPRITE}${header(p.active)}
 ${p.main}
@@ -293,7 +289,10 @@ ${items}
 `;
 }
 
-/* Page ending: a contextual next step (eyebrow + one serif row that is the link). */
+/* Page ending: a contextual next step. Eyebrow + one large serif sentence that is the link,
+   with an inline arrow kept on the same line as the last words. */
+const nextArrow = '<svg class="next-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>';
+const nextLine = line => /<\/em>$/.test(line) ? line.replace(/<\/em>$/, nextArrow + '</em>') : line + nextArrow;
 function nextStep(line, href) {
   return `    <!-- ============================================================
          SIGUIENTE PASO
@@ -301,7 +300,7 @@ function nextStep(line, href) {
     <section class="next-step" aria-label="Siguiente paso">
       <div class="container">
         <p class="eyebrow reveal">Siguiente paso</p>
-        <a class="route next-route reveal" href="${href}"><span class="route-title">${line}</span><span class="route-arrow" aria-hidden="true">${arrow}</span></a>
+        <a class="next-link reveal" href="${href}">${nextLine(line)}</a>
       </div>
     </section>
 `;

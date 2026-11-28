@@ -1333,11 +1333,6 @@ main.ruled + .footer { border-top: 0; }
 
 /* ---------- Footer: one quiet line, hairline, columns, legal bar ---------- */
 footer { padding: 72px 0 40px; }
-.footer-top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 32px; padding-bottom: 32px; margin-bottom: 48px; border-bottom: 1px solid var(--line); }
-.footer-lead { font-size: 1.0625rem; font-weight: 500; line-height: 1.4; color: var(--ink); }
-.footer-wa { margin-top: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 1rem; }
-.footer-wa svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease); }
-.footer-wa:hover svg { transform: translateX(3px); }
 .footer-grid { row-gap: 40px; }
 .footer-bottom { margin-top: 56px; }
 
@@ -1345,7 +1340,6 @@ footer { padding: 72px 0 40px; }
   .next-route { padding: 24px 0; }
   .next-route .route-title { font-size: 1.875rem; }
   footer { padding-top: 56px; }
-  .footer-top { flex-direction: column; gap: 4px; margin-bottom: 40px; }
 }
 
 /* ---------- Inicio · Contacto: who answers ---------- */
@@ -1510,9 +1504,6 @@ section.about-quote { padding-top: var(--s-standard); }
 section.closing.direct { padding-top: var(--s-standard); }
 section.next-step { padding-top: var(--s-standard); }
 
-/* Nosotros ends with its own contact block: hide the footer's top row there
-   (body class only; the footer HTML stays identical on every page). */
-.no-footer-cta .footer-top { display: none; }
 
 /* ---------- Soluciones · panel crossfade without muddy overlaps ----------
    Outgoing mockup fades out in 120ms; the incoming one waits those 120ms and
@@ -1548,7 +1539,6 @@ section.next-step { padding-top: var(--s-standard); }
 .plan-list, .plan--rec .plan-list { border-top: 0; padding-top: 0; }
 .pull { border-top: 0; padding-top: 0; }
 .closing-inner { border-top: 0; }
-.footer-top { border-bottom: 0; }
 
 /* Sticky header and mobile bar: a soft shadow instead of a hairline. */
 .nav, .nav.scrolled { border-bottom-color: transparent; }
@@ -1598,4 +1588,31 @@ main::before {
 .plans-note .small { margin-inline: 0; }
 @media (max-width: 1023px) {
   .collage-wrap .caption { text-align: left; }
+}
+
+/* ---------- Siguiente paso: eyebrow + large serif sentence, inline arrow ---------- */
+section.next-step { padding: var(--s-standard) 0 var(--s-compact); }
+.next-step .eyebrow { margin-bottom: 18px; }
+.next-link { display: inline; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.25rem, 4.2vw, 3.5rem); line-height: 1.08; letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; transition: color .2s var(--ease); }
+.next-link:hover { color: var(--accent-strong); }
+.next-arrow { display: inline-block; width: .62em; height: .62em; margin-left: .22em; vertical-align: -0.02em; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease); }
+.next-link:hover .next-arrow, .next-link:focus-visible .next-arrow { transform: translateX(4px); }
+.next-link:focus-visible { outline-offset: 6px; }
+
+/* ---------- Footer: no boxes, no row on top; smaller type, more air ---------- */
+footer { padding: 96px 0 40px; }
+.footer-grid { row-gap: 48px; }
+.footer-h { margin-bottom: 16px; }
+.footer-links a { font-size: .8125rem; min-height: 36px; }
+.footer-brand .small { font-size: .8125rem; line-height: 1.6; }
+.footer-contact .footer-h + .footer-links + .footer-h { margin-top: 36px; }
+.footer-bottom { margin-top: 88px; padding-top: 24px; }
+@media (max-width: 1023px) {
+  .footer-links a { min-height: 44px; }
+}
+@media (max-width: 767px) {
+  section.next-step { padding: var(--s-standard) 0 var(--s-compact); }
+  .next-link { font-size: 2rem; }
+  footer { padding-top: 72px; }
+  .footer-bottom { margin-top: 56px; }
 }
