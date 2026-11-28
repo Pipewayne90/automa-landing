@@ -93,3 +93,10 @@ h2.case-title { font-family: var(--font-display); font-weight: 400; letter-spaci
 .rule-col h4 { font-weight: 500; }
 /* Inline emphasis keeps the size and weight of its text; it stands out by color. */
 strong, b, .legal-content strong, .legal-hero .meta-item strong { font-weight: inherit; color: var(--ink); }
+
+/* ---------- Measure and wrapping ---------- */
+.lead, .body, .faq-panel p, .about-text .body, .cmp-cell .body, .case-row .body, .route-line,
+.sol-operating, .plans-hint, .plans-note .small, .legal-content p { max-width: 62ch; }
+h1, h2, h3, h4, .route-title, .stage-title, .cmp-head, .case-title, .about-name, .rules-title,
+.faq-q-text, .ci-title, .next-step, .pull p, .closing-line, .proj-list a, .plan-figure--text { text-wrap: balance; }
+p, li, .route-line, .faq-panel p, .lead, .body { text-wrap: pretty; }

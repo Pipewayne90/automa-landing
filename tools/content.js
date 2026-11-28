@@ -95,7 +95,7 @@ ${JOURNEY.map((s, i) => `                <div class="jp-item jp-${s[5]}${i ? '' 
 
   const STEPS4 = [
     ['i-step1', '01', 'Conversación', 'Nos cuentas qué te consume el día. Sin formularios largos ni propuestas antes de entender el problema.'],
-    ['i-step2', '02', 'Propuesta clara', 'Qué vamos a automatizar, cómo funciona, cuánto cuesta y cómo se divide por etapas. En español, sin tecnicismos.'],
+    ['i-step2', '02', 'Propuesta clara', 'Qué vamos a automatizar, cómo funciona, cuánto cuesta y cómo se divide por etapas. En español, sin&nbsp;tecnicismos.'],
     ['i-step3', '03', 'Construcción', 'Lo probamos con datos reales de tu negocio. Lo ves funcionando antes del pago final.'],
     ['i-step4', '04', 'Entrega y soporte', 'Queda entregado, funcionando y monitoreado. Si tu negocio cambia, lo ajustamos.']
   ];
@@ -247,7 +247,7 @@ ${STEPS4.map(([i, num, t, b]) => `          <li class="step reveal">${tile(i)}<s
   /* ---------------- home: routes, proof line, collage ---------------- */
   const ROUTES = [
     ['/asesoria#diagnostico', 'Diagnóstico', '¿No sabes por dónde empezar? Revisamos tu operación y te decimos qué vale la pena automatizar y cómo.'],
-    ['/soluciones', 'Implementación', '¿Ya sabes qué necesitas? Lo construimos, lo probamos con tus datos y te lo entregamos funcionando.'],
+    ['/soluciones', 'Implementación', '¿Ya sabes qué necesitas? Lo construimos, lo probamos con tus datos y te lo entregamos&nbsp;funcionando.'],
     ['/asesoria#acompanamiento', 'Acompañamiento con IA', '¿Ya usas inteligencia artificial? Te ayudamos a usarla mejor en tu negocio.']
   ];
   const PROOF_LINE = 'Sistemas en producción, que sus dueños y equipos usan en su operación real.';
@@ -607,7 +607,7 @@ ${nextStep('Mira proyectos que <em class="accent">ya están operando.</em>', '/c
 
 ${SERVICIOS('01', 'h1')}
 ${PROCESO_FULL('02')}
-${nextStep('Mira estos sistemas <em class="accent">funcionando.</em>', '/casos')}
+${nextStep('Mira estos sistemas&nbsp;<em class="accent">funcionando.</em>', '/casos')}
   </main>
 `
   };
@@ -675,7 +675,7 @@ ${nextStep('Sabes cuánto cuesta <em class="accent">antes de empezar.</em>', '/p
               <li>${chk}Análisis del proceso a automatizar</li>
               <li>${chk}Diseño y construcción del sistema</li>
               <li>${chk}Pruebas con datos reales de tu negocio</li>
-              <li>${chk}Entrega, documentación y capacitación</li>
+              <li>${chk}Entrega, documentación y&nbsp;capacitación</li>
               <li>${chk}Plan por etapas, definido en la propuesta</li>
             </ul>
           </article>
