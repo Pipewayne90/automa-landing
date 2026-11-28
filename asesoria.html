@@ -93,7 +93,7 @@
         <a href="/" class="wordmark" aria-label="Automa, inicio"><svg class="logo" viewBox="0 0 168.57 37.44" width="117.1" height="26" aria-hidden="true" focusable="false"><use href="#logo-automa-pequeno"/></svg></a>
 
         <div class="nav-links" id="navLinks">
-          <a href="/asesoria" class="active" aria-current="page">Asesoría</a>
+          <a href="/asesoria" class="active" aria-current="page">Asesoría<span class="nav-ind" aria-hidden="true"></span></a>
           <a href="/soluciones">Soluciones</a>
           <a href="/casos">Casos</a>
           <a href="/precios">Precios</a>
@@ -126,6 +126,7 @@
   </header>
 
   <main id="main" class="ruled">
+  <div class="aurora is-paused" aria-hidden="true" data-motion="aurora" data-motion-kind="loop"><i></i><i></i><i></i></div>
 
     <!-- ============================================================
          ASESORÍA — encabezado en una columna y formatos
@@ -237,18 +238,19 @@
     </section>
 
     <!-- ============================================================
-         FAQ — one centered column
+         FAQ — 4/8: heading column stays in view, questions on the right
     ============================================================ -->
     <section id="faq">
-      <div class="container">
-        <div class="faq-center">
+      <div class="container faq-split">
+        <div class="faq-aside">
           <div class="faq-head reveal">
             <p class="eyebrow">Preguntas frecuentes</p>
             <h2>Antes de empezar. <em class="accent wraps line">Lo que suelen preguntarnos.</em></h2>
-            <p class="lead">Si tu duda no está aquí, escríbenos por WhatsApp.</p>
+            <p class="lead">Si tu duda no está aquí, <a class="js-wa" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">escríbenos por&nbsp;WhatsApp</a>.</p>
           </div>
+        </div>
 
-          <div class="faq-list" id="faqList">
+        <div class="faq-list" id="faqList">
           <div class="faq-item open">
             <button class="faq-q" type="button" id="fq1" aria-expanded="true" aria-controls="fp1">
               <span class="faq-q-text">¿Tengo que tener algo construido?</span>
@@ -278,7 +280,6 @@
               <div><p class="body">Sí. Para eso está el acompañamiento: usar mejor lo que ya tienes, con tus casos reales.</p></div>
             </div>
           </div>
-          </div>
         </div>
       </div>
     </section>
@@ -287,7 +288,7 @@
          SIGUIENTE PASO
     ============================================================ -->
     <section class="next-step" aria-label="Siguiente paso">
-      <div class="container">
+      <div class="container next-grid">
         <p class="eyebrow reveal">Siguiente paso</p>
         <a class="next-link reveal" href="/casos">Mira proyectos que <em class="accent">ya están operando.<svg class="next-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></em></a>
       </div>

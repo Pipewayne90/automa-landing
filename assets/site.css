@@ -1789,3 +1789,189 @@ p, li, .route-line, .faq-panel p, .lead, .body { text-wrap: pretty; }
 :root { --measure: 30em; }
 .lead, .body, .faq-panel p, .about-text .body, .cmp-cell .body, .case-row .body, .route-line,
 .sol-operating, .plans-hint, .plans-note .small, .legal-content p, .legal-content ul li, .format-list li, .plan-list li { max-width: var(--measure); }
+
+/* ============================================================
+   27 · V6 — depth, grid and motion.
+   Layers: warm canvas → mint panels → white cards → dark mockups.
+   Grid (>= 1024px): every section is full width, a 5/7 or 4/8 split
+   (either order), or — only the Contacto band — a centered block.
+   Motion: transforms, opacity and SVG strokes only; at most two
+   autonomous animations on screen; everything pauses off-screen,
+   with the tab hidden and with the pause button; reduced motion
+   shows final states.
+============================================================ */
+:root {
+  --mint: #EEF5F1;
+  --card-border: rgba(11,18,32,.06);
+  --card-shadow: 0 1px 2px rgba(11,18,32,.04), 0 28px 56px -32px rgba(11,18,32,.18);
+  --hair: rgba(11,18,32,.08);
+  --panel-x: 24px;
+  --gutter: 24px;
+}
+@media (max-width: 767px) { :root { --panel-x: 8px; --gutter: 20px; } }
+
+/* ---------- Mint panels: inset from the viewport edges, no border ----------
+   The container inside keeps the page grid, so left edges do not move. */
+section.has-panel, section#casos.proof.has-panel { padding-block: var(--s-compact); background: transparent; }
+main > section.has-panel + section, main > section.has-panel + section.closing.direct { padding-top: var(--s-compact); }
+.panel-mint { margin-inline: var(--panel-x); padding-block: var(--s-standard); border-radius: 32px; background: var(--mint); }
+.panel-mint > .container { max-width: none; padding-inline: max(calc(var(--gutter) - var(--panel-x)), calc(50% - 570px + var(--gutter))); }
+@media (max-width: 767px) { .panel-mint { border-radius: 24px; } }
+
+/* ---------- White cards ---------- */
+.card-w { background: #fff; border: 1px solid var(--card-border); border-radius: 20px; box-shadow: var(--card-shadow); }
+
+/* ---------- Orphan shapes removed: one glow per page now lives in the aurora ---------- */
+main::before, #contacto::before { content: none; }
+.band-glow, .hero-glow { display: none; }
+
+/* ---------- Grid compositions (>= 1024px) ---------- */
+@media (min-width: 1024px) {
+  /* Inicio · hero 5/7: copy | flow + activity card (card on columns 7–12). */
+  .hero-copy { grid-column: 1 / 6; }
+  .hero-visual { grid-column: 6 / 13; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 24px; align-content: start; }
+  .hero-visual .feed-card { grid-column: 2 / -1; max-width: none; margin: 0; position: relative; z-index: 1; }
+  /* Inicio · problema 7/5 and proyectos 5/7. */
+  .problem-copy { grid-column: 1 / 8; }
+  .problem-visual { grid-column: 8 / 13; }
+  .proof-copy { grid-column: 1 / 6; }
+  .proof-visual { grid-column: 6 / 13; }
+}
+
+/* ---------- Siguiente paso: 4/8 (label | sentence) ---------- */
+.next-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: baseline; }
+.next-grid .eyebrow { grid-column: 1 / 5; margin: 0; }
+.next-grid .next-link { grid-column: 5 / 13; justify-self: start; }
+@media (max-width: 1023px) {
+  .next-grid { display: block; }
+  .next-grid .eyebrow { margin-bottom: var(--gap-eyebrow); }
+}
+
+/* ---------- FAQ: 4/8, the left column stays in view ---------- */
+.faq-split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+.faq-split .faq-aside { grid-column: 1 / 5; position: sticky; top: 120px; }
+.faq-split .faq-head { position: static; margin: 0; text-align: left; }
+.faq-split .faq-list { grid-column: 5 / 13; max-width: none; }
+.faq-split .faq-panel p { max-width: var(--measure); padding-right: 0; }
+.faq-head .lead a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1.5px; padding-block: 12px; }
+.faq-head .lead a:hover { color: var(--accent-strong); }
+@media (max-width: 1023px) {
+  .faq-split { display: block; }
+  .faq-split .faq-aside { position: static; margin-bottom: var(--gap-head); }
+}
+
+/* ============================================================
+   Motion
+============================================================ */
+/* ---------- Aurora: three soft shapes behind the page header ---------- */
+.aurora { position: absolute; left: 0; right: 0; top: 0; height: 980px; overflow: hidden; z-index: -1; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 50%, transparent); mask-image: linear-gradient(#000 50%, transparent); }
+.aurora i { position: absolute; display: block; border-radius: 50%; will-change: transform; animation: aur1 20s ease-in-out infinite alternate; }
+.aurora.is-paused i { animation-play-state: paused; }
+.aurora i:nth-child(1) { width: 860px; height: 860px; left: calc(50% - 120px); top: -380px; background: radial-gradient(closest-side, rgba(16,185,129,0.09) 0%, rgba(16,185,129,0.077) 22%, rgba(16,185,129,0.054) 44%, rgba(16,185,129,0.029) 64%, rgba(16,185,129,0.009) 82%, rgba(16,185,129,0) 100%); }
+.aurora i:nth-child(2) { width: 700px; height: 700px; left: calc(50% - 820px); top: -280px; background: radial-gradient(closest-side, rgba(110,231,183,0.1) 0%, rgba(110,231,183,0.086) 22%, rgba(110,231,183,0.060) 44%, rgba(110,231,183,0.032) 64%, rgba(110,231,183,0.010) 82%, rgba(110,231,183,0) 100%); animation-name: aur2; animation-duration: 24s; }
+.aurora i:nth-child(3) { width: 580px; height: 580px; left: calc(50% + 160px); top: 180px; background: radial-gradient(closest-side, rgba(20,184,166,0.07) 0%, rgba(20,184,166,0.060) 22%, rgba(20,184,166,0.042) 44%, rgba(20,184,166,0.022) 64%, rgba(20,184,166,0.007) 82%, rgba(20,184,166,0) 100%); animation-name: aur3; animation-duration: 18s; }
+@keyframes aur1 { to { transform: translate3d(-44px, 28px, 0) scale(1.04); } }
+@keyframes aur2 { to { transform: translate3d(52px, 22px, 0) scale(.96); } }
+@keyframes aur3 { to { transform: translate3d(-36px, -26px, 0) scale(1.05); } }
+
+/* ---------- Hero flow: sources → activity card ---------- */
+.hero-visual > .flow { display: block; overflow: visible; pointer-events: none; }
+@media (min-width: 1024px) { .hero-visual > .flow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; } }
+@media (max-width: 1023px) { .hero-visual > .flow { width: 100%; height: 48px; } }
+.flow .fl-path { fill: none; stroke: rgba(11,18,32,.12); stroke-width: 1; }
+.flow .fl-trail { fill: none; stroke: #10B981; stroke-width: 1.5; stroke-linecap: round; opacity: 0; }
+.flow .fl-node circle { fill: #fff; stroke: rgba(11,18,32,.12); stroke-width: 1; }
+.flow .fl-node.is-key circle { fill: #D1FAE5; stroke: none; }
+.flow .fl-node .ic { fill: none; stroke: #475569; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.flow .fl-node.is-key .ic { stroke: #047857; }
+.flow .fl-hub { fill: #10B981; }
+.flow .fl-ring { fill: #10B981; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.flow .fl-dot circle { fill: #10B981; }
+.flow .fl-dot .halo { opacity: .2; }
+.flow .fl-dot { opacity: 0; }
+/* Hub sits on the card's edge, above the card's border. */
+@media (min-width: 1024px) {
+  .feed-list { overflow: hidden; }
+  .feed-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+.feed-track .feed-item:nth-child(n+4) .feed-row { border-bottom: none; }
+.feed-sample { margin-left: auto; }
+.feed-sample i { position: relative; }
+.feed-sample i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #10B981; opacity: 0; }
+
+/* The hero clips sideways only, so the card shadow is not cut at the bottom. */
+.hero { overflow: visible; overflow-x: clip; }
+
+/* ---------- Pause / resume (home activity card) ---------- */
+.motion-toggle { position: relative; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; margin: -10px -12px -10px -4px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; transition: color .2s var(--ease); }
+.motion-toggle::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 1px solid var(--line); }
+.motion-toggle svg { position: relative; width: 12px; height: 12px; fill: currentColor; }
+.motion-toggle .i-play, .motion-toggle[data-paused] .i-pause { display: none; }
+.motion-toggle[data-paused] .i-play { display: block; }
+.motion-toggle:hover { color: var(--ink); }
+.motion-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+@media (max-width: 479px) {
+  .feed-head { flex-wrap: wrap; row-gap: 12px; }
+  .feed-title { flex: 1 0 100%; }
+  .feed-sample { margin-left: 0; }
+  .motion-toggle { margin-left: auto; }
+}
+
+/* ---------- Contacto: emerald flow lines converge on the conversation ---------- */
+.cflow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.cflow .cf-line { fill: none; stroke-width: 1; }
+.cflow .cf-glow { fill: none; stroke-width: 6; opacity: .22; }
+.cflow .cf-dot { opacity: 0; }
+.cflow .cf-dot circle { fill: #34D399; }
+.cflow .cf-dot .halo { opacity: .22; }
+
+/* ---------- Nav: the active indicator slides to the item under the pointer ---------- */
+.nav-links a.active::after { content: none; }
+.nav-ind { position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; border-radius: 2px; background: var(--accent); transform-origin: 0 50%; transition: transform .24s var(--ease); pointer-events: none; }
+
+/* ---------- Primary buttons: lift + emerald glow (the glow is a layer that fades in) ---------- */
+.btn-primary { position: relative; isolation: isolate; transition: transform .18s var(--ease); }
+.btn-primary::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; box-shadow: 0 14px 30px -12px rgba(16,185,129,.65), 0 0 0 1px rgba(16,185,129,.16); opacity: 0; transition: opacity .18s var(--ease); pointer-events: none; }
+@media (hover: hover) {
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-primary:hover::after { opacity: 1; }
+}
+.btn-primary:focus-visible::after { opacity: 1; }
+
+/* ---------- Tres caminos: a mint wash slides in, the arrow advances ---------- */
+.route { position: relative; isolation: isolate; transition: none; }
+.route:hover, .route:focus-visible, .route:active { background: transparent; }
+.route::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 16px; background: var(--mint); transform: scaleX(0); transform-origin: 0 50%; transition: transform .28s var(--ease); }
+.route:hover::before, .route:focus-visible::before, .route:active::before { transform: scaleX(1); }
+.route-arrow { position: relative; isolation: isolate; transition: transform .24s var(--ease), color .24s var(--ease), border-color .24s var(--ease); }
+.route-arrow::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: 50%; background: var(--accent-strong); opacity: 0; transition: opacity .24s var(--ease); }
+.route:hover .route-arrow, .route:focus-visible .route-arrow, .route:active .route-arrow { background: transparent; border-color: transparent; color: #fff; transform: translateX(6px); }
+.route:hover .route-arrow::before, .route:focus-visible .route-arrow::before, .route:active .route-arrow::before { opacity: 1; }
+
+/* ---------- Proyectos: mockups tilt toward the pointer (desktop) ---------- */
+.collage-item > * { transition: transform .4s var(--ease); }
+.collage.is-tilting .collage-item > * { transition: transform .15s linear; }
+
+/* ---------- Page transitions (cross-document View Transitions) ---------- */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: site-nav; }
+.wa-float { view-transition-name: wa-float; }
+.m-bar { view-transition-name: m-bar; }
+.nav-ind { view-transition-name: nav-ind; }
+::view-transition-old(root) { animation: vtOut .16s ease-in both; }
+::view-transition-new(root) { animation: vtIn .24s cubic-bezier(.2,.7,.2,1) both; }
+::view-transition-group(nav-ind) { animation-duration: .3s; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
+@keyframes vtOut { to { opacity: 0; } }
+@keyframes vtIn { from { opacity: 0; transform: translateY(8px); } }
+@keyframes vtFade { from { opacity: 0; } }
+@media (max-width: 767px) { ::view-transition-new(root) { animation-name: vtFade; } }
+
+/* ---------- Mobile and reduced motion ---------- */
+@media (max-width: 1023px) { .aurora i, .aurora i:nth-child(n) { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .aurora i, .aurora i:nth-child(n) { animation: none; }
+  .motion-toggle { display: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .route::before, .route-arrow, .route-arrow::before, .nav-ind, .btn-primary, .btn-primary::after, .collage-item > * { transition: none; }
+}

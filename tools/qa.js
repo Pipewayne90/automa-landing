@@ -85,7 +85,8 @@ function QA_LIB() {
       blocks.sort((a, b) => a.t - b.t);
       const bands = [];
       for (const k of blocks) {
-        const B = bands.find(x => k.t < x.b - 1 && k.b > x.t + 1);
+        // A caption belongs to the figure right above it (within 32px).
+        const B = bands.find(x => k.t < x.b - 1 && k.b > x.t + 1) || (k.e.matches('.caption, figcaption') ? bands.filter(x => k.t >= x.b - 1 && k.t - x.b < 32).pop() : null);
         if (B) { B.l = Math.min(B.l, k.l); B.r = Math.max(B.r, k.r); B.t = Math.min(B.t, k.t); B.b = Math.max(B.b, k.b); B.k.push(k); }
         else bands.push({ l: k.l, r: k.r, t: k.t, b: k.b, k: [k] });
       }
@@ -264,9 +265,11 @@ function QA_LIB() {
   Q.running = () => {
     const vh = innerHeight, roots = new Map(), stray = [];
     document.getAnimations().forEach(a => {
-      if (a.playState !== 'running' || a instanceof CSSTransition) return;
+      if (a.playState !== 'running') return;
       const t = a.effect && a.effect.target; if (!t) return;
       const root = t.closest('[data-motion]');
+      // Transitions count only inside an autonomous component (reveals and hovers do not).
+      if (a instanceof CSSTransition && (!root || !/^(loop|once)$/.test(root.getAttribute('data-motion-kind') || 'loop'))) return;
       if (!root) { stray.push(Q.label(t) + ' ' + (a.animationName || a.id || 'waapi')); return; }
       const kind = root.getAttribute('data-motion-kind') || 'loop';
       if (kind !== 'loop' && kind !== 'once') return;

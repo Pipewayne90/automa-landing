@@ -253,7 +253,7 @@ ${STEPS4.map(([i, num, t, b]) => `          <li class="step reveal">${tile(i)}<s
   const PROOF_LINE = 'Sistemas en producción, que sus dueños y equipos usan en su operación real.';
   // Three existing mockups, scaled and overlapped. Decorative copy of /casos: hidden from assistive tech.
   const collage = cls => `        <div class="collage-wrap ${cls} reveal">
-          <div class="collage" aria-hidden="true">
+          <div class="collage" aria-hidden="true" data-motion="tilt" data-motion-kind="hover">
             <div class="collage-stage">
               <div class="collage-item c-fund">${MOCK_FUND}</div>
               <div class="collage-item c-mail">${MOCK_MAIL}</div>
@@ -353,12 +353,14 @@ ${CASES.map(caseRow).join('\n\n')}
           </ul>
         </div>
 
-        <div class="hero-visual">
-          <div class="hero-glow" aria-hidden="true"></div>
+        <!-- An event travels from its source (WhatsApp, agenda, payments) into the activity card: one choreography with the feed. -->
+        <div class="hero-visual" data-motion="flow" data-motion-kind="loop">
+          <svg class="flow" aria-hidden="true" focusable="false"></svg>
           <div class="mock-card feed-card" id="feedCard" data-mock>
             <div class="feed-head">
               <span class="feed-title">Actividad del sistema</span>
               <span class="feed-sample"><i aria-hidden="true"></i>Vista de ejemplo</span>
+              <button type="button" class="motion-toggle" id="motionToggle" aria-label="Pausar animación"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1.5" width="2.6" height="9" rx=".8"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".8"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg></button>
             </div>
             <!-- First rows are in the HTML so the card is complete without JS; the script rotates them. -->
             <div class="feed-list" id="feedList" aria-live="off">
@@ -375,18 +377,19 @@ ${CASES.map(caseRow).join('\n\n')}
     <!-- ============================================================
          EL PROBLEMA
     ============================================================ -->
-    <section id="problema" class="soft tier-chapter">
+    <section id="problema" class="has-panel">
+      <div class="panel-mint">
       <div class="container">
-        <p class="eyebrow reveal">El problema</p>
         <div class="grid12">
           <div class="problem-copy reveal">
+            <p class="eyebrow">El problema</p>
             <h2>Tus mejores horas se van en tareas que <em class="accent">no te necesitan.</em></h2>
             <p class="lead">Confirmar citas una por una, responder las mismas preguntas, perseguir clientes que no contestaron. Y fuera de horario, nadie responde y la venta se pierde.</p>
             <p class="lead">Un sistema puede hacer ese trabajo por ti. Prueba el&nbsp;interruptor.</p>
           </div>
 
           <div class="problem-visual reveal">
-            <div class="mock-card day-card" id="dayCard" data-mock>
+            <div class="mock-card day-card" id="dayCard" data-mock data-motion="interruptor" data-motion-kind="once">
               <div class="ctl">
                 <span class="ctl-label is-on" id="ctlOff">Modo manual</span>
                 <button type="button" class="switch" id="ctlSwitch" role="switch" aria-checked="false" aria-label="Con Automa">
@@ -409,6 +412,7 @@ ${CASES.map(caseRow).join('\n\n')}
           </div>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- ============================================================
@@ -430,7 +434,8 @@ ${ROUTES.map(([href, t, line]) => `          <a class="route reveal" href="${hre
     <!-- ============================================================
          PRUEBA — light, copy left, collage of the mockups right
     ============================================================ -->
-    <section id="casos" class="soft proof">
+    <section id="casos" class="proof has-panel">
+      <div class="panel-mint">
       <div class="container grid12">
         <div class="proof-copy reveal">
           <p class="eyebrow">Proyectos entregados</p>
@@ -442,6 +447,7 @@ ${CASES.map((c, i) => `            <li><a href="/casos#case${i + 1}">${c.title}$
           ${link('/casos', 'Ver los proyectos')}
         </div>
 ${collage('proof-visual')}
+      </div>
       </div>
     </section>
 

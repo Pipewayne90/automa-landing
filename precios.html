@@ -96,7 +96,7 @@
           <a href="/asesoria">Asesoría</a>
           <a href="/soluciones">Soluciones</a>
           <a href="/casos">Casos</a>
-          <a href="/precios" class="active" aria-current="page">Precios</a>
+          <a href="/precios" class="active" aria-current="page">Precios<span class="nav-ind" aria-hidden="true"></span></a>
           <a href="/nosotros">Nosotros</a>
         </div>
 
@@ -126,6 +126,7 @@
   </header>
 
   <main id="main" class="ruled">
+  <div class="aurora is-paused" aria-hidden="true" data-motion="aurora" data-motion-kind="loop"><i></i><i></i><i></i></div>
 
     <!-- ============================================================
          INVERSIÓN — three open columns
@@ -190,18 +191,19 @@
     </section>
 
     <!-- ============================================================
-         FAQ — one centered column
+         FAQ — 4/8: heading column stays in view, questions on the right
     ============================================================ -->
-    <section id="faq" class="soft">
-      <div class="container">
-        <div class="faq-center">
+    <section id="faq">
+      <div class="container faq-split">
+        <div class="faq-aside">
           <div class="faq-head reveal">
             <p class="eyebrow">Preguntas frecuentes</p>
             <h2>Lo que siempre <em class="accent">nos preguntan.</em></h2>
-            <p class="lead">Si tu duda no está aquí, escríbenos por WhatsApp.</p>
+            <p class="lead">Si tu duda no está aquí, <a class="js-wa" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">escríbenos por&nbsp;WhatsApp</a>.</p>
           </div>
+        </div>
 
-          <div class="faq-list" id="faqList">
+        <div class="faq-list" id="faqList">
           <div class="faq-item open">
             <button class="faq-q" type="button" id="fq1" aria-expanded="true" aria-controls="fp1">
               <span class="faq-q-text">¿Esto sirve para un negocio pequeño como el mío?</span>
@@ -281,7 +283,6 @@
               <div><p class="body">Ves el sistema funcionando antes del pago final. Si en la entrega no cumple lo que quedó escrito en la propuesta, lo ajustamos hasta que lo cumpla.</p></div>
             </div>
           </div>
-          </div>
         </div>
       </div>
     </section>
@@ -290,7 +291,7 @@
          SIGUIENTE PASO
     ============================================================ -->
     <section class="next-step" aria-label="Siguiente paso">
-      <div class="container">
+      <div class="container next-grid">
         <p class="eyebrow reveal">Siguiente paso</p>
         <a class="next-link reveal" href="/nosotros">Conoce a quien <em class="accent">está detrás.<svg class="next-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></em></a>
       </div>

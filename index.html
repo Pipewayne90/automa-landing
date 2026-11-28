@@ -127,6 +127,7 @@
   </header>
 
   <main id="main">
+  <div class="aurora is-paused" aria-hidden="true" data-motion="aurora" data-motion-kind="loop"><i></i><i></i><i></i></div>
 
     <!-- ============================================================
          HERO
@@ -151,12 +152,14 @@
           </ul>
         </div>
 
-        <div class="hero-visual">
-          <div class="hero-glow" aria-hidden="true"></div>
+        <!-- An event travels from its source (WhatsApp, agenda, payments) into the activity card: one choreography with the feed. -->
+        <div class="hero-visual" data-motion="flow" data-motion-kind="loop">
+          <svg class="flow" aria-hidden="true" focusable="false"></svg>
           <div class="mock-card feed-card" id="feedCard" data-mock>
             <div class="feed-head">
               <span class="feed-title">Actividad del sistema</span>
               <span class="feed-sample"><i aria-hidden="true"></i>Vista de ejemplo</span>
+              <button type="button" class="motion-toggle" id="motionToggle" aria-label="Pausar animación"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1.5" width="2.6" height="9" rx=".8"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".8"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg></button>
             </div>
             <!-- First rows are in the HTML so the card is complete without JS; the script rotates them. -->
             <div class="feed-list" id="feedList" aria-live="off">
@@ -173,18 +176,19 @@
     <!-- ============================================================
          EL PROBLEMA
     ============================================================ -->
-    <section id="problema" class="soft tier-chapter">
+    <section id="problema" class="has-panel">
+      <div class="panel-mint">
       <div class="container">
-        <p class="eyebrow reveal">El problema</p>
         <div class="grid12">
           <div class="problem-copy reveal">
+            <p class="eyebrow">El problema</p>
             <h2>Tus mejores horas se van en tareas que <em class="accent">no te necesitan.</em></h2>
             <p class="lead">Confirmar citas una por una, responder las mismas preguntas, perseguir clientes que no contestaron. Y fuera de horario, nadie responde y la venta se pierde.</p>
             <p class="lead">Un sistema puede hacer ese trabajo por ti. Prueba el&nbsp;interruptor.</p>
           </div>
 
           <div class="problem-visual reveal">
-            <div class="mock-card day-card" id="dayCard" data-mock>
+            <div class="mock-card day-card" id="dayCard" data-mock data-motion="interruptor" data-motion-kind="once">
               <div class="ctl">
                 <span class="ctl-label is-on" id="ctlOff">Modo manual</span>
                 <button type="button" class="switch" id="ctlSwitch" role="switch" aria-checked="false" aria-label="Con Automa">
@@ -206,6 +210,7 @@
             <p class="caption">Ejemplo ilustrativo</p>
           </div>
         </div>
+      </div>
       </div>
     </section>
 
@@ -230,7 +235,8 @@
     <!-- ============================================================
          PRUEBA — light, copy left, collage of the mockups right
     ============================================================ -->
-    <section id="casos" class="soft proof">
+    <section id="casos" class="proof has-panel">
+      <div class="panel-mint">
       <div class="container grid12">
         <div class="proof-copy reveal">
           <p class="eyebrow">Proyectos entregados</p>
@@ -245,7 +251,7 @@
           <a class="link" href="/casos">Ver los proyectos<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="collage-wrap proof-visual reveal">
-          <div class="collage" aria-hidden="true">
+          <div class="collage" aria-hidden="true" data-motion="tilt" data-motion-kind="hover">
             <div class="collage-stage">
               <div class="collage-item c-fund"><div class="dash" data-mock role="img" aria-label="Plataforma del fondo de inversión inmobiliario: estado del fondo, 5 socios y actividad reciente">
   <div class="dash-top" aria-hidden="true">
@@ -327,6 +333,7 @@
           <p class="caption">Recreaciones ilustrativas</p>
         </div>
       </div>
+      </div>
     </section>
 
 
@@ -335,7 +342,8 @@
     ============================================================ -->
     <section id="contacto" class="band-wrap">
       <div class="band">
-        <div class="band-glow" aria-hidden="true" style="left:50%;top:-360px;margin-left:-360px"></div>
+        <!-- Emerald flow lines, drawn by site.js around the content (decorative). -->
+        <svg class="cflow" aria-hidden="true" focusable="false" data-motion="contacto" data-motion-kind="loop"></svg>
         <div class="container">
           <div class="contact-inner reveal">
             <p class="eyebrow">Contacto</p>

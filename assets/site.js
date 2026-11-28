@@ -96,7 +96,113 @@
     setTimeout(function () { if (!ioAlive) revealAll(); }, 1500);
   }
 
-  /* ---------- Hero activity feed (home) ---------- */
+  /* ---------- Motion core ----------
+     Every animated component is marked data-motion="name" and
+     data-motion-kind="loop | once | hover | scroll".
+     Loops run only while on screen, with the tab visible and not paused by the
+     visitor (pause button, remembered for the session). "Once" demos play when
+     they come into view and then hold their final state
+     (data-motion-state="final"). With reduced motion everything starts final. */
+  var Motion = (function () {
+    var KEY = 'automa-motion-paused';
+    var paused = false;
+    try { paused = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    // Budget: at most two autonomous animations on screen. A low-priority loop
+    // (the aurora) waits while two others (loops or demos) are running.
+    var loops = [], busy = 0;
+    var sync = function (l) {
+      var others = busy;
+      loops.forEach(function (x) { if (x !== l && x.on) others++; });
+      var run = l.visible && !document.hidden && !paused && !reduceMotion && (!l.low || others < 2);
+      if (run !== l.on) { l.on = run; if (run) l.play(); else l.pause(); }
+    };
+    var syncAll = function () {
+      loops.forEach(function (l) { if (!l.low) sync(l); });
+      loops.forEach(function (l) { if (l.low) sync(l); });
+    };
+    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { var l = en.target.__loop; if (l) l.visible = en.isIntersecting; });
+      syncAll();
+    }) : null;
+    document.addEventListener('visibilitychange', syncAll);
+    var finalState = function (el) { el.setAttribute('data-motion-state', 'final'); };
+    var api = {
+      reduced: reduceMotion,
+      isPaused: function () { return paused; },
+      setPaused: function (p) {
+        paused = !!p;
+        try { sessionStorage.setItem(KEY, paused ? '1' : '0'); } catch (e) {}
+        syncAll();
+      },
+      // A continuous loop on el: play() / pause() are called as visibility and state change.
+      loop: function (el, play, pause, low) {
+        var l = { el: el, play: play, pause: pause, visible: !io, on: false, low: !!low };
+        el.__loop = l; loops.push(l);
+        if (reduceMotion) { finalState(el); return l; }
+        if (io) io.observe(el); else sync(l);
+        return l;
+      },
+      // A one-shot demo: run(done) once el is visible enough; done() marks the final state.
+      once: function (el, run, threshold) {
+        if (reduceMotion || !('IntersectionObserver' in window)) { finalState(el); return; }
+        var obs = new IntersectionObserver(function (entries) {
+          if (!entries[0].isIntersecting) return;
+          obs.disconnect();
+          api.play(el, run);
+        }, { threshold: threshold || 0.5 });
+        obs.observe(el);
+      },
+      // Play a demo now (first view or a replay). run(done) calls done() at its end;
+      // a replay ends the previous run first (el.__end).
+      play: function (el, run) {
+        if (el.__end) el.__end();
+        if (reduceMotion) { finalState(el); return; }
+        var ended = false;
+        busy++; el.setAttribute('data-motion-state', 'playing'); syncAll();
+        el.__end = function () {
+          if (ended) return;
+          ended = true; el.__end = null;
+          busy = Math.max(0, busy - 1); finalState(el); syncAll();
+        };
+        run(el.__end);
+      },
+      final: finalState,
+      // Animate with the Web Animations API; resolves with the animation (null when unsupported).
+      anim: function (el, frames, opts, pseudo) {
+        if (!el || !el.animate) return null;
+        if (pseudo) opts.pseudoElement = pseudo;
+        return el.animate(frames, opts);
+      }
+    };
+    return api;
+  })();
+
+  // Points along an SVG path, as translate() keyframes (transform-only motion along a curve).
+  var pathFrames = function (p, n) {
+    var L = p.getTotalLength(), out = [];
+    for (var k = 0; k <= n; k++) { var pt = p.getPointAtLength(L * k / n); out.push({ transform: 'translate(' + pt.x.toFixed(1) + 'px,' + pt.y.toFixed(1) + 'px)' }); }
+    return out;
+  };
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var svgEl = function (tag, attrs, parent) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  var debounce = function (fn, ms) { var t; return function () { clearTimeout(t); t = setTimeout(fn, ms); }; };
+
+  /* ---------- Aurora behind the page header ---------- */
+  var aurora = document.querySelector('.aurora');
+  if (aurora) {
+    Motion.loop(aurora,
+      function () { aurora.classList.remove('is-paused'); },
+      function () { aurora.classList.add('is-paused'); }, true);
+  }
+
+  /* ---------- Hero activity feed (home) ----------
+     The flow below drives it: feed.tick() runs when an event reaches the card. */
+  var feed = null;
   var feedList = document.getElementById('feedList');
   var feedCard = document.getElementById('feedCard');
   if (feedList && feedCard) {
@@ -140,20 +246,29 @@
     };
     cursor = feedList.querySelectorAll('.feed-item').length;
 
-    var feedTimer = null, heroVisible = true;
+    // Desktop: the rows sit in a track inside a list of fixed height; a new row
+    // enters at the top and the track slides down (transform only, so nothing
+    // around the card moves); the row pushed out at the bottom is then removed.
+    var track = document.createElement('div');
+    track.className = 'feed-track';
+    while (feedList.firstChild) track.appendChild(feedList.firstChild);
+    feedList.appendChild(track);
+    var lockList = function () {
+      feedList.style.height = '';
+      if (window.matchMedia('(min-width: 1024px)').matches) feedList.style.height = track.offsetHeight + 'px';
+    };
+    lockList();
+    addEventListener('resize', debounce(lockList, 200));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockList);
     var pushEvent = function () {
       var row = makeRow(EVENTS[cursor % EVENTS.length]);
       cursor++;
-      row.classList.add('enter');
-      feedList.insertBefore(row, feedList.firstChild);
-      requestAnimationFrame(function () { requestAnimationFrame(function () { row.classList.remove('enter'); }); });
-      var items = feedList.querySelectorAll('.feed-item');
-      if (items.length > 4) {
-        var old = items[items.length - 1];
-        old.classList.add('leave');
-        setTimeout(function () { if (old.parentNode) old.parentNode.removeChild(old); }, 520);
-      }
+      track.insertBefore(row, track.firstChild);
       stampTimes();
+      var trim = function () { var items = track.querySelectorAll('.feed-item'); for (var i = 4; i < items.length; i++) track.removeChild(items[i]); };
+      if (!track.animate) { trim(); return; }
+      track.animate([{ transform: 'translateY(' + (-row.offsetHeight) + 'px)' }, { transform: 'translateY(0)' }], { duration: 560, easing: 'cubic-bezier(.2,.7,.2,1)' }).onfinish = trim;
+      row.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 120, easing: 'ease-out', fill: 'backwards' });
     };
     // Below 1024px the rows are fixed-height slots: contents fade out, move
     // down one slot and fade back in, so nothing around the card moves.
@@ -170,15 +285,229 @@
       }, 260);
     };
     var tick = function () { if (mqCompact.matches) swapInPlace(); else pushEvent(); };
-    var syncFeed = function () {
-      if (heroVisible && !document.hidden && !reduceMotion) { if (!feedTimer) feedTimer = setInterval(tick, 3200); }
-      else if (feedTimer) { clearInterval(feedTimer); feedTimer = null; }
+    feed = { tick: tick, next: function () { return EVENTS[cursor % EVENTS.length][0]; }, icons: ICONS };
+  }
+
+  /* ---------- Hero flow ----------
+     An emerald dot leaves the source of the next event (WhatsApp, agenda or
+     payments), lights its path and reaches the card; the event enters the feed
+     and the "Vista de ejemplo" dot pulses once. 3.2s per event: 1.8s travel +
+     1.4s pause. Desktop: three sources left of the card, never in the text
+     column. Below 1024px: a 48px strip above the card. */
+  var heroVisual = document.querySelector('.hero-visual[data-motion]');
+  var flowSvg = heroVisual && heroVisual.querySelector('.flow');
+  if (heroVisual && flowSvg && feed) {
+    var SRC_OF = { whatsapp: 0, user: 0, handoff: 0, calendar: 1, bell: 1, receipt: 2, chart: 2 };
+    var NODE_IC = [feed.icons.whatsapp, feed.icons.calendar, feed.icons.receipt];
+    var mqWide = window.matchMedia('(min-width: 1024px)');
+    var badgeDot = feedCard.querySelector('.feed-sample i');
+    var EASE_F = 'cubic-bezier(.45,0,.25,1)';
+    var F = { paths: [], trails: [], dot: null, ring: null, ok: false };
+    var fCur = [], fWait = null, fLeg = false;
+    var buildFlow = function () {
+      while (flowSvg.firstChild) flowSvg.removeChild(flowSvg.firstChild);
+      F.paths = []; F.trails = []; F.ok = false;
+      var vb = flowSvg.getBoundingClientRect(), cb = feedCard.getBoundingClientRect();
+      var W = vb.width, H = vb.height;
+      if (!W || !H || !cb.width) return;
+      flowSvg.setAttribute('viewBox', '0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1));
+      var hub, nodes, d;
+      if (mqWide.matches) {
+        hub = [cb.left - vb.left - 6, Math.min(cb.top - vb.top + 64, H - 20)];
+        nodes = [[18, Math.max(18, hub[1] - 104)], [18, hub[1] + 84], [18, Math.min(H - 18, hub[1] + 236)]];
+        d = function (n) { return 'M' + (n[0] + 14) + ' ' + n[1] + ' C' + (n[0] + 56) + ' ' + n[1] + ' ' + (hub[0] - 44) + ' ' + hub[1] + ' ' + hub[0] + ' ' + hub[1]; };
+      } else {
+        hub = [cb.left - vb.left + cb.width / 2, H - 5];
+        nodes = [[W * 0.18, 16], [W * 0.5, 16], [W * 0.82, 16]];
+        d = function (n) { return 'M' + n[0] + ' ' + (n[1] + 14) + ' C' + n[0] + ' ' + (n[1] + 28) + ' ' + hub[0] + ' ' + (hub[1] - 16) + ' ' + hub[0] + ' ' + hub[1]; };
+      }
+      nodes.forEach(function (n) { F.paths.push(svgEl('path', { 'class': 'fl-path', d: d(n) }, flowSvg)); });
+      F.paths.forEach(function (p) {
+        var L = p.getTotalLength();
+        var t = svgEl('path', { 'class': 'fl-trail', d: p.getAttribute('d'), 'stroke-dasharray': L.toFixed(1), 'stroke-dashoffset': L.toFixed(1) }, flowSvg);
+        t.__len = L; F.trails.push(t);
+      });
+      nodes.forEach(function (n, i) {
+        var g = svgEl('g', { 'class': 'fl-node' + (i === 0 ? ' is-key' : '') }, flowSvg);
+        svgEl('circle', { cx: n[0], cy: n[1], r: 14 }, g);
+        svgEl('g', { 'class': 'ic', transform: 'translate(' + (n[0] - 7) + ' ' + (n[1] - 7) + ') scale(.5833)' }, g).innerHTML = NODE_IC[i];
+      });
+      F.ring = svgEl('circle', { 'class': 'fl-ring', cx: hub[0], cy: hub[1], r: 4.5 }, flowSvg);
+      svgEl('circle', { 'class': 'fl-hub', cx: hub[0], cy: hub[1], r: 4.5 }, flowSvg);
+      F.dot = svgEl('g', { 'class': 'fl-dot' }, flowSvg);
+      svgEl('circle', { 'class': 'halo', r: 9 }, F.dot);
+      svgEl('circle', { r: 3.2 }, F.dot);
+      F.ok = true;
     };
-    if (!reduceMotion) {
-      new IntersectionObserver(function (entries) { heroVisible = entries[0].isIntersecting; syncFeed(); }, { threshold: 0.1 }).observe(feedCard);
-      document.addEventListener('visibilitychange', syncFeed);
-      syncFeed();
-    }
+    var runLeg = function () {
+      if (!F.ok) buildFlow();
+      var i = SRC_OF[feed.next()] || 0, p = F.paths[i], t = F.trails[i];
+      if (!p || !F.dot.animate) { feed.tick(); fWait = setTimeout(runLeg, 3200); return; }
+      fLeg = true;
+      var a1 = Motion.anim(F.dot, pathFrames(p, 32), { duration: 1800, easing: EASE_F, fill: 'both' });
+      var a2 = Motion.anim(F.dot, [{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.9 }, { opacity: 0 }], { duration: 1800, fill: 'both' });
+      var a3 = Motion.anim(t, [{ strokeDashoffset: t.__len, opacity: 1 }, { strokeDashoffset: 0, opacity: 1 }], { duration: 1800, easing: EASE_F, fill: 'both' });
+      fCur = [a1, a2, a3];
+      a1.onfinish = function () {
+        fLeg = false;
+        var r = Motion.anim(F.ring, [{ transform: 'scale(1)', opacity: 0.55 }, { transform: 'scale(3.2)', opacity: 0 }], { duration: 700, easing: 'ease-out' });
+        var fade = Motion.anim(t, [{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-out', fill: 'forwards' });
+        var b = Motion.anim(badgeDot, [{ transform: 'scale(1)', opacity: 0.6 }, { transform: 'scale(2.8)', opacity: 0 }], { duration: 800, easing: 'ease-out' }, '::after');
+        fade.onfinish = function () { a2.cancel(); a3.cancel(); fade.cancel(); };
+        feed.tick();
+        fCur = [r, fade, b];
+        fWait = setTimeout(function () { fWait = null; runLeg(); }, 1400);
+      };
+    };
+    var pauseFlow = function () {
+      if (fWait) { clearTimeout(fWait); fWait = null; }
+      fCur.forEach(function (a) { if (a && a.playState === 'running') a.pause(); });
+    };
+    var playFlow = function () {
+      var resumed = false;
+      fCur.forEach(function (a) { if (a && a.playState === 'paused') { a.play(); resumed = true; } });
+      if (fLeg) return;  // the running leg continues the chain when it finishes
+      if (!fWait) fWait = setTimeout(function () { fWait = null; runLeg(); }, resumed ? 1400 : 700);
+    };
+    var flowLoop = null;
+    var rebuildFlow = function () {
+      fCur.forEach(function (a) { if (a) a.cancel(); });
+      fCur = []; fLeg = false;
+      buildFlow();
+      if (flowLoop && flowLoop.on) { if (fWait) clearTimeout(fWait); fWait = setTimeout(function () { fWait = null; runLeg(); }, 700); }
+    };
+    buildFlow();
+    flowLoop = Motion.loop(heroVisual, playFlow, pauseFlow);
+    addEventListener('resize', debounce(rebuildFlow, 200));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuildFlow);
+  }
+
+  /* ---------- Pause / resume every loop on the page (home activity card) ---------- */
+  var motionToggle = document.getElementById('motionToggle');
+  if (motionToggle) {
+    var syncToggle = function () {
+      var p = Motion.isPaused();
+      motionToggle.setAttribute('aria-label', p ? 'Reanudar animación' : 'Pausar animación');
+      if (p) motionToggle.setAttribute('data-paused', ''); else motionToggle.removeAttribute('data-paused');
+    };
+    syncToggle();
+    motionToggle.addEventListener('click', function () { Motion.setPaused(!Motion.isPaused()); syncToggle(); });
+  }
+
+  /* ---------- Contacto: emerald lines converge on the conversation ----------
+     Two lines per side end before the text column. A dot travels one line at a
+     time (2.4s + 0.6s pause, ~12s for the four). Below 1024px: two static arcs
+     in the top corners. */
+  var cflow = document.querySelector('.cflow');
+  if (cflow) {
+    var cband = cflow.parentElement, cinner = cband.querySelector('.contact-inner');
+    var mqC = window.matchMedia('(min-width: 1024px)');
+    var CF = { lines: [], dot: null, ok: false, wide: false };
+    var cCur = [], cWait = null, cLeg = false, cIdx = 0;
+    var curve = function (x0, y0, x1, y1) { return 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' C' + (x0 + (x1 - x0) * 0.5).toFixed(1) + ' ' + y0.toFixed(1) + ' ' + (x0 + (x1 - x0) * 0.55).toFixed(1) + ' ' + y1.toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1); };
+    var grad = function (defs, id, x0, x1) {
+      var g = svgEl('linearGradient', { id: id, gradientUnits: 'userSpaceOnUse', x1: x0, y1: 0, x2: x1, y2: 0 }, defs);
+      [[0, 0], [0.3, 0.5], [0.78, 0.5], [1, 0]].forEach(function (s) { svgEl('stop', { offset: s[0], 'stop-color': '#34D399', 'stop-opacity': s[1] }, g); });
+    };
+    var buildC = function () {
+      while (cflow.firstChild) cflow.removeChild(cflow.firstChild);
+      CF.lines = []; CF.ok = false;
+      var br = cband.getBoundingClientRect(), W = br.width, H = br.height;
+      if (!W || !H || !cinner) return;
+      cflow.setAttribute('viewBox', '0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1));
+      var defs = svgEl('defs', {}, cflow);
+      var L = Infinity, R = -Infinity;
+      Array.prototype.forEach.call(cinner.querySelectorAll('h2, .lead, .chip, .btn, .contact-founder, .contact-secondary a, .chip-label'), function (el) {
+        var rg = document.createRange(); rg.selectNodeContents(el); var r = rg.getBoundingClientRect();
+        if (r.width) { L = Math.min(L, r.left - br.left); R = Math.max(R, r.right - br.left); }
+      });
+      var xl = L - 64, xr = R + 64;
+      CF.wide = mqC.matches && xl > 120;
+      var add = function (d, gid) {
+        svgEl('path', { 'class': 'cf-glow', d: d, stroke: 'url(#' + gid + ')' }, cflow);
+        return svgEl('path', { 'class': 'cf-line', d: d, stroke: 'url(#' + gid + ')' }, cflow);
+      };
+      if (CF.wide) {
+        grad(defs, 'cfL', 0, xl); grad(defs, 'cfR', W, xr);
+        var l1 = add(curve(0, H * 0.24, xl, H * 0.56), 'cfL'), l2 = add(curve(0, H * 0.86, xl, H * 0.63), 'cfL');
+        var r1 = add(curve(W, H * 0.3, xr, H * 0.58), 'cfR'), r2 = add(curve(W, H * 0.8, xr, H * 0.65), 'cfR');
+        CF.lines = [l1, r1, l2, r2];
+        CF.dot = svgEl('g', { 'class': 'cf-dot' }, cflow);
+        svgEl('circle', { 'class': 'halo', r: 9 }, CF.dot);
+        svgEl('circle', { r: 2.8 }, CF.dot);
+      } else {
+        grad(defs, 'cfL', 0, W * 0.26); grad(defs, 'cfR', W, W * 0.74);
+        add('M0 60 C' + (W * 0.08) + ' 60 ' + (W * 0.16) + ' 34 ' + (W * 0.26) + ' 0', 'cfL');
+        add('M' + W + ' 60 C' + (W * 0.92) + ' 60 ' + (W * 0.84) + ' 34 ' + (W * 0.74) + ' 0', 'cfR');
+      }
+      CF.ok = true;
+    };
+    var runC = function () {
+      if (!CF.ok) buildC();
+      if (!CF.wide || !CF.dot || !CF.dot.animate) return;
+      var p = CF.lines[cIdx++ % CF.lines.length];
+      cLeg = true;
+      var a1 = Motion.anim(CF.dot, pathFrames(p, 32), { duration: 2400, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'both' });
+      var a2 = Motion.anim(CF.dot, [{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.72 }, { opacity: 0 }], { duration: 2400, fill: 'both' });
+      cCur = [a1, a2];
+      a1.onfinish = function () { cLeg = false; cWait = setTimeout(function () { cWait = null; runC(); }, 600); };
+    };
+    var pauseC = function () {
+      if (cWait) { clearTimeout(cWait); cWait = null; }
+      cCur.forEach(function (a) { if (a && a.playState === 'running') a.pause(); });
+    };
+    var playC = function () {
+      cCur.forEach(function (a) { if (a && a.playState === 'paused') a.play(); });
+      if (cLeg) return;
+      if (!cWait) cWait = setTimeout(function () { cWait = null; runC(); }, 600);
+    };
+    var cLoop = null;
+    var rebuildC = function () {
+      cCur.forEach(function (a) { if (a) a.cancel(); });
+      cCur = []; cLeg = false;
+      buildC();
+      if (cLoop && cLoop.on && !cWait) cWait = setTimeout(function () { cWait = null; runC(); }, 600);
+    };
+    buildC();
+    cLoop = Motion.loop(cflow, playC, pauseC);
+    addEventListener('resize', debounce(rebuildC, 200));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuildC);
+  }
+
+  /* ---------- Nav: the indicator slides to the item under the pointer or focus ---------- */
+  var navLinksEl = document.getElementById('navLinks');
+  var navInd = navLinksEl && navLinksEl.querySelector('.nav-ind');
+  if (navInd && !reduceMotion) {
+    var navAct = navInd.parentElement;
+    var indTo = function (a) {
+      if (!a || a === navAct) { navInd.style.transform = ''; return; }
+      var ar = navAct.getBoundingClientRect(), r = a.getBoundingClientRect();
+      navInd.style.transform = 'translateX(' + (r.left - ar.left).toFixed(1) + 'px) scaleX(' + (r.width / ar.width).toFixed(3) + ')';
+    };
+    navLinksEl.addEventListener('pointerover', function (e) { indTo(e.target.closest('a')); });
+    navLinksEl.addEventListener('pointerleave', function () { indTo(null); });
+    navLinksEl.addEventListener('focusin', function (e) { indTo(e.target.closest('a')); });
+    navLinksEl.addEventListener('focusout', function () { indTo(null); });
+  }
+
+  /* ---------- Proyectos (home): the mockup under the pointer tilts toward it, max 4° ---------- */
+  var collageEl = document.querySelector('.collage[data-motion="tilt"]');
+  if (collageEl && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)').matches) {
+    var tiltItem = null;
+    collageEl.addEventListener('pointermove', function (e) {
+      var item = e.target.closest('.collage-item');
+      if (tiltItem && tiltItem !== item) tiltItem.firstElementChild.style.transform = '';
+      tiltItem = item;
+      if (!item) return;
+      var r = item.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      collageEl.classList.add('is-tilting');
+      item.firstElementChild.style.transform = 'perspective(900px) rotateX(' + (-y * 8).toFixed(2) + 'deg) rotateY(' + (x * 8).toFixed(2) + 'deg) translateY(-4px)';
+    });
+    collageEl.addEventListener('pointerleave', function () {
+      collageEl.classList.remove('is-tilting');
+      if (tiltItem) tiltItem.firstElementChild.style.transform = '';
+      tiltItem = null;
+    });
   }
 
   /* ---------- Control switch (Modo manual / Con Automa) ---------- */
@@ -237,7 +566,9 @@
         if (!entries[0].isIntersecting) return;
         obs.disconnect();
         if (touched) return;
-        autoTimer = setTimeout(function () { autoTimer = null; if (!touched) setControl(true); }, 1200);
+        Motion.play(dayCard, function (done) {
+          autoTimer = setTimeout(function () { autoTimer = null; if (!touched) setControl(true); setTimeout(done, 2400); }, 1200);
+        });
       }, { threshold: 0.6 }).observe(dayCard);
     }
   }
@@ -477,4 +808,6 @@
     updateWa();
   }
 
+  /* With reduced motion every animated component starts in its final state. */
+  if (reduceMotion) each('[data-motion]', Motion.final);
 })();

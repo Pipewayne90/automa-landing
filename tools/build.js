@@ -9,7 +9,7 @@ const read = f => fs.readFileSync(path.join(SRC, f), 'utf8').replace(/\r\n/g, '\
 
 /* ---------------- assets ---------------- */
 fs.mkdirSync(path.join(REPO, 'assets'), { recursive: true });
-fs.writeFileSync(path.join(REPO, 'assets/site.css'), read('site.base.css') + read('site.add.css') + read('site.v3.css') + read('site.v4.css') + read('site.v5.css') + read('site.type.css'));
+fs.writeFileSync(path.join(REPO, 'assets/site.css'), read('site.base.css') + read('site.add.css') + read('site.v3.css') + read('site.v4.css') + read('site.v5.css') + read('site.type.css') + read('site.v6.css'));
 
 /* ---------------- sprite ---------------- */
 const NEW_ICONS = [
@@ -23,6 +23,11 @@ const SPRITE = read('sprite.base.html').replace(/\n  <\/svg>\n$/, '\n' + NEW_ICO
 /* ---------------- shared partials ---------------- */
 const NAV = [['/asesoria', 'Asesoría'], ['/soluciones', 'Soluciones'], ['/casos', 'Casos'], ['/precios', 'Precios'], ['/nosotros', 'Nosotros']];
 const cur = (href, active) => href === active ? ' class="active" aria-current="page"' : '';
+// The active item carries the indicator; it slides to the hovered item and, between pages, to the new item (View Transitions).
+const navInd = (href, active) => href === active ? '<span class="nav-ind" aria-hidden="true"></span>' : '';
+// Header aurora: three soft shapes behind the first screen of every page (site.v6.css). Paused until site.js runs it.
+const AURORA = '  <div class="aurora is-paused" aria-hidden="true" data-motion="aurora" data-motion-kind="loop"><i></i><i></i><i></i></div>';
+const withAurora = html => html.replace(/(<main id="main"[^>]*>)/, '$1\n' + AURORA);
 const curM = (href, active) => href === active ? ' aria-current="page"' : '';
 
 const header = active => `  <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -36,7 +41,7 @@ const header = active => `  <a class="skip-link" href="#main">Saltar al contenid
         <a href="/" class="wordmark" aria-label="Automa, inicio"><svg class="logo" viewBox="0 0 168.57 37.44" width="117.1" height="26" aria-hidden="true" focusable="false"><use href="#logo-automa-pequeno"/></svg></a>
 
         <div class="nav-links" id="navLinks">
-${NAV.map(([h, t]) => `          <a href="${h}"${cur(h, active)}>${t}</a>`).join('\n')}
+${NAV.map(([h, t]) => `          <a href="${h}"${cur(h, active)}>${t}${navInd(h, active)}</a>`).join('\n')}
         </div>
 
         <div class="nav-right">
@@ -185,7 +190,7 @@ function page(p) {
 <body data-wa="${p.wa}">
   <!-- Icon sprite. Lucide icons (ISC License, lucide.dev) plus the WhatsApp mark. -->
 ${SPRITE}${header(p.active)}
-${p.main}
+${withAurora(p.main)}
 ${FOOTER}${p.jsonld ? `
   <!-- ============================================================
        JSON-LD
@@ -214,7 +219,8 @@ function contactBand(lead) {
     ============================================================ -->
     <section id="contacto" class="band-wrap">
       <div class="band">
-        <div class="band-glow" aria-hidden="true" style="left:50%;top:-360px;margin-left:-360px"></div>
+        <!-- Emerald flow lines, drawn by site.js around the content (decorative). -->
+        <svg class="cflow" aria-hidden="true" focusable="false" data-motion="contacto" data-motion-kind="loop"></svg>
         <div class="container">
           <div class="contact-inner reveal">
             <p class="eyebrow">Contacto</p>
@@ -269,20 +275,20 @@ function faqBlock(qa, soft, title) {
           </div>`;
   }).join('\n\n');
   return `    <!-- ============================================================
-         FAQ — one centered column
+         FAQ — 4/8: heading column stays in view, questions on the right
     ============================================================ -->
-    <section id="faq"${soft ? ' class="soft"' : ''}>
-      <div class="container">
-        <div class="faq-center">
+    <section id="faq">
+      <div class="container faq-split">
+        <div class="faq-aside">
           <div class="faq-head reveal">
             <p class="eyebrow">Preguntas frecuentes</p>
             <h2>${title || 'Lo que siempre <em class="accent">nos preguntan.</em>'}</h2>
-            <p class="lead">Si tu duda no está aquí, escríbenos por WhatsApp.</p>
+            <p class="lead">Si tu duda no está aquí, <a class="js-wa" href="https://wa.me/573178878200" ${ext}>escríbenos por&nbsp;WhatsApp</a>.</p>
           </div>
+        </div>
 
-          <div class="faq-list" id="faqList">
+        <div class="faq-list" id="faqList">
 ${items}
-          </div>
         </div>
       </div>
     </section>
@@ -298,7 +304,7 @@ function nextStep(line, href) {
          SIGUIENTE PASO
     ============================================================ -->
     <section class="next-step" aria-label="Siguiente paso">
-      <div class="container">
+      <div class="container next-grid">
         <p class="eyebrow reveal">Siguiente paso</p>
         <a class="next-link reveal" href="${href}">${nextLine(line)}</a>
       </div>
@@ -363,6 +369,7 @@ ${legalCss}  </style>
   <!-- Icon sprite. Lucide icons (ISC License, lucide.dev) plus the WhatsApp mark. -->
 ${SPRITE}${header('')}
   <main id="main" class="ruled">
+${AURORA}
 ${bodyMail}
   </main>
 
