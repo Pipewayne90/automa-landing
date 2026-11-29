@@ -398,3 +398,89 @@ main > section.has-panel + section.closing .closing-inner { padding-top: 0; }
 @media (max-width: 767px) { .pt-foot .btn { width: 100%; } }
 .pt-foot .plans-hint a { margin-left: 0; }
 section.about-quote + section.closing .closing-inner { padding-top: 0; }
+
+/* ---------- Casos · "ficha de proyecto" (Demo/prueba): one white card on a mint panel ----------
+   Left 4/12: the projects as navigation rows (ARIA tabs). Right 8/12: the selected sheet —
+   the mockup on a mint inner panel (460px), then status + sector + title, then Antes / Ahora /
+   Hecho con. On desktop every sheet shares one cell, so the card keeps one height. */
+.casos-page .casos-top { margin-bottom: var(--gap-head); }
+.casos-panel { padding-block: var(--s-compact); }
+main > section#casos.casos-page + section { padding-top: var(--s-compact); }
+.ficha-card { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); background: #fff; border: 1px solid var(--card-border); border-radius: 28px; box-shadow: var(--card-shadow); overflow: hidden; }
+.ficha-card .case-index { margin: 0; padding: 24px; border-right: 1px solid var(--hair); }
+.ficha-card .case-index .ci-row { display: block; padding: 18px 16px 18px 20px; border-radius: 12px; }
+.ficha-card .ci-sector { display: block; margin-bottom: 6px; }
+.ficha-card .ci-title { display: block; }
+.ficha-card .case-index svg { display: none; }
+.ficha-card .case-list { min-width: 0; padding: 32px 40px 40px; }
+.case-row.ficha { display: block; }
+.ficha-media { display: grid; place-items: center; height: 460px; padding: 28px; border-radius: 20px; background: var(--mint); overflow: hidden; }
+.ficha-media .dash { width: 100%; max-width: none; box-shadow: 0 2px 6px rgba(11,18,32,.08), 0 28px 64px rgba(11,18,32,.2); }
+.ficha-media--chat { place-items: end center; padding-bottom: 0; }
+.ficha-media--chat { position: relative; }
+.ficha-media--chat .wa-mock { zoom: .9; border-bottom-left-radius: 0; border-bottom-right-radius: 0; box-shadow: 0 28px 64px rgba(11,18,32,.2); }
+/* The chat continues above the panel: its top fades into the mint. */
+.ficha-media--chat::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 96px; z-index: 1; pointer-events: none; background: linear-gradient(var(--mint), rgba(238,245,241,0)); }
+.ficha-visual .caption { margin-top: 12px; }
+.ficha-head { margin-top: 32px; }
+.ficha-head .case-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.ficha-dl { margin: 24px 0 0; }
+.ficha-dl > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 24px; padding: 16px 0; }
+.ficha-dl > div + div { border-top: 1px solid var(--hair); }
+.ficha-dl dt { padding-top: 4px; font-family: var(--font-sans); font-size: var(--t-eyebrow); font-weight: 600; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ficha-dl dd { margin: 0; max-width: var(--measure); font-family: var(--font-sans); font-size: var(--t-body); font-weight: 400; line-height: var(--lh-body); color: var(--ink-2); text-wrap: pretty; }
+@media (max-width: 1023px) {
+  .ficha-card { grid-template-columns: minmax(0, 1fr); }
+  /* Navigation: 2×2 tabs at the top of the card (sector names; the title is in the sheet). */
+  .ficha-card .case-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 16px 16px 0; padding: 6px; border-right: 0; border-radius: 16px; background: var(--mint); }
+  .ficha-card .case-index .ci-row, .ficha-card .case-index .ci-row + .ci-row { display: flex; align-items: center; min-height: 56px; padding: 10px 12px 10px 16px; border: 0; border-radius: 12px; }
+  .ficha-card .ci-title { display: none; }
+  .ficha-card .ci-sector { margin: 0; }
+  .cases-on .ficha-card .ci-row[aria-selected="true"] { background: #fff; box-shadow: 0 1px 2px rgba(11,18,32,.08), 0 4px 12px rgba(11,18,32,.06); }
+  .ficha-card .case-list { padding: 24px 16px; }
+  /* Sheet stacked: header, mockup, Antes / Ahora / Hecho con. */
+  .case-row.ficha { display: flex; flex-direction: column; }
+  .ficha-head { order: -1; margin: 0 0 20px; }
+  .ficha-media { height: 360px; padding: 20px; }
+  .ficha-media--chat { padding-bottom: 0; }
+  .ficha-media--chat .wa-mock { zoom: .8; }
+}
+@media (max-width: 767px) {
+  .ficha-card { border-radius: 24px; }
+  .ficha-media { height: 320px; padding: 16px; border-radius: 16px; }
+  .ficha-dl > div { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+  .ficha-dl dt { padding-top: 0; }
+}
+/* Fit: the dashboards at 0.9 so the tallest (correo, 446px) fits the 460px panel; the chat sits on the
+   bottom edge and any overflow goes up, under the fade. Row separators are 1px backgrounds so the
+   rounded rows keep straight lines. */
+.ficha-media .dash { zoom: .9; }
+.ficha-media--chat { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.ficha-card .case-index .ci-row + .ci-row { border-top: 0; background-image: linear-gradient(var(--hair), var(--hair)); background-size: calc(100% - 32px) 1px; background-position: 16px 0; background-repeat: no-repeat; }
+.cases-on .ficha-card .ci-row[aria-selected="true"], .cases-on .ficha-card .ci-row[aria-selected="true"] + .ci-row { background-image: none; }
+@media (max-width: 1023px) {
+  .ficha-card .case-index .ci-row + .ci-row { background-image: none; }
+  .ficha-media { place-items: center stretch; }
+  .ficha-media .dash { zoom: 1; width: 100%; max-width: 100%; min-width: 0; overflow: hidden; }
+}
+@media (max-width: 1023px) {
+  .ficha-media { height: auto; }
+  .ficha-media--chat { height: 360px; }
+}
+@media (max-width: 767px) { .ficha-media--chat { height: 320px; } }
+@media (max-width: 1023px) {
+  .case-row.ficha { gap: 0; }
+  .ficha-media:not(.ficha-media--chat) { padding-top: 32px; }
+}
+/* Phones and tablets: the dashboards keep their full layout at a slight zoom; the track never grows
+   past the panel, the header row may wrap and table cells truncate (illustration only). */
+@media (max-width: 1023px) {
+  .ficha-media { grid-template-columns: minmax(0, 1fr); }
+  .ficha-media .dash { zoom: .88; width: 100%; max-width: none; overflow: visible; }
+  .ficha-media .dash-top { flex-wrap: wrap; row-gap: 8px; }
+  .ficha-media .partner-table { table-layout: fixed; width: 100%; }
+  .ficha-media .partner-table th, .ficha-media .partner-table td { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+.case-row.ficha { align-items: stretch; }
+/* Status and sector are two labels: on phones each gets its own line. */
+@media (max-width: 767px) { .ficha-head .case-meta { flex-direction: column; align-items: flex-start; gap: 6px; } }

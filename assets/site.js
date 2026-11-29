@@ -916,6 +916,11 @@
     // The selected case plays its mockup demo once (the first one when it comes into view);
     // at the end the «Entregado · Operando» dot pulses once.
     var caseRows = Array.prototype.slice.call(caseList.querySelectorAll('.case-row'));
+    // A deep link (/casos#caseN) can leave the browser focus on the sheet itself: keep the selection, drop the ring.
+    var lastKey = 0;
+    document.addEventListener('keydown', function () { lastKey = Date.now(); }, true);
+    caseList.addEventListener('focusin', function (e) { if (caseRows.indexOf(e.target) >= 0 && Date.now() - lastKey > 800) e.target.blur(); });
+    addEventListener('load', function () { var el = document.activeElement; if (el && caseRows.indexOf(el) >= 0 && Date.now() - lastKey > 800) el.blur(); });
     var pulseLive = function (row, list) {
       var end = 0;
       list.forEach(function (a) { var t = a.effect.getTiming(); end = Math.max(end, (t.delay || 0) + (t.duration || 0)); });

@@ -275,33 +275,42 @@ ${flowSteps(STEPS4.map(([i, , t, b]) => [i, t, b]), 'pasos')}
   /* ---------------- cases (/casos) ---------------- */
   const CASES = [
     { tab: 'Restaurante', sector: 'Restaurante', title: 'Pedidos por WhatsApp que se atienden solos',
-      body: 'Un asistente de WhatsApp entiende el pedido, confirma disponibilidad y calcula el total. Después verifica el comprobante de pago y manda la comanda a cocina. El restaurante solo cocina.',
+      before: 'Cada pedido por WhatsApp lo tomaba una persona, uno por&nbsp;uno.',
+      after: 'El asistente toma el pedido, calcula el total, verifica el pago y manda la comanda a&nbsp;cocina.',
       made: 'WhatsApp Business, Claude, n8n y&nbsp;Supabase', mock: () => MOCK_WA, kind: 'chat' },
     { tab: 'Fondo inmobiliario', sector: 'Fondo de inversión inmobiliario', title: 'La posición de cada socio, al día y en un solo lugar',
-      body: 'Cinco socios entran a una sola plataforma que consolida el estado del fondo. Registra cada compra y venta de inmuebles y muestra la posición de cada socio en tiempo real. Se acabaron los archivos de Excel&nbsp;desactualizados.',
+      before: 'La información del fondo vivía en archivos de Excel que se&nbsp;desactualizaban.',
+      after: 'Los cinco socios ven su posición al día, en una sola&nbsp;plataforma.',
       made: 'React, Supabase y&nbsp;Claude', mock: () => MOCK_FUND, kind: 'dash' },
     { tab: 'Fondo de inversión', sector: 'Fondo de inversión', title: 'Nueve socios, cada fondo con sus datos aparte',
-      body: 'Un segundo fondo, un cliente distinto. Nueve socios sobre una plataforma que mantiene los datos de cada fondo totalmente separados. El mismo sistema, adaptado a otra operación.',
+      before: 'Necesitaban la misma plataforma, pero con los datos de su fondo totalmente&nbsp;aparte.',
+      after: 'Nueve socios trabajan sobre un sistema que mantiene cada fondo&nbsp;separado.',
       made: 'React y Supabase, con importación desde&nbsp;Excel', mock: () => MOCK_MULTI, kind: 'dash' },
     { tab: 'Repuestos', sector: 'Distribuidor de repuestos diésel', title: 'Análisis de importaciones que llega solo por correo',
-      body: 'El cliente envía por correo el archivo de importaciones y exportaciones. El sistema lo recibe, extrae solo la información que necesita, como referencia, descripción, marca y cantidad, y le devuelve el análisis listo para trabajar.',
+      before: 'Revisar cada archivo de importaciones y sacar las columnas necesarias se hacía a&nbsp;mano.',
+      after: 'Envían el archivo por correo y reciben el análisis listo para&nbsp;trabajar.',
       made: 'n8n, Claude, correo y&nbsp;Excel', mock: () => MOCK_MAIL, kind: 'mail' }
   ];
 
   // One editorial row per case, alternating sides. Three text styles: label, title, body.
-  const caseRow = (c, i) => `          <article class="case case-row" id="case${i + 1}" data-motion="caso-${i + 1}" data-motion-group="casos" data-motion-kind="once" data-motion-state="ready">
-            <div class="case-copy">
-              <p class="case-meta"><span class="case-sector">${c.sector}</span><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span></p>
-              <h2 class="case-title">${c.title}</h2>
-              <p class="body">${c.body}</p>
-              <p class="body case-made">Hecho con: ${c.made}.</p>
-            </div>
-            <div class="case-visual">
-              <div class="mock-panel mock-panel--${c.kind}">
-${c.mock().replace(/^/gm, '  ')}
+  // Project sheet ("ficha"): the mockup on a mint inner panel, then status + sector + title, then a
+  // three-row definition list (Antes / Ahora / Hecho con). All sheets share one cell of the card on desktop.
+  const caseRow = (c, i) => `          <article class="case case-row ficha" id="case${i + 1}" data-motion="caso-${i + 1}" data-motion-group="casos" data-motion-kind="once" data-motion-state="ready">
+            <div class="ficha-visual">
+              <div class="ficha-media ficha-media--${c.kind}">
+${c.mock().replace(/^/gm, '                ')}
               </div>
               <p class="caption">Recreación ilustrativa</p>
             </div>
+            <div class="ficha-head">
+              <div class="case-meta"><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span><span class="case-sector">${c.sector}</span></div>
+              <h2 class="case-title">${c.title}</h2>
+            </div>
+            <dl class="ficha-dl">
+              <div><dt>Antes</dt><dd>${c.before}</dd></div>
+              <div><dt>Ahora</dt><dd>${c.after}</dd></div>
+              <div><dt>Hecho con</dt><dd>${c.made}.</dd></div>
+            </dl>
           </article>`;
 
   const casosPage = () => `    <!-- ============================================================
@@ -318,14 +327,21 @@ ${c.mock().replace(/^/gm, '  ')}
               ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHead" data-wa-inline')}
             </div>
           </div>
-          <!-- The index is the case selector (ARIA tabs, set up by site.js). Without JS its rows are plain anchors. -->
-          <div class="case-index reveal" id="caseIndex" aria-label="Proyectos entregados">
-${CASES.map((c, i) => `            <a class="ci-row" id="tabCase${i + 1}" href="#case${i + 1}"><span class="ci-sector">${c.sector}</span><span class="ci-title">${c.title}</span>${arrow}</a>`).join('\n')}
-          </div>
         </div>
+      </div>
 
-        <div class="case-list reveal" id="caseList">
+      <!-- Demo/prueba: one large white card on a mint panel. Left 4/12: the projects as navigation rows
+           (ARIA tabs set up by site.js; without JS they are plain anchors). Right 8/12: the selected sheet. -->
+      <div class="panel-mint casos-panel">
+        <div class="container">
+          <div class="ficha-card reveal">
+            <div class="case-index" id="caseIndex" aria-label="Proyectos entregados">
+${CASES.map((c, i) => `              <a class="ci-row" id="tabCase${i + 1}" href="#case${i + 1}"><span class="ci-sector">${c.sector}</span><span class="ci-title">${c.title}</span>${arrow}</a>`).join('\n')}
+            </div>
+            <div class="case-list" id="caseList">
 ${CASES.map(caseRow).join('\n\n')}
+            </div>
+          </div>
         </div>
       </div>
     </section>
