@@ -2080,7 +2080,7 @@ main > section#inversion + section { padding-top: var(--s-compact); }
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .rec-sheen i { position: absolute; top: -60%; bottom: -60%; left: 0; width: 45%; background: linear-gradient(90deg, rgba(16,185,129,0), rgba(16,185,129,.95), rgba(16,185,129,0)); opacity: 0; transform: translateX(-110%) rotate(12deg); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .plan--rec:hover .rec-sheen i, .plan--rec:focus-within .rec-sheen i { animation: recSheen .9s cubic-bezier(.4,0,.2,1) 1; }
+  .pt-col--rec:hover .rec-sheen i, .pt-col--rec:focus-within .rec-sheen i { animation: recSheen .9s cubic-bezier(.4,0,.2,1) 1; }
 }
 @keyframes recSheen {
   0% { opacity: 0; transform: translateX(-110%) rotate(12deg); }
@@ -2150,3 +2150,39 @@ main > section.has-panel + section.closing .closing-inner { padding-top: 0; }
 .link .nw { white-space: nowrap; }
 .link .nw svg { display: inline-block; margin-left: 8px; vertical-align: -2px; }
 .nf-links .link { justify-content: flex-start; }
+
+/* ---------- Precios · pricing table card (Comparison type, like the Asesoría formats) ----------
+   One white card: three columns whose rows line up through subgrid (name / price / condition /
+   included / action), split by vertical hairlines; the hairline under the header rows spans all
+   columns (cells carry the horizontal padding). Mantenimiento is tinted. Footer row inside. */
+.price-table { background: #fff; border: 1px solid var(--card-border); border-radius: 24px; box-shadow: var(--card-shadow); overflow: hidden; }
+.pt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); }
+.pt-col { position: relative; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; padding: 40px 0 32px; }
+.pt-col + .pt-col { border-left: 1px solid var(--hair); }
+.pt-col > :not(.rec-sheen) { padding-inline: 32px; }
+.pt-col:first-child > :not(.rec-sheen) { padding-left: 40px; }
+.pt-col:last-child > :not(.rec-sheen) { padding-right: 40px; }
+.pt-col--rec { background: rgba(16,185,129,.045); }
+.pt-name { grid-row: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 26px; }
+.rec-pill { padding: 3px 10px; border-radius: 100px; background: rgba(16,185,129,.12); color: var(--accent-strong); }
+.price-table .plan-figure { grid-row: 2; margin-top: 20px; }
+.price-table .plan-figure--text { grid-row: 2 / span 2; max-width: none; }
+.price-table .plan-sub { grid-row: 3; margin-top: 8px; }
+.price-table .plan-list { grid-row: 4; align-self: start; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--hair); }
+.price-table .pt-action { grid-row: 5; align-self: end; padding-top: 20px; }
+.price-table .plan-link { margin: 0; padding-top: 0; }
+.pt-foot { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 28px 40px; border-top: 1px solid var(--hair); }
+.pt-foot-copy .plans-hint { margin: 0; text-align: left; }
+.pt-foot-copy .small { margin-top: 12px; max-width: var(--measure); color: var(--muted); }
+.pt-foot .btn { flex-shrink: 0; margin: 0; }
+@media (max-width: 1023px) {
+  .pt-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .pt-col { display: block; grid-row: auto; padding: 32px 0; }
+  .pt-col > :not(.rec-sheen), .pt-col:first-child > :not(.rec-sheen), .pt-col:last-child > :not(.rec-sheen) { padding-inline: 24px; }
+  .pt-col + .pt-col { border-left: 0; border-top: 1px solid var(--hair); }
+  .price-table .pt-action:empty { display: none; }
+  .pt-foot { display: block; padding: 24px; }
+  .pt-foot .btn { margin-top: 24px; }
+}
+@media (max-width: 767px) { .pt-foot .btn { width: 100%; } }
+.pt-foot .plans-hint a { margin-left: 0; }

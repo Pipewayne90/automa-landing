@@ -692,54 +692,58 @@ ${nextStep('Sabes cuánto cuesta <em class="accent">antes de empezar.</em>', '/p
            the hint and the legal note | the primary button. -->
       <div class="panel-mint plans-panel">
       <div class="container">
-        <div class="plans">
-          <article class="plan reveal" id="plan-asesoria">
-            <div class="plan-head"><p class="plan-name">Asesoría</p></div>
-            <p class="plan-figure plan-figure--text">Se cotiza según el tamaño de tu operación</p>
-            <ul class="plan-list">
-              <li>${chk}Diagnóstico</li>
-              <li>${chk}Acompañamiento con IA</li>
-            </ul>
-            <a class="plan-link" href="/asesoria">Conoce la asesoría${arrow}</a>
-          </article>
-
-          <article class="plan reveal">
-            <div class="plan-head"><p class="plan-name">Implementación</p></div>
-            <p class="plan-figure"><span class="plan-text">desde</span> $1.200.000</p>
-            <p class="plan-text plan-sub">COP · pago único</p>
-            <ul class="plan-list">
-              <li>${chk}Análisis del proceso a automatizar</li>
-              <li>${chk}Diseño y construcción del sistema</li>
-              <li>${chk}Pruebas con datos reales de tu negocio</li>
-              <li>${chk}Entrega, documentación y&nbsp;capacitación</li>
-              <li>${chk}Plan por etapas, definido en la propuesta</li>
-            </ul>
-          </article>
-
-          <article class="plan plan--rec reveal" data-motion="brillo" data-motion-kind="hover">
-            <span class="rec-sheen" aria-hidden="true"><i></i></span>
-            <div class="plan-head"><p class="plan-name">Mantenimiento</p><span class="plan-name plan-rec">Recomendado</span></div>
-            <p class="plan-figure"><span class="plan-text">desde</span> $400.000</p>
-            <p class="plan-text plan-sub">COP al mes · sin permanencia</p>
-            <ul class="plan-list">
-              <li>${chk}Monitoreo del sistema en&nbsp;producción</li>
-              <li>${chk}Corrección de fallas del sistema</li>
-              <li>${chk}Ajustes menores cuando cambie tu operación</li>
-              <li>${chk}Infraestructura incluida</li>
-              <li>${chk}Cancelas con 30 días de aviso</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="plans-foot reveal">
-          <div class="plans-foot-copy">
-            <p class="plans-hint">¿No sabes cuál necesitas? <a href="/asesoria">Empieza por el diagnóstico${arrow}</a></p>
-            <p class="small">El valor final depende de la complejidad del proceso, del uso de inteligencia artificial y de cuántas herramientas hay que conectar. La pauta se cotiza aparte; el presupuesto publicitario lo pagas directamente a Meta o Google.</p>
+        <!-- Pricing table card: three columns whose rows line up (subgrid): name / price / condition /
+             included / action. A hairline under the header rows spans all columns; columns are split by
+             hairlines; Mantenimiento is tinted. The footer row sits inside the same card. -->
+        <div class="price-table reveal">
+          <div class="pt-grid">
+            <article class="pt-col" id="plan-asesoria">
+              <div class="pt-name"><p class="plan-name">Asesoría</p></div>
+              <p class="plan-figure plan-figure--text">Se cotiza según el tamaño de tu operación</p>
+              <ul class="plan-list">
+                <li>${chk}Diagnóstico</li>
+                <li>${chk}Acompañamiento con IA</li>
+              </ul>
+              <div class="pt-action"><a class="plan-link" href="/asesoria">Conoce la asesoría${arrow}</a></div>
+            </article>
+            <article class="pt-col">
+              <div class="pt-name"><p class="plan-name">Implementación</p></div>
+              <p class="plan-figure"><span class="plan-text">desde</span> $1.200.000</p>
+              <p class="plan-text plan-sub">COP · pago único</p>
+              <ul class="plan-list">
+                <li>${chk}Análisis del proceso a automatizar</li>
+                <li>${chk}Diseño y construcción del sistema</li>
+                <li>${chk}Pruebas con datos reales de tu negocio</li>
+                <li>${chk}Entrega, documentación y&nbsp;capacitación</li>
+                <li>${chk}Plan por etapas, definido en la propuesta</li>
+              </ul>
+              <div class="pt-action"></div>
+            </article>
+            <article class="pt-col pt-col--rec" data-motion="brillo" data-motion-kind="hover">
+              <span class="rec-sheen" aria-hidden="true"><i></i></span>
+              <div class="pt-name"><p class="plan-name">Mantenimiento</p><span class="plan-name rec-pill">Recomendado</span></div>
+              <p class="plan-figure"><span class="plan-text">desde</span> $400.000</p>
+              <p class="plan-text plan-sub">COP al mes · sin permanencia</p>
+              <ul class="plan-list">
+                <li>${chk}Monitoreo del sistema en&nbsp;producción</li>
+                <li>${chk}Corrección de fallas del sistema</li>
+                <li>${chk}Ajustes menores cuando cambie tu operación</li>
+                <li>${chk}Infraestructura incluida</li>
+                <li>${chk}Cancelas con 30 días de aviso</li>
+              </ul>
+              <div class="pt-action"></div>
+            </article>
           </div>
-          <a class="btn btn-primary" id="ctaPricing" data-wa-inline="bar" href="https://wa.me/573178878200" ${ext}>
-            <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
-            Preguntar por mi caso
-          </a>
+          <div class="pt-foot">
+            <div class="pt-foot-copy">
+              <p class="plans-hint">¿No sabes cuál necesitas? <a href="/asesoria">Empieza por el diagnóstico${arrow}</a></p>
+              <p class="small">El valor final depende de la complejidad del proceso, del uso de inteligencia artificial y de cuántas herramientas hay que conectar. La pauta se cotiza aparte; el presupuesto publicitario lo pagas directamente a Meta o Google.</p>
+            </div>
+            <a class="btn btn-primary" id="ctaPricing" data-wa-inline="bar" href="https://wa.me/573178878200" ${ext}>
+              <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
+              Preguntar por mi caso
+            </a>
+          </div>
         </div>
       </div>
       </div>
