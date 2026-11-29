@@ -114,8 +114,7 @@ ${JOURNEY.map((s, i) => `                <div class="jp-item jp-${s[5]}${i ? '' 
   const PROCESO_FULL = n => `    <!-- ============================================================
          CÓMO TRABAJAMOS
     ============================================================ -->
-    <section id="proceso" class="has-panel">
-      <div class="panel-mint">
+    <section id="proceso">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Cómo trabajamos</p>
@@ -134,7 +133,6 @@ ${flowSteps(STEPS4.map(([i, , t, b]) => [i, t, b]), 'pasos')}
             <div class="rule-col"><h4>Tus datos no se mezclan</h4><p class="body">Cada cliente opera en un entorno separado, conforme a la Ley 1581 de 2012.</p></div>
           </div>
         </div>
-      </div>
       </div>
     </section>
 `;
@@ -711,7 +709,7 @@ ${nextStep('Sabes cuánto cuesta <em class="accent">antes de empezar.</em>', '/p
               <p class="plan-figure"><span class="plan-text">desde</span> $1.200.000</p>
               <p class="plan-text plan-sub">COP · pago único</p>
               <ul class="plan-list">
-                <li>${chk}Análisis del proceso a automatizar</li>
+                <li>${chk}Análisis del proceso a&nbsp;automatizar</li>
                 <li>${chk}Diseño y construcción del sistema</li>
                 <li>${chk}Pruebas con datos reales de tu negocio</li>
                 <li>${chk}Entrega, documentación y&nbsp;capacitación</li>
@@ -807,13 +805,11 @@ ${nextStep('Conoce a quien <em class="accent">está detrás.</em>', '/nosotros')
     <!-- ============================================================
          CITA
     ============================================================ -->
-    <section class="about-quote has-panel">
-      <div class="panel-mint">
+    <section class="about-quote">
       <div class="container">
         <blockquote class="pull" data-motion="cita" data-motion-kind="once" data-motion-state="ready">
           <p>«No construimos tecnología por construirla. Construimos sistemas que liberan tiempo real para personas reales.»</p>
         </blockquote>
-      </div>
       </div>
     </section>
 

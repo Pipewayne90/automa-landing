@@ -193,3 +193,6 @@
       .legal-toc { display: none; }
     }
     @media (max-width: 767px) { .legal-wrapper.container { padding-inline: 20px; } }
+    /* Scan list type: index items separated by hairlines. */
+    .legal-toc li + li { border-top: 1px solid rgba(11,18,32,.08); }
+    .legal-toc a { padding-block: 9px; }

@@ -2186,3 +2186,4 @@ main > section.has-panel + section.closing .closing-inner { padding-top: 0; }
 }
 @media (max-width: 767px) { .pt-foot .btn { width: 100%; } }
 .pt-foot .plans-hint a { margin-left: 0; }
+section.about-quote + section.closing .closing-inner { padding-top: 0; }
