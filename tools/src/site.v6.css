@@ -484,3 +484,34 @@ main > section#casos.casos-page + section { padding-top: var(--s-compact); }
 .case-row.ficha { align-items: stretch; }
 /* Status and sector are two labels: on phones each gets its own line. */
 @media (max-width: 767px) { .ficha-head .case-meta { flex-direction: column; align-items: flex-start; gap: 6px; } }
+
+/* ---------- Casos · left column: rows, Anterior / Siguiente, and a closing CTA at the bottom ----------
+   Desktop: a vertical flex column as tall as the card. Phones: the column dissolves into the card's
+   grid so the order becomes tabs → sheet → Anterior / Siguiente → CTA. */
+.ficha-card { grid-template-areas: "nav sheet"; }
+.ficha-nav { grid-area: nav; display: flex; flex-direction: column; padding: 24px; border-right: 1px solid var(--hair); min-width: 0; }
+.ficha-card .case-index { padding: 0; border-right: 0; }
+.ficha-card .case-list { grid-area: sheet; }
+.ficha-step { display: none; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; padding-inline: 12px; }
+.cases-on .ficha-step { display: flex; }
+.ficha-step-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; border: 0; border-radius: 10px; background: transparent; cursor: pointer;
+  font-family: var(--font-sans); font-size: var(--t-label); font-weight: 500; line-height: 1.4; color: var(--ink); transition: color .2s var(--ease); }
+.ficha-step-btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease); }
+.ficha-step-btn svg.flip { transform: scaleX(-1); }
+.ficha-step-btn:hover:not(:disabled) { color: var(--accent-strong); }
+.ficha-step-btn:hover:not(:disabled) svg:not(.flip) { transform: translateX(3px); }
+.ficha-step-btn:hover:not(:disabled) svg.flip { transform: scaleX(-1) translateX(3px); }
+.ficha-step-btn:disabled { color: var(--muted); opacity: .45; cursor: default; }
+.ficha-cta { margin-top: auto; padding: 24px 20px 4px; border-top: 1px solid var(--hair); }
+.ficha-cta-title { font-family: var(--font-sans); font-size: var(--t-label); font-weight: 500; line-height: 1.4; color: var(--ink); }
+.ficha-cta .small { margin-top: 6px; color: var(--muted); }
+/* The button spans the whole column so its label stays on one line, also at 1024px. */
+.ficha-cta .btn { width: calc(100% + 40px); margin: 20px -20px 0; padding-inline: 16px; justify-content: center; white-space: nowrap; }
+@media (max-width: 1023px) {
+  .ficha-card { grid-template-areas: "tabs" "sheet" "step" "cta"; }
+  .ficha-nav { display: contents; }
+  .ficha-card .case-index { grid-area: tabs; }
+  .ficha-step { grid-area: step; margin: 0 16px; padding: 0; border-top: 1px solid var(--hair); padding-top: 8px; }
+  .ficha-cta { grid-area: cta; margin: 8px 16px 24px; padding: 24px 0 0; }
+}
+@media (max-width: 1023px) { .ficha-cta .btn { width: 100%; margin: 20px 0 0; } }

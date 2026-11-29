@@ -839,7 +839,7 @@
     addEventListener('load', function () { setTimeout(function () { fromHash(true, true); }, 0); });
     addEventListener('popstate', function () { fromHash(false); });
     addEventListener('hashchange', function () { fromHash(true); });
-    return { select: select };
+    return { select: select, index: function () { return idx; } };
   }
 
   /* ---------- Soluciones: the journey ----------
@@ -916,6 +916,13 @@
     // The selected case plays its mockup demo once (the first one when it comes into view);
     // at the end the «Entregado · Operando» dot pulses once.
     var caseRows = Array.prototype.slice.call(caseList.querySelectorAll('.case-row'));
+    // Anterior / Siguiente: disabled at the ends; they keep focus (or hand it to the other one).
+    var casePrev = document.getElementById('casePrev'), caseNext = document.getElementById('caseNext');
+    var syncStep = function (i) {
+      if (!casePrev || !caseNext) return;
+      casePrev.disabled = i <= 0;
+      caseNext.disabled = i >= caseRows.length - 1;
+    };
     // A deep link (/casos#caseN) can leave the browser focus on the sheet itself: keep the selection, drop the ring.
     var lastKey = 0;
     document.addEventListener('keydown', function () { lastKey = Date.now(); }, true);
@@ -934,7 +941,7 @@
         caseRows.forEach(function (r, j) { if (j !== i && !reduceMotion) r.setAttribute('data-motion-state', 'ready'); });
       } else playMock(row, 280, pulseLive);
     };
-    tabset({
+    var caseTabs = tabset({
       root: document.getElementById('casos'), cls: 'cases-on', mq: null, pushHash: true, setRoles: true,
       tabs: Array.prototype.slice.call(caseIndex.querySelectorAll('.ci-row')),
       panels: Array.prototype.slice.call(caseList.querySelectorAll('.case-row')),
@@ -946,6 +953,7 @@
         caseList.classList.add('is-resizing');
       },
       onSelect: function (i, opt) {
+        syncStep(i);
         caseDemo(i, opt);
         if (!animated(opt)) { caseList.style.height = ''; caseList.classList.remove('is-resizing'); return; }
         var from = caseList.offsetHeight;
@@ -957,6 +965,19 @@
         resizeTimer = setTimeout(function () { caseList.style.height = ''; caseList.classList.remove('is-resizing'); }, 280);
       }
     });
+    var stepTo = function (d) {
+      var to = caseTabs.index() + d;
+      if (to < 0 || to >= caseRows.length) return;
+      caseTabs.select(to, { push: true });
+      var btn = d < 0 ? casePrev : caseNext;
+      if (btn.disabled) (d < 0 ? caseNext : casePrev).focus();
+      // Phones: the control sits below the sheet; bring the new case's header into view.
+      if (!mqStack.matches) caseIndex.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+    };
+    if (casePrev && caseNext) {
+      casePrev.addEventListener('click', function () { stepTo(-1); });
+      caseNext.addEventListener('click', function () { stepTo(1); });
+    }
   }
 
   /* ---------- Nosotros: "Leer más" (phones only; desktop shows it all) ---------- */

@@ -184,6 +184,15 @@ function meanBrightness(buf) {
       await cp.eval(() => history.forward()); await sleep(500);
       await expect('forward', 'tabCase2', '#case2');
       if (w >= 1024 && s0.below !== s1.below) fail(`casos @${w}: content below moved (${s0.below} -> ${s1.below})`);
+      // Anterior / Siguiente
+      await cp.eval(() => document.getElementById('caseNext').click()); await sleep(400);
+      await expect('Siguiente', 'tabCase3', '#case3');
+      await cp.eval(() => { document.getElementById('caseNext').click(); }); await sleep(400);
+      await expect('Siguiente to the end', 'tabCase4', '#case4', () => true);
+      const ends = await cp.eval(() => [document.getElementById('caseNext').disabled, document.getElementById('casePrev').disabled]);
+      if (!ends[0] || ends[1]) fail(`casos @${w}: Siguiente should be disabled at the last case, Anterior enabled (${ends})`);
+      await cp.eval(() => { document.getElementById('casePrev').click(); }); await sleep(400);
+      await expect('Anterior', 'tabCase3', '#case3');
       await cp.close();
     }
     console.log('casos selector checked (hash, click, keyboard, back/forward)');

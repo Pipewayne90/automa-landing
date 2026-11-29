@@ -154,11 +154,26 @@
       <div class="panel-mint casos-panel">
         <div class="container">
           <div class="ficha-card reveal">
-            <div class="case-index" id="caseIndex" aria-label="Proyectos entregados">
-              <a class="ci-row" id="tabCase1" href="#case1"><span class="ci-sector">Restaurante</span><span class="ci-title">Pedidos por WhatsApp que se atienden solos</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-              <a class="ci-row" id="tabCase2" href="#case2"><span class="ci-sector">Fondo de inversión inmobiliario</span><span class="ci-title">La posición de cada socio, al día y en un solo lugar</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-              <a class="ci-row" id="tabCase3" href="#case3"><span class="ci-sector">Fondo de inversión</span><span class="ci-title">Nueve socios, cada fondo con sus datos aparte</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-              <a class="ci-row" id="tabCase4" href="#case4"><span class="ci-sector">Distribuidor de repuestos diésel</span><span class="ci-title">Análisis de importaciones que llega solo por correo</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            <div class="ficha-nav">
+              <div class="case-index" id="caseIndex" aria-label="Proyectos entregados">
+                <a class="ci-row" id="tabCase1" href="#case1"><span class="ci-sector">Restaurante</span><span class="ci-title">Pedidos por WhatsApp que se atienden solos</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+                <a class="ci-row" id="tabCase2" href="#case2"><span class="ci-sector">Fondo de inversión inmobiliario</span><span class="ci-title">La posición de cada socio, al día y en un solo lugar</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+                <a class="ci-row" id="tabCase3" href="#case3"><span class="ci-sector">Fondo de inversión</span><span class="ci-title">Nueve socios, cada fondo con sus datos aparte</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+                <a class="ci-row" id="tabCase4" href="#case4"><span class="ci-sector">Distribuidor de repuestos diésel</span><span class="ci-title">Análisis de importaciones que llega solo por correo</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+              </div>
+              <!-- Previous / next case (same selection as the rows: hash, demo). Shown only once the tabs are active. -->
+              <div class="ficha-step">
+                <button type="button" class="ficha-step-btn" id="casePrev"><svg class="flip" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>Anterior</button>
+                <button type="button" class="ficha-step-btn" id="caseNext">Siguiente<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+              </div>
+              <div class="ficha-cta">
+                <p class="ficha-cta-title">¿Quieres algo así para tu negocio?</p>
+                <p class="small">Cuéntanos tu caso y te decimos cómo lo haríamos.</p>
+                <a class="btn btn-secondary js-wa" data-wa-inline href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
+              Escríbenos por WhatsApp
+            </a>
+              </div>
             </div>
             <div class="case-list" id="caseList">
           <article class="case case-row ficha" id="case1" data-motion="caso-1" data-motion-group="casos" data-motion-kind="once" data-motion-state="ready">

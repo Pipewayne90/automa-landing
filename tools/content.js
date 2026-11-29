@@ -335,8 +335,20 @@ ${c.mock().replace(/^/gm, '                ')}
       <div class="panel-mint casos-panel">
         <div class="container">
           <div class="ficha-card reveal">
-            <div class="case-index" id="caseIndex" aria-label="Proyectos entregados">
-${CASES.map((c, i) => `              <a class="ci-row" id="tabCase${i + 1}" href="#case${i + 1}"><span class="ci-sector">${c.sector}</span><span class="ci-title">${c.title}</span>${arrow}</a>`).join('\n')}
+            <div class="ficha-nav">
+              <div class="case-index" id="caseIndex" aria-label="Proyectos entregados">
+${CASES.map((c, i) => `                <a class="ci-row" id="tabCase${i + 1}" href="#case${i + 1}"><span class="ci-sector">${c.sector}</span><span class="ci-title">${c.title}</span>${arrow}</a>`).join('\n')}
+              </div>
+              <!-- Previous / next case (same selection as the rows: hash, demo). Shown only once the tabs are active. -->
+              <div class="ficha-step">
+                <button type="button" class="ficha-step-btn" id="casePrev"><svg class="flip" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>Anterior</button>
+                <button type="button" class="ficha-step-btn" id="caseNext">Siguiente<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+              </div>
+              <div class="ficha-cta">
+                <p class="ficha-cta-title">¿Quieres algo así para tu negocio?</p>
+                <p class="small">Cuéntanos tu caso y te decimos cómo lo haríamos.</p>
+                ${waBtn('btn-secondary', 'Escríbenos por WhatsApp', ' data-wa-inline')}
+              </div>
             </div>
             <div class="case-list" id="caseList">
 ${CASES.map(caseRow).join('\n\n')}
