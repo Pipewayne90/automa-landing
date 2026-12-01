@@ -114,7 +114,7 @@ ${JOURNEY.map((s, i) => `                <div class="jp-item jp-${s[5]}${i ? '' 
   const PROCESO_FULL = n => `    <!-- ============================================================
          CÓMO TRABAJAMOS
     ============================================================ -->
-    <section id="proceso">
+    <section id="proceso" class="band-sand grid-dots">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Cómo trabajamos</p>
@@ -455,7 +455,7 @@ ${CASES.map(caseRow).join('\n\n')}
     <!-- ============================================================
          TRES CAMINOS — typographic rows, no icons
     ============================================================ -->
-    <section id="caminos">
+    <section id="caminos" class="band-sand">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Cómo podemos ayudarte</p>
@@ -634,7 +634,7 @@ ${FORMATS.map(cmpCol).join('\n')}
     <!-- ============================================================
          CÓMO FUNCIONA
     ============================================================ -->
-    <section id="proceso" class="soft">
+    <section id="proceso" class="soft band-sand grid-dots">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Cómo funciona</p>
@@ -649,7 +649,7 @@ ${flowSteps([
       </div>
     </section>
 
-${faqBlock(advFaq, false, 'Antes de empezar. <em class="accent wraps line">Lo que suelen&nbsp;preguntarnos.</em>')}
+${faqBlock(advFaq, '', 'Antes de empezar. <em class="accent wraps line">Lo que suelen&nbsp;preguntarnos.</em>')}
 ${nextStep('Mira proyectos que <em class="accent">ya están operando.</em>', '/casos')}
   </main>
 `
@@ -775,7 +775,7 @@ ${nextStep('Sabes cuánto cuesta <em class="accent">antes de empezar.</em>', '/p
       </div>
     </section>
 
-${faqBlock(generalFaq, true)}
+${faqBlock(generalFaq, 'band-sand')}
 ${nextStep('Conoce a quien <em class="accent">está detrás.</em>', '/nosotros')}
   </main>
 `
@@ -833,7 +833,7 @@ ${nextStep('Conoce a quien <em class="accent">está detrás.</em>', '/nosotros')
     <!-- ============================================================
          CITA
     ============================================================ -->
-    <section class="about-quote">
+    <section class="about-quote band-sand">
       <div class="container">
         <blockquote class="pull" data-motion="cita" data-motion-kind="once" data-motion-state="ready">
           <p>«No construimos tecnología por construirla. Construimos sistemas que liberan tiempo real para personas reales.»</p>

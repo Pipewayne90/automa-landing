@@ -105,3 +105,14 @@ section:not(.soft) + #contacto { background: var(--bg); }
 
 /* Accent phrase on its own line (long phrase in the /asesoria steps h2) */
 .accent.line { display: block; }
+
+/* ---------- Surface tokens (16.2) ----------
+   --sand: full-bleed section band. --edge: its top and bottom hairline.
+   --grain: paper grain, a 220px fractal-noise tile in ink at very low alpha (about 330 bytes).
+   Used only on the body (canvas) and on .band-sand; white cards, mockups and the dark
+   Contacto band paint their own backgrounds over it. */
+:root {
+  --sand: #F2F0EA;
+  --edge: rgba(11,18,32,.06);
+  --grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .04 0 0 0 0 .07 0 0 0 0 .13 .24 0 0 0 -.12'/></filter><rect width='220' height='220' filter='url(%23g)'/></svg>");
+}

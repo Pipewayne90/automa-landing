@@ -929,6 +929,17 @@ section:not(.soft) + #contacto { background: var(--bg); }
 /* Accent phrase on its own line (long phrase in the /asesoria steps h2) */
 .accent.line { display: block; }
 
+/* ---------- Surface tokens (16.2) ----------
+   --sand: full-bleed section band. --edge: its top and bottom hairline.
+   --grain: paper grain, a 220px fractal-noise tile in ink at very low alpha (about 330 bytes).
+   Used only on the body (canvas) and on .band-sand; white cards, mockups and the dark
+   Contacto band paint their own backgrounds over it. */
+:root {
+  --sand: #F2F0EA;
+  --edge: rgba(11,18,32,.06);
+  --grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .04 0 0 0 0 .07 0 0 0 0 .13 .24 0 0 0 -.12'/></filter><rect width='220' height='220' filter='url(%23g)'/></svg>");
+}
+
 /* ============================================================
    22 · SITE V3 — design pass. Composition per page type: fewer
    icon tiles, light closings, editorial rows. Overrides above.
@@ -2306,3 +2317,36 @@ main > section#casos.casos-page + section { padding-top: var(--s-compact); }
   .ficha-cta { grid-area: cta; margin: 8px 16px 24px; padding: 24px 0 0; }
 }
 @media (max-width: 1023px) { .ficha-cta .btn { width: 100%; margin: 20px 0 0; } }
+
+/* ============================================================
+   28 · Surfaces — canvas, sand, mint, dark.
+   Canvas: the body, with paper grain. Sand: a full-bleed band (grain, hairline top and
+   bottom, no radius). Mint: the inset panels. Dark: the Contacto band.
+   Two adjacent sections never share a surface (guarded in qa.js).
+   Rhythm matches the mint panels: --s-compact of canvas outside a surface,
+   --s-standard inside it.
+============================================================ */
+body { background-image: var(--grain); }
+:root main > section.band-sand { padding-block: var(--s-standard); background-color: var(--sand); background-image: var(--grain); border-block: 1px solid var(--edge); }
+/* Precios: #inversion sets its own paddings by id. */
+main > section#inversion + section.band-sand { padding-top: var(--s-standard); }
+main > section#inversion:has(+ section.band-sand) { padding-bottom: var(--s-compact); }
+:root main > section:has(+ section.band-sand) { padding-bottom: var(--s-compact); }
+:root main > section.band-sand + section { padding-top: var(--s-compact); }
+
+/* Dot grid: Sequence sections only, at most one per page. Sits under the content
+   (isolated stacking context, z-index -1) and fades out towards the edges. */
+.grid-dots { position: relative; isolation: isolate; }
+.grid-dots::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(11,18,32,.10) 1px, transparent 1.5px);
+  background-size: 24px 24px; background-position: 50% 0;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 80%);
+}
+@media (max-width: 767px) { .grid-dots::after { opacity: .7; } }
+
+@media print {
+  body, .band-sand { background-image: none; }
+  .grid-dots::after { content: none; }
+}

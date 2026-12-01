@@ -268,7 +268,8 @@ function contactBand(lead) {
 `;
 }
 
-function faqBlock(qa, soft, title) {
+// surface: extra section class (e.g. 'band-sand'), empty to stay on the canvas.
+function faqBlock(qa, surface, title) {
   const items = qa.map(([q, aHtml], i) => {
     const k = i + 1, open = i === 0;
     return `          <div class="faq-item${open ? ' open' : ''}">
@@ -284,7 +285,7 @@ function faqBlock(qa, soft, title) {
   return `    <!-- ============================================================
          FAQ — 4/8: heading column stays in view, questions on the right
     ============================================================ -->
-    <section id="faq">
+    <section id="faq"${surface ? ` class="${surface}"` : ''}>
       <div class="container faq-split">
         <div class="faq-aside">
           <div class="faq-head reveal">
