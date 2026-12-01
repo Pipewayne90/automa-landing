@@ -138,7 +138,7 @@ function QA_LIB() {
       }
     }
     // Orphan shapes: painted boxes without content outside components, pseudo-elements, cut shapes.
-    const PAINT_OK = '.panel-mint,.band,.aurora,.flow,.cflow,.portrait,.switch,.switch-track,.switch-knob,.tile,.live-dot,.step-dot,.skel,.skel-l,.doc-bar,.chk,.ok-pill,.mini-pill,.mini-dot,.stage-node,.journey-track,.journey-track i,.faq-icon,.faq-q span,.ci-row,.cmp-tab,.compare-switch,.chip,.avatar,.motion-toggle,.feed-sample i,.next-arrow,.route-arrow,.steps-flow,.steps-flow *,.rule-bar,.plan-rec';
+    const PAINT_OK = '.panel-mint,.band,.band-sand,.grid-dots,.aurora,.flow,.cflow,.portrait,.switch,.switch-track,.switch-knob,.tile,.live-dot,.step-dot,.skel,.skel-l,.doc-bar,.chk,.ok-pill,.mini-pill,.mini-dot,.stage-node,.journey-track,.journey-track i,.faq-icon,.faq-q span,.ci-row,.cmp-tab,.compare-switch,.chip,.avatar,.motion-toggle,.feed-sample i,.next-arrow,.route-arrow,.steps-flow,.steps-flow *,.rule-bar,.plan-rec';
     const COMPO = Q.MOCK + ',' + Q.COMP + ',header,.nav';
     document.querySelectorAll('main, main *, footer *').forEach(e => {
       if (!Q.vis(e)) return;
