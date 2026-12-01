@@ -10,7 +10,7 @@
   <meta name="description" content="Implementación desde $1.200.000 COP y mantenimiento desde $400.000 COP al mes, sin permanencia. La asesoría se cotiza según el tamaño de tu operación.">
   <meta name="author" content="Juan Campo">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)">
 
   <!-- ===================== CANONICAL & HREFLANG ===================== -->
@@ -48,6 +48,7 @@
   <link rel="preload" href="/fonts/geist-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  <noscript><style>[data-motion-state="ready"] :is(.doc-row,.doc-foot,.mini-row,.bubble,.ok-pill,.bar,.act-row,tbody tr,.import-row,.mail-row,.extract-head,.iso-badge,.pull p){opacity:1!important}</style></noscript>
 </head>
 
 <body data-wa="precios">
@@ -96,7 +97,7 @@
           <a href="/asesoria">Asesoría</a>
           <a href="/soluciones">Soluciones</a>
           <a href="/casos">Casos</a>
-          <a href="/precios" class="active" aria-current="page">Precios</a>
+          <a href="/precios" class="active" aria-current="page">Precios<span class="nav-ind" aria-hidden="true"></span></a>
           <a href="/nosotros">Nosotros</a>
         </div>
 
@@ -126,6 +127,7 @@
   </header>
 
   <main id="main" class="ruled">
+  <div class="aurora is-paused" aria-hidden="true" data-motion="aurora" data-motion-kind="loop"><i></i><i></i><i></i></div>
 
     <!-- ============================================================
          INVERSIÓN — three open columns
@@ -138,68 +140,83 @@
           <p class="lead">La implementación y el mantenimiento tienen un precio de partida. La asesoría se cotiza según el tamaño de tu operación.</p>
         </div>
 
-        <!-- Three text styles per column: label, serif figure, text. -->
-        <div class="plans">
-          <article class="plan reveal" id="plan-asesoria">
-            <div class="plan-head"><p class="plan-name">Asesoría</p></div>
-            <p class="plan-figure plan-figure--text">Se cotiza según el tamaño de tu operación</p>
-            <ul class="plan-list">
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Diagnóstico</li>
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Acompañamiento con IA</li>
-            </ul>
-            <a class="plan-link" href="/asesoria">Conoce la asesoría<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-          </article>
+      </div>
 
-          <article class="plan reveal">
-            <div class="plan-head"><p class="plan-name">Implementación</p></div>
-            <p class="plan-figure"><span class="plan-text">desde</span> $1.200.000</p>
-            <p class="plan-text plan-sub">COP · pago único</p>
-            <ul class="plan-list">
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Análisis del proceso a automatizar</li>
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Diseño y construcción del sistema</li>
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Pruebas con datos reales de tu negocio</li>
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Entrega, documentación y capacitación</li>
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Plan por etapas, definido en la propuesta</li>
-            </ul>
-          </article>
-
-          <article class="plan plan--rec reveal">
-            <div class="plan-head"><p class="plan-name">Mantenimiento</p><span class="plan-name plan-rec">Recomendado</span></div>
-            <p class="plan-figure"><span class="plan-text">desde</span> $400.000</p>
-            <p class="plan-text plan-sub">COP al mes · sin permanencia</p>
-            <ul class="plan-list">
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Monitoreo del sistema en producción</li>
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Corrección de fallas del sistema</li>
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Ajustes menores cuando cambie tu operación</li>
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Infraestructura incluida</li>
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Cancelas con 30 días de aviso</li>
-            </ul>
-          </article>
+      <!-- Mint panel: the three plans (Mantenimiento is the elevated white card) and, below, an 8/4 row:
+           the hint and the legal note | the primary button. -->
+      <div class="panel-mint plans-panel">
+      <div class="container">
+        <!-- Pricing table card: three columns whose rows line up (subgrid): name / price / condition /
+             included / action. A hairline under the header rows spans all columns; columns are split by
+             hairlines; Mantenimiento is tinted. The footer row sits inside the same card. -->
+        <div class="price-table reveal">
+          <div class="pt-grid">
+            <article class="pt-col" id="plan-asesoria">
+              <div class="pt-name"><p class="plan-name">Asesoría</p></div>
+              <p class="plan-figure plan-figure--text">Se cotiza según el tamaño de tu operación</p>
+              <ul class="plan-list">
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Diagnóstico</li>
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Acompañamiento con IA</li>
+              </ul>
+              <div class="pt-action"><a class="plan-link" href="/asesoria">Conoce la asesoría<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div>
+            </article>
+            <article class="pt-col">
+              <div class="pt-name"><p class="plan-name">Implementación</p></div>
+              <p class="plan-figure"><span class="plan-text">desde</span> $1.200.000</p>
+              <p class="plan-text plan-sub">COP · pago único</p>
+              <ul class="plan-list">
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Análisis del proceso a&nbsp;automatizar</li>
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Diseño y construcción del sistema</li>
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Pruebas con datos reales de tu negocio</li>
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Entrega, documentación y&nbsp;capacitación</li>
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Plan por etapas, definido en la propuesta</li>
+              </ul>
+              <div class="pt-action"></div>
+            </article>
+            <article class="pt-col pt-col--rec" data-motion="brillo" data-motion-kind="hover">
+              <span class="rec-sheen" aria-hidden="true"><i></i></span>
+              <div class="pt-name"><p class="plan-name">Mantenimiento</p><span class="plan-name rec-pill">Recomendado</span></div>
+              <p class="plan-figure"><span class="plan-text">desde</span> $400.000</p>
+              <p class="plan-text plan-sub">COP al mes · sin permanencia</p>
+              <ul class="plan-list">
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Monitoreo del sistema en&nbsp;producción</li>
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Corrección de fallas del sistema</li>
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Ajustes menores cuando cambie tu operación</li>
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Infraestructura incluida</li>
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Cancelas con 30 días de aviso</li>
+              </ul>
+              <div class="pt-action"></div>
+            </article>
+          </div>
+          <div class="pt-foot">
+            <div class="pt-foot-copy">
+              <p class="plans-hint">¿No sabes cuál necesitas? <a href="/asesoria">Empieza por el diagnóstico<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></p>
+              <p class="small">El valor final depende de la complejidad del proceso, del uso de inteligencia artificial y de cuántas herramientas hay que conectar. La pauta se cotiza aparte; el presupuesto publicitario lo pagas directamente a Meta o Google.</p>
+            </div>
+            <a class="btn btn-primary" id="ctaPricing" data-wa-inline="bar" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
+              Preguntar por mi caso
+            </a>
+          </div>
         </div>
-
-        <div class="plans-note reveal">
-          <p class="small">El valor final depende de la complejidad del proceso, del uso de inteligencia artificial y de cuántas herramientas hay que conectar. La pauta se cotiza aparte; el presupuesto publicitario lo pagas directamente a Meta o Google.</p>
-          <a class="btn btn-primary" id="ctaPricing" data-wa-inline="bar" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">
-            <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
-            Preguntar por mi caso
-          </a>
-        </div>
+      </div>
       </div>
     </section>
 
     <!-- ============================================================
-         FAQ — one centered column
+         FAQ — 4/8: heading column stays in view, questions on the right
     ============================================================ -->
-    <section id="faq" class="soft">
-      <div class="container">
-        <div class="faq-center">
+    <section id="faq" class="band-sand">
+      <div class="container faq-split">
+        <div class="faq-aside">
           <div class="faq-head reveal">
             <p class="eyebrow">Preguntas frecuentes</p>
             <h2>Lo que siempre <em class="accent">nos preguntan.</em></h2>
-            <p class="lead">Si tu duda no está aquí, escríbenos por WhatsApp.</p>
+            <p class="lead">Si tu duda no está aquí, <a class="js-wa" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">escríbenos por&nbsp;WhatsApp</a>.</p>
           </div>
+        </div>
 
-          <div class="faq-list" id="faqList">
+        <div class="faq-list" id="faqList">
           <div class="faq-item open">
             <button class="faq-q" type="button" id="fq1" aria-expanded="true" aria-controls="fp1">
               <span class="faq-q-text">¿Esto sirve para un negocio pequeño como el mío?</span>
@@ -246,7 +263,7 @@
               <span class="faq-toggle" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
             </button>
             <div class="faq-panel" id="fp5" role="region" aria-labelledby="fq5" inert>
-              <div><p class="body">Si contratas solo la implementación, los desarrollos hechos para tu proyecto pasan a ser tuyos al completar el pago. Si contratas implementación con mantenimiento, recibes una licencia de uso mientras el contrato esté vigente. Todo está detallado en nuestros <a href="/terminos">Términos y Condiciones</a>.</p></div>
+              <div><p class="body">Si contratas solo la implementación, los desarrollos hechos para tu proyecto pasan a ser tuyos al completar el pago. Si contratas implementación con mantenimiento, recibes una licencia de uso mientras el contrato esté vigente. Todo está detallado en nuestros <a href="/terminos">Términos y&nbsp;Condiciones</a>.</p></div>
             </div>
           </div>
 
@@ -256,7 +273,7 @@
               <span class="faq-toggle" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
             </button>
             <div class="faq-panel" id="fp6" role="region" aria-labelledby="fq6" inert>
-              <div><p class="body">Cada cliente opera en un entorno separado y los datos no se mezclan. Actuamos como encargados del tratamiento y seguimos las instrucciones de tu negocio, conforme a la Ley 1581 de 2012. Consulta nuestra <a href="/privacidad">Política de Privacidad</a>.</p></div>
+              <div><p class="body">Cada cliente opera en un entorno separado y los datos no se mezclan. Actuamos como encargados del tratamiento y seguimos las instrucciones de tu negocio, conforme a la Ley 1581 de 2012. Consulta nuestra <a href="/privacidad">Política de&nbsp;Privacidad</a>.</p></div>
             </div>
           </div>
 
@@ -279,23 +296,17 @@
               <div><p class="body">Ves el sistema funcionando antes del pago final. Si en la entrega no cumple lo que quedó escrito en la propuesta, lo ajustamos hasta que lo cumpla.</p></div>
             </div>
           </div>
-          </div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         CIERRE — light strip
+         SIGUIENTE PASO
     ============================================================ -->
-    <section class="closing">
-      <div class="container">
-        <div class="closing-inner reveal">
-          <p class="closing-line">¿Tienes un proceso en mente? <em class="accent">Cuéntanos.</em></p>
-          <a class="btn btn-primary js-wa" data-wa-inline href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">
-              <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
-              Escríbenos por WhatsApp
-            </a>
-        </div>
+    <section class="next-step" aria-label="Siguiente paso">
+      <div class="container next-grid">
+        <p class="eyebrow reveal">Siguiente paso</p>
+        <a class="next-link reveal" href="/nosotros">Conoce a quien <em class="accent">está detrás.<svg class="next-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></em></a>
       </div>
     </section>
 
@@ -310,7 +321,6 @@
         <div class="footer-brand">
           <p class="wordmark"><svg class="logo" viewBox="0 0 169.23 37.44" width="135.6" height="30" role="img" aria-label="Automa"><use href="#logo-automa"/></svg></p>
           <p class="small">Automatización con inteligencia artificial para negocios reales. Bogotá, Colombia.</p>
-          <a class="footer-wa js-wa" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
         </div>
         <nav class="footer-nav" aria-label="Navegación del pie de página">
           <p class="footer-h">Navegación</p>
@@ -409,7 +419,7 @@
             "name": "¿De quién es el sistema?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Si contratas solo la implementación, los desarrollos hechos para tu proyecto pasan a ser tuyos al completar el pago. Si contratas implementación con mantenimiento, recibes una licencia de uso mientras el contrato esté vigente. Todo está detallado en nuestros Términos y Condiciones."
+              "text": "Si contratas solo la implementación, los desarrollos hechos para tu proyecto pasan a ser tuyos al completar el pago. Si contratas implementación con mantenimiento, recibes una licencia de uso mientras el contrato esté vigente. Todo está detallado en nuestros Términos y&nbsp;Condiciones."
             }
           },
           {
@@ -417,7 +427,7 @@
             "name": "¿Qué pasa con los datos de mis clientes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cada cliente opera en un entorno separado y los datos no se mezclan. Actuamos como encargados del tratamiento y seguimos las instrucciones de tu negocio, conforme a la Ley 1581 de 2012. Consulta nuestra Política de Privacidad."
+              "text": "Cada cliente opera en un entorno separado y los datos no se mezclan. Actuamos como encargados del tratamiento y seguimos las instrucciones de tu negocio, conforme a la Ley 1581 de 2012. Consulta nuestra Política de&nbsp;Privacidad."
             }
           },
           {

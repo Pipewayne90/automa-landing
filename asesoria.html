@@ -10,7 +10,7 @@
   <meta name="description" content="Diagnóstico de tu operación y acompañamiento para usar mejor la inteligencia artificial en tu negocio. Te decimos qué automatizar, cómo y con qué herramientas.">
   <meta name="author" content="Juan Campo">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)">
 
   <!-- ===================== CANONICAL & HREFLANG ===================== -->
@@ -48,6 +48,7 @@
   <link rel="preload" href="/fonts/geist-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  <noscript><style>[data-motion-state="ready"] :is(.doc-row,.doc-foot,.mini-row,.bubble,.ok-pill,.bar,.act-row,tbody tr,.import-row,.mail-row,.extract-head,.iso-badge,.pull p){opacity:1!important}</style></noscript>
 </head>
 
 <body data-wa="asesoria">
@@ -93,7 +94,7 @@
         <a href="/" class="wordmark" aria-label="Automa, inicio"><svg class="logo" viewBox="0 0 168.57 37.44" width="117.1" height="26" aria-hidden="true" focusable="false"><use href="#logo-automa-pequeno"/></svg></a>
 
         <div class="nav-links" id="navLinks">
-          <a href="/asesoria" class="active" aria-current="page">Asesoría</a>
+          <a href="/asesoria" class="active" aria-current="page">Asesoría<span class="nav-ind" aria-hidden="true"></span></a>
           <a href="/soluciones">Soluciones</a>
           <a href="/casos">Casos</a>
           <a href="/precios">Precios</a>
@@ -126,6 +127,7 @@
   </header>
 
   <main id="main" class="ruled">
+  <div class="aurora is-paused" aria-hidden="true" data-motion="aurora" data-motion-kind="loop"><i></i><i></i><i></i></div>
 
     <!-- ============================================================
          ASESORÍA — encabezado en una columna y formatos
@@ -142,87 +144,119 @@
               <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
               Escríbenos por WhatsApp
             </a>
-              <a class="link" href="/soluciones">¿Ya sabes qué necesitas? Mira lo que construimos<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+              <a class="link" href="/soluciones"><span>¿Ya sabes qué necesitas? Mira lo <span class="nw">que&nbsp;construimos<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></span></a>
             </div>
           </div>
 
           <!-- Illustrative Diagnóstico deliverable (>=1024px only). Generic rows, no numbers. -->
           <figure class="doc-preview reveal">
-            <div class="doc-card" role="img" aria-label="Ejemplo ilustrativo de un diagnóstico de procesos: cada proceso con su prioridad, esfuerzo e impacto">
+            <div class="doc-card" data-motion="diagnostico" data-motion-kind="once" data-motion-state="ready" role="img" aria-label="Ejemplo ilustrativo de un diagnóstico de procesos: cada proceso con su prioridad, esfuerzo e impacto">
               <div class="doc-head" aria-hidden="true"><span class="doc-title">Diagnóstico de procesos</span><span class="skel-l" style="width:72px"></span></div>
               <div class="doc-cols" aria-hidden="true"><span>Proceso</span><span>Prioridad</span><span>Esfuerzo</span><span>Impacto</span></div>
               <div class="doc-row" aria-hidden="true"><span class="doc-proc">Confirmación de citas</span><span class="doc-tag is-first">Automatizar primero</span><span class="doc-bar"><i style="width:30%"></i></span><span class="doc-bar"><i style="width:88%"></i></span></div>
               <div class="doc-row" aria-hidden="true"><span class="doc-proc">Respuestas frecuentes</span><span class="doc-tag is-first">Automatizar primero</span><span class="doc-bar"><i style="width:40%"></i></span><span class="doc-bar"><i style="width:76%"></i></span></div>
               <div class="doc-row" aria-hidden="true"><span class="doc-proc">Seguimiento a clientes</span><span class="doc-tag is-later">Automatizar después</span><span class="doc-bar"><i style="width:68%"></i></span><span class="doc-bar"><i style="width:60%"></i></span></div>
-              <div class="doc-row" aria-hidden="true"><span class="doc-proc">Reporte semanal</span><span class="doc-tag is-skip">No vale la pena</span><span class="doc-bar"><i style="width:56%"></i></span><span class="doc-bar"><i style="width:22%"></i></span></div>
+              <div class="doc-row" aria-hidden="true"><span class="doc-proc">Negociación con proveedores</span><span class="doc-tag is-skip">No vale la pena</span><span class="doc-bar"><i style="width:56%"></i></span><span class="doc-bar"><i style="width:22%"></i></span></div>
               <div class="doc-foot" aria-hidden="true"><span class="skel-l" style="width:46%"></span><span class="skel-l" style="width:28%"></span></div>
             </div>
             <figcaption class="caption">Ejemplo ilustrativo</figcaption>
           </figure>
         </div>
+      </div>
+    </section>
 
-        <div class="formats">
-          <article class="format reveal" id="diagnostico">
-            <h2 class="format-title">Diagnóstico<em class="accent wraps">¿No sabes qué automatizar?</em></h2>
-            <p class="format-label">Para quién</p>
-            <p class="body">Dueños de negocio que sienten que pierden tiempo, pero no saben por dónde empezar o les preocupa cambiar su forma de trabajar.</p>
-            <p class="format-label">Qué recibes</p>
-            <ul class="format-list">
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Una conversación para entender tu operación</li>
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Un mapa de los procesos que más tiempo consumen</li>
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Qué automatizar primero y qué no vale la pena</li>
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Opciones de cómo hacerlo, con distintas herramientas y niveles de inversión</li>
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Un documento claro, en español y sin tecnicismos</li>
-            </ul>
-          </article>
-          <article class="format reveal" id="acompanamiento">
-            <h2 class="format-title">Acompañamiento con IA<em class="accent wraps">¿Ya usas IA?</em></h2>
-            <p class="format-label">Para quién</p>
-            <p class="body">Personas y equipos que ya usan herramientas de inteligencia artificial y quieren sacarles más provecho en su negocio.</p>
-            <p class="format-label">Qué incluye</p>
-            <ul class="format-list">
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Sesiones de trabajo sobre tus casos reales</li>
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Cómo organizar tus flujos de trabajo con IA</li>
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Buenas prácticas para manejar información sensible</li>
-              <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Recomendaciones de herramientas según lo que haces</li>
-            </ul>
-          </article>
+    <!-- ============================================================
+         FORMATOS — los dos formatos comparados fila por fila
+    ============================================================ -->
+    <section class="formats has-panel">
+      <div class="panel-mint">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Dos formatos</p>
+          <h2>Elige cómo&nbsp;<em class="accent">empezar.</em></h2>
         </div>
-        <p class="formats-note reveal">Ambos formatos se cotizan según el tamaño de tu operación.</p>
+
+        <!-- Two formats compared row by row, in a white card. Below 768px a segmented control shows one column at a time. -->
+        <div class="compare reveal" id="formatos">
+          <div class="compare-switch" role="tablist" aria-label="Formatos de asesoría">
+            <button type="button" class="cmp-tab" role="tab" id="cmpTab1" aria-controls="diagnostico" aria-selected="true">Diagnóstico</button>
+            <button type="button" class="cmp-tab" role="tab" id="cmpTab2" aria-controls="acompanamiento" aria-selected="false" tabindex="-1">Acompañamiento</button>
+          </div>
+          <div class="compare-grid">
+            <article class="cmp-col" id="diagnostico">
+              <h3 class="cmp-head">Diagnóstico<em class="accent wraps">¿No sabes qué automatizar?</em></h3>
+              <div class="cmp-cell"><p class="cmp-label">Para quién</p><p class="body">Dueños de negocio que sienten que pierden tiempo, pero no saben por dónde empezar o les preocupa cambiar su forma de&nbsp;trabajar.</p></div>
+              <div class="cmp-cell"><p class="cmp-label">Qué recibes</p><ul class="format-list">
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Una conversación para entender tu operación</li>
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Un mapa de los procesos que más tiempo consumen</li>
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Qué automatizar primero y qué no vale la pena</li>
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Opciones de cómo hacerlo, con distintas herramientas y niveles de inversión</li>
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Un documento claro, en español y sin&nbsp;tecnicismos</li>
+              </ul></div>
+              <div class="cmp-cell"><p class="cmp-label">Formato</p><p class="body">Conversación, revisión de tu operación y documento final.</p></div>
+              <div class="cmp-cell"><p class="cmp-label">Inversión</p><p class="body">Se cotiza según el tamaño de tu operación.</p></div>
+              <div class="cmp-cta"><a class="btn btn-secondary js-wa" data-wa-msg="diagnostico" data-wa-inline="bar" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
+              Quiero un diagnóstico
+            </a></div>
+            </article>
+            <article class="cmp-col" id="acompanamiento">
+              <h3 class="cmp-head">Acompañamiento con IA<em class="accent wraps">¿Ya usas IA?</em></h3>
+              <div class="cmp-cell"><p class="cmp-label">Para quién</p><p class="body">Personas y equipos que ya usan herramientas de inteligencia artificial y quieren sacarles más provecho en su negocio.</p></div>
+              <div class="cmp-cell"><p class="cmp-label">Qué incluye</p><ul class="format-list">
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Sesiones de trabajo sobre tus casos reales</li>
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Cómo organizar tus flujos de trabajo con IA</li>
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Buenas prácticas para manejar información sensible</li>
+                <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Recomendaciones de herramientas según lo que haces</li>
+              </ul></div>
+              <div class="cmp-cell"><p class="cmp-label">Formato</p><p class="body">Sesiones de trabajo sobre tus casos reales.</p></div>
+              <div class="cmp-cell"><p class="cmp-label">Inversión</p><p class="body">Se cotiza según el tamaño de tu operación.</p></div>
+              <div class="cmp-cta"><a class="btn btn-secondary js-wa" data-wa-msg="acompanamiento" data-wa-inline="bar" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
+              Quiero acompañamiento
+            </a></div>
+            </article>
+          </div>
+        </div>
+      </div>
       </div>
     </section>
 
     <!-- ============================================================
          CÓMO FUNCIONA
     ============================================================ -->
-    <section id="proceso" class="soft">
+    <section id="proceso" class="soft band-sand grid-dots">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Cómo funciona</p>
-          <h2>Tres pasos. <em class="accent wraps line">Sin compromiso de implementar.</em></h2>
+          <h2>Tres pasos. <em class="accent wraps line">Sin compromiso de&nbsp;implementar.</em></h2>
         </div>
 
-        <ol class="steps steps-3">
-          <li class="step reveal"><span class="tile" aria-hidden="true"><svg><use href="#i-step1"/></svg></span><span class="step-num" aria-hidden="true">01</span><div><h3>Conversación inicial sin costo</h3><p class="body">Nos cuentas cómo opera tu negocio y dónde se te va el tiempo.</p></div></li>
-          <li class="step reveal"><span class="tile" aria-hidden="true"><svg><use href="#i-step2"/></svg></span><span class="step-num" aria-hidden="true">02</span><div><h3>Propuesta de alcance</h3><p class="body">Te decimos qué incluye, cuántas sesiones toma y cuánto cuesta antes de empezar.</p></div></li>
-          <li class="step reveal"><span class="tile" aria-hidden="true"><svg><use href="#i-step4"/></svg></span><span class="step-num" aria-hidden="true">03</span><div><h3>Sesiones y entrega</h3><p class="body">Trabajamos sobre tu operación real. Al final sabes qué hacer, cómo y con qué.</p></div></li>
-        </ol>
+        <div class="steps-wrap" data-motion="pasos" data-motion-kind="once" data-motion-state="ready">
+          <svg class="steps-flow" aria-hidden="true" focusable="false"></svg>
+          <ol class="flow-steps flow-steps--3">
+            <li class="fstep"><div class="fstep-top"><span class="tile" aria-hidden="true"><svg><use href="#i-step1"/></svg></span><p class="eyebrow">Paso 1</p></div><h3>Conversación inicial sin costo</h3><p class="body">Nos cuentas cómo opera tu negocio y dónde se te va el tiempo.</p></li>
+            <li class="fstep"><div class="fstep-top"><span class="tile" aria-hidden="true"><svg><use href="#i-step2"/></svg></span><p class="eyebrow">Paso 2</p></div><h3>Propuesta de alcance</h3><p class="body">Te decimos qué incluye, cuántas sesiones toma y cuánto cuesta antes de empezar.</p></li>
+            <li class="fstep"><div class="fstep-top"><span class="tile" aria-hidden="true"><svg><use href="#i-step4"/></svg></span><p class="eyebrow">Paso 3</p></div><h3>Sesiones y entrega</h3><p class="body">Trabajamos sobre tu operación real. Al final sabes qué hacer, cómo y con qué.</p></li>
+          </ol>
+        </div>
       </div>
     </section>
 
     <!-- ============================================================
-         FAQ — one centered column
+         FAQ — 4/8: heading column stays in view, questions on the right
     ============================================================ -->
     <section id="faq">
-      <div class="container">
-        <div class="faq-center">
+      <div class="container faq-split">
+        <div class="faq-aside">
           <div class="faq-head reveal">
             <p class="eyebrow">Preguntas frecuentes</p>
-            <h2>Antes de empezar. <em class="accent wraps line">Lo que suelen preguntarnos.</em></h2>
-            <p class="lead">Si tu duda no está aquí, escríbenos por WhatsApp.</p>
+            <h2>Antes de empezar. <em class="accent wraps line">Lo que suelen&nbsp;preguntarnos.</em></h2>
+            <p class="lead">Si tu duda no está aquí, <a class="js-wa" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">escríbenos por&nbsp;WhatsApp</a>.</p>
           </div>
+        </div>
 
-          <div class="faq-list" id="faqList">
+        <div class="faq-list" id="faqList">
           <div class="faq-item open">
             <button class="faq-q" type="button" id="fq1" aria-expanded="true" aria-controls="fp1">
               <span class="faq-q-text">¿Tengo que tener algo construido?</span>
@@ -252,23 +286,17 @@
               <div><p class="body">Sí. Para eso está el acompañamiento: usar mejor lo que ya tienes, con tus casos reales.</p></div>
             </div>
           </div>
-          </div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         CIERRE — light strip
+         SIGUIENTE PASO
     ============================================================ -->
-    <section class="closing">
-      <div class="container">
-        <div class="closing-inner reveal">
-          <p class="closing-line">Cuéntanos <em class="accent">cómo opera tu negocio.</em></p>
-          <a class="btn btn-primary js-wa" data-wa-inline href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">
-              <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
-              Escríbenos por WhatsApp
-            </a>
-        </div>
+    <section class="next-step" aria-label="Siguiente paso">
+      <div class="container next-grid">
+        <p class="eyebrow reveal">Siguiente paso</p>
+        <a class="next-link reveal" href="/casos">Mira proyectos que <em class="accent">ya están operando.<svg class="next-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></em></a>
       </div>
     </section>
 
@@ -283,7 +311,6 @@
         <div class="footer-brand">
           <p class="wordmark"><svg class="logo" viewBox="0 0 169.23 37.44" width="135.6" height="30" role="img" aria-label="Automa"><use href="#logo-automa"/></svg></p>
           <p class="small">Automatización con inteligencia artificial para negocios reales. Bogotá, Colombia.</p>
-          <a class="footer-wa js-wa" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
         </div>
         <nav class="footer-nav" aria-label="Navegación del pie de página">
           <p class="footer-h">Navegación</p>

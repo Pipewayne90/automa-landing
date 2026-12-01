@@ -10,7 +10,7 @@
   <meta name="description" content="Esta página no existe. Vuelve al inicio de Automa o escríbenos por WhatsApp.">
   <meta name="author" content="Juan Campo">
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)">
 
   <!-- ===================== ICONS ===================== -->
@@ -43,6 +43,7 @@
   <link rel="preload" href="/fonts/geist-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  <noscript><style>[data-motion-state="ready"] :is(.doc-row,.doc-foot,.mini-row,.bubble,.ok-pill,.bar,.act-row,tbody tr,.import-row,.mail-row,.extract-head,.iso-badge,.pull p){opacity:1!important}</style></noscript>
 </head>
 
 <body data-wa="general">
@@ -121,22 +122,25 @@
   </header>
 
   <main id="main" class="ruled">
+  <div class="aurora is-paused" aria-hidden="true" data-motion="aurora" data-motion-kind="loop"><i></i><i></i><i></i></div>
 
     <section class="page-top nf">
-      <div class="container">
-        <p class="eyebrow">Error 404</p>
-        <h1 class="h-section">Esta página <em class="accent">no existe.</em></h1>
-        <p class="lead">Es posible que el enlace haya cambiado o que la dirección tenga un error. Estas son las páginas principales:</p>
-        <div class="link-row">
-          <a class="link" href="/">Inicio<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-          <a class="link" href="/asesoria">Asesoría<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-          <a class="link" href="/soluciones">Soluciones<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-          <a class="link" href="/casos">Casos<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      <div class="container nf-grid">
+        <div class="nf-main">
+          <p class="eyebrow">Error 404</p>
+          <h1 class="h-section">Esta página <em class="accent">no existe.</em></h1>
+          <p class="lead">Es posible que el enlace haya cambiado o que la dirección tenga un error. Estas son las páginas principales:</p>
         </div>
-        <a class="btn btn-primary js-wa" data-wa-inline href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">
+        <nav class="nf-links" aria-label="Páginas principales">
+          <a class="link" href="/"><span><span class="nw">Inicio<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></span></a>
+          <a class="link" href="/asesoria"><span><span class="nw">Asesoría<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></span></a>
+          <a class="link" href="/soluciones"><span><span class="nw">Soluciones<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></span></a>
+          <a class="link" href="/casos"><span><span class="nw">Casos<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></span></a>
+        </nav>
+        <div class="nf-cta"><a class="btn btn-primary js-wa" data-wa-inline href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
               Escríbenos por WhatsApp
-            </a>
+            </a></div>
       </div>
     </section>
 
@@ -151,7 +155,6 @@
         <div class="footer-brand">
           <p class="wordmark"><svg class="logo" viewBox="0 0 169.23 37.44" width="135.6" height="30" role="img" aria-label="Automa"><use href="#logo-automa"/></svg></p>
           <p class="small">Automatización con inteligencia artificial para negocios reales. Bogotá, Colombia.</p>
-          <a class="footer-wa js-wa" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
         </div>
         <nav class="footer-nav" aria-label="Navegación del pie de página">
           <p class="footer-h">Navegación</p>

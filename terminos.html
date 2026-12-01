@@ -36,7 +36,7 @@
   <meta name="twitter:image" content="https://www.flowautoma.com/og-image-1200x630.png">
   <meta name="twitter:image:alt" content="Automa — Procesos que funcionan solos.">
 
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -46,10 +46,7 @@
   <link rel="preload" href="/fonts/geist-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
-  <!-- Geist Mono: only for the legal meta chips and table headers. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+  <noscript><style>[data-motion-state="ready"] :is(.doc-row,.doc-foot,.mini-row,.bubble,.ok-pill,.bar,.act-row,tbody tr,.import-row,.mail-row,.extract-head,.iso-badge,.pull p){opacity:1!important}</style></noscript>
 
   <style>
     /* Legal body styles, unchanged from the one-page version. Nav, footer,
@@ -202,6 +199,54 @@
       .legal-content h2 { margin-top: 44px; padding-top: 24px; }
       .info-card { grid-template-columns: 1fr; }
     }
+
+    /* ============================================================
+       V5b · Line budget on the legal pages (styling only, legal text untouched):
+       sections separated by space, not rules; tables keep only the separators
+       between rows; the info card becomes an open key/value grid.
+    ============================================================ */
+    .legal-hero { border-bottom: 0; padding-bottom: 24px; }
+    .legal-hero .meta-item { background: rgba(11,18,32,.045); border: 0; box-shadow: none; }
+    .legal-content h2 { border-top: 0; padding-top: 0; margin-top: 72px; }
+    .legal-content .table-wrap { border: 0; border-radius: 0; box-shadow: none; }
+    .legal-content table, .legal-content table thead tr { background: transparent; }
+    .legal-content table th:first-child, .legal-content table td:first-child { padding-left: 0; }
+    .info-card { background: transparent; border: 0; border-radius: 0; box-shadow: none; gap: 24px 40px; }
+    .info-card .info-row { background: transparent; padding: 0; }
+
+    /* ============================================================
+       Type tokens on the legal pages (styling only, legal text untouched).
+       Geist Mono is no longer used: chips and table headers use the sans tokens.
+    ============================================================ */
+    .legal-hero h1 { font-size: var(--t-title); line-height: var(--lh-display); letter-spacing: -0.02em; }
+    .legal-hero .back-link { font-family: var(--font-sans); font-size: var(--t-label); font-weight: 500; }
+    .legal-hero .meta-item { font-family: var(--font-sans); font-size: var(--t-small); line-height: var(--lh-small); font-weight: 400; }
+    .legal-content h2 { font-size: var(--t-sub); line-height: var(--lh-sub); letter-spacing: -0.01em; }
+    .legal-content h3 { font-family: var(--font-sans); font-size: var(--t-label); line-height: var(--lh-label); font-weight: 500; }
+    .legal-content p, .legal-content ul li, .info-card .info-value { font-size: var(--t-body); line-height: var(--lh-body); }
+    .legal-content strong, .legal-hero .meta-item strong { font-weight: 500; }
+    .legal-content table th, .info-card .info-label { font-family: var(--font-sans); font-size: var(--t-eyebrow); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; line-height: 1.4; }
+    .legal-content table td { font-size: var(--t-small); line-height: var(--lh-small); }
+    .legal-content strong, .legal-hero .meta-item strong { font-weight: inherit; color: var(--ink-0); }
+
+    /* ---------- Grid: header across the container, then 4/8 (index | text) ---------- */
+    .legal-wrapper.container { max-width: 1140px; padding-inline: 24px; }
+    .legal-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+    .legal-toc { grid-column: 1 / 5; position: sticky; top: 120px; padding-top: 52px; }
+    .legal-toc ol { list-style: none; margin: 0; padding: 0; }
+    .legal-toc li { margin: 0; }
+    .legal-toc li::before { content: none; }
+    .legal-toc a { display: block; padding: 6px 16px 6px 0; font-family: var(--font-sans); font-size: 14px; line-height: 1.45; color: var(--muted); text-decoration: none; }
+    .legal-toc a:hover { color: var(--ink-0); }
+    .legal-content { grid-column: 5 / 13; min-width: 0; }
+    @media (max-width: 1023px) {
+      .legal-layout { display: block; }
+      .legal-toc { display: none; }
+    }
+    @media (max-width: 767px) { .legal-wrapper.container { padding-inline: 20px; } }
+    /* Scan list type: index items separated by hairlines. */
+    .legal-toc li + li { border-top: 1px solid rgba(11,18,32,.08); }
+    .legal-toc a { padding-block: 9px; }
   </style>
 </head>
 
@@ -281,200 +326,224 @@
   </header>
 
   <main id="main" class="ruled">
-  <div class="legal-wrapper">
+  <div class="aurora is-paused" aria-hidden="true" data-motion="aurora" data-motion-kind="loop"><i></i><i></i><i></i></div>
+  <div class="legal-wrapper container">
 
     <!-- HERO -->
     <div class="legal-hero">
       <a href="/" class="back-link">← Volver al inicio</a>
-      <h1>Términos y Condiciones<br><em class="accent">de Servicio</em></h1>
+      <h1>Términos y Condiciones<br><em class="accent">de&nbsp;Servicio</em></h1>
       <div class="meta-row">
-        <span class="meta-item"><strong>Versión:</strong> 1.0</span>
-        <span class="meta-item"><strong>Fecha:</strong> Mayo 2026</span>
+        <span class="meta-item"><strong>Versión:</strong> 1.1</span>
+        <span class="meta-item"><strong>Fecha:</strong> Diciembre 2026</span>
         <span class="meta-item"><strong>Contacto:</strong> flowautomainfo@gmail.com</span>
       </div>
     </div>
 
+    <div class="legal-layout">
+      <nav class="legal-toc" aria-label="Contenido">
+        <ol>
+          <li><a href="#s1">1. Identificación y&nbsp;Aceptación</a></li>
+          <li><a href="#s2">2. Descripción de los&nbsp;Servicios</a></li>
+          <li><a href="#s3">3. Modalidades de Contratación y Propiedad&nbsp;Intelectual</a></li>
+          <li><a href="#s4">4. Precios, Pagos y&nbsp;Facturación</a></li>
+          <li><a href="#s5">5. Obligaciones de las&nbsp;Partes</a></li>
+          <li><a href="#s6">6. Plazos y&nbsp;Entrega</a></li>
+          <li><a href="#s7">7. Limitación de&nbsp;Responsabilidad</a></li>
+          <li><a href="#s8">8. Confidencialidad</a></li>
+          <li><a href="#s9">9. Terminación del&nbsp;Contrato</a></li>
+          <li><a href="#s10">10. Uso&nbsp;Aceptable</a></li>
+          <li><a href="#s11">11. Protección de Datos&nbsp;Personales</a></li>
+          <li><a href="#s12">12. Niveles de Servicio (SLA) — Contratos con&nbsp;Mantenimiento</a></li>
+          <li><a href="#s13">13. Ley Aplicable y Resolución de&nbsp;Conflictos</a></li>
+          <li><a href="#s14">14. Modificaciones a estos&nbsp;T&amp;C</a></li>
+          <li><a href="#s15">15. Disposiciones&nbsp;Generales</a></li>
+        </ol>
+      </nav>
+
     <!-- CONTENT -->
     <div class="legal-content" id="contenido">
 
-      <h2>1. Identificación y Aceptación</h2>
-      <p><strong style="color:var(--white)">1.1 Identificación.</strong> Estos Términos y Condiciones (en adelante, "T&amp;C") regulan la relación entre Automa [C&amp;L RDM SAS, NIT: 901713525, domicilio primario en: Cra 6 # 151-80], con correo de contacto flowautomainfo@gmail.com, y cualquier persona natural o jurídica (en adelante, el "Cliente") que contrate o utilice los servicios de automatización con inteligencia artificial ofrecidos por Automa.</p>
-      <p><strong style="color:var(--white)">1.2 Aceptación.</strong> El Cliente acepta estos T&amp;C al momento de: (i) firmar una propuesta comercial o contrato de servicios con Automa, (ii) realizar un pago por los servicios, o (iii) hacer uso de cualquier sistema o entregable desarrollado por Automa. Si el Cliente no acepta estos T&amp;C, deberá abstenerse de contratar o utilizar los servicios.</p>
-      <p><strong style="color:var(--white)">1.3 Capacidad.</strong> Al aceptar estos T&amp;C, el Cliente declara tener capacidad legal para contratar en nombre propio o en representación de la empresa que representa, y que cuenta con las autorizaciones internas necesarias para obligarla.</p>
+      <h2 id="s1">1. Identificación y&nbsp;Aceptación</h2>
+      <p><strong style="color:var(--white)">1.1 Identificación.</strong> Automa es una marca operada por C&amp;L RDM SAS, NIT 901.713.525, con domicilio en la Carrera 6 # 151-80, Bogotá, Colombia, y correo de contacto flowautomainfo@gmail.com (en adelante, "Automa"). Estos Términos y Condiciones (en adelante, "T&amp;C") regulan la relación entre Automa y cualquier persona natural o jurídica (en adelante, el "Cliente") que contrate o utilice sus servicios de automatización con inteligencia&nbsp;artificial.</p>
+      <p><strong style="color:var(--white)">1.2 Aceptación.</strong> El Cliente acepta estos T&amp;C al momento de: (i) firmar una propuesta comercial o contrato de servicios con Automa, (ii) realizar un pago por los servicios, o (iii) hacer uso de cualquier sistema o entregable desarrollado por Automa. Si el Cliente no acepta estos T&amp;C, deberá abstenerse de contratar o utilizar los&nbsp;servicios.</p>
+      <p><strong style="color:var(--white)">1.3 Capacidad.</strong> Al aceptar estos T&amp;C, el Cliente declara tener capacidad legal para contratar en nombre propio o en representación de la empresa que representa, y que cuenta con las autorizaciones internas necesarias para&nbsp;obligarla.</p>
 
-      <h2>2. Descripción de los Servicios</h2>
-      <p><strong style="color:var(--white)">2.1 Objeto.</strong> Automa diseña, construye, implementa y, según el caso, mantiene flujos de automatización de procesos con inteligencia artificial para microempresas y pequeñas empresas. Los servicios pueden incluir, sin limitarse a:</p>
+      <h2 id="s2">2. Descripción de los&nbsp;Servicios</h2>
+      <p><strong style="color:var(--white)">2.1 Objeto.</strong> Automa diseña, construye, implementa y, según el caso, mantiene flujos de automatización de procesos con inteligencia artificial para microempresas y pequeñas empresas. Los servicios pueden incluir, sin limitarse&nbsp;a:</p>
       <ul>
-        <li>Chatbots de atención al cliente vía WhatsApp Business</li>
-        <li>Flujos de seguimiento y calificación de leads</li>
-        <li>Sistemas de agendamiento automático</li>
-        <li>Dashboards ejecutivos y reportes automatizados</li>
-        <li>Integraciones con plataformas de pauta digital (Meta Ads, Google Ads)</li>
-        <li>Automatizaciones operativas a medida</li>
+        <li>Chatbots de atención al cliente vía WhatsApp&nbsp;Business</li>
+        <li>Flujos de seguimiento y calificación de&nbsp;leads</li>
+        <li>Sistemas de agendamiento&nbsp;automático</li>
+        <li>Dashboards ejecutivos y reportes&nbsp;automatizados</li>
+        <li>Integraciones con plataformas de pauta digital (Meta Ads, Google&nbsp;Ads)</li>
+        <li>Automatizaciones operativas a&nbsp;medida</li>
       </ul>
-      <p><strong style="color:var(--white)">2.2 Alcance específico.</strong> El alcance detallado de cada proyecto queda definido en la Propuesta Comercial o Contrato de Servicios suscrito entre las partes. En caso de conflicto entre estos T&amp;C y la propuesta comercial, prevalecerá la propuesta comercial en los puntos que expresamente la contradiga.</p>
-      <p><strong style="color:var(--white)">2.3 Dependencia de terceros.</strong> Los servicios de Automa se apoyan en plataformas de terceros, incluyendo: n8n (automatización), Claude API de Anthropic (inteligencia artificial), WhatsApp Business API de Meta, Google Workspace y Railway (infraestructura). Automa no controla la disponibilidad, los cambios de política ni las interrupciones de estas plataformas.</p>
+      <p><strong style="color:var(--white)">2.2 Alcance específico.</strong> El alcance detallado de cada proyecto queda definido en la Propuesta Comercial o Contrato de Servicios suscrito entre las partes. En caso de conflicto entre estos T&amp;C y la propuesta comercial, prevalecerá la propuesta comercial en los puntos que expresamente la&nbsp;contradiga.</p>
+      <p><strong style="color:var(--white)">2.3 Dependencia de terceros.</strong> Los servicios de Automa se apoyan en plataformas de terceros, incluyendo: n8n (automatización), Claude API de Anthropic (inteligencia artificial), WhatsApp Business API de Meta, Google Workspace y Railway (infraestructura). Automa no controla la disponibilidad, los cambios de política ni las interrupciones de estas&nbsp;plataformas.</p>
 
-      <h2>3. Modalidades de Contratación y Propiedad Intelectual</h2>
+      <h2 id="s3">3. Modalidades de Contratación y Propiedad&nbsp;Intelectual</h2>
 
-      <h3>3.1 Modalidad A — Implementación sin mantenimiento (pago único)</h3>
-      <p>Cuando el Cliente contrata únicamente la implementación del sistema, sin incluir plan de mantenimiento:</p>
+      <h3>3.1 Modalidad A — Implementación sin mantenimiento (pago&nbsp;único)</h3>
+      <p>Cuando el Cliente contrata únicamente la implementación del sistema, sin incluir plan de&nbsp;mantenimiento:</p>
       <ul>
-        <li>Automa entregará el sistema funcional y probado en el entorno acordado.</li>
-        <li>Una vez recibido el pago total y firmada el acta de entrega, la propiedad de los flujos, configuraciones y desarrollos específicos creados para ese proyecto se transfiere al Cliente.</li>
-        <li>La transferencia incluye: los flujos de n8n exportados, las configuraciones de integración y la documentación técnica entregada.</li>
-        <li>La transferencia NO incluye: metodologías propietarias de Automa, prompts base reutilizables, plantillas genéricas ni conocimiento técnico acumulado.</li>
-        <li>Tras la entrega, el Cliente asume toda responsabilidad por el mantenimiento, las actualizaciones y la continuidad del sistema.</li>
-      </ul>
-
-      <h3>3.2 Modalidad B — Implementación con mantenimiento (pago recurrente)</h3>
-      <p>Cuando el Cliente contrata implementación más un plan de mantenimiento mensual:</p>
-      <ul>
-        <li>Automa retiene en todo momento la titularidad de los flujos, configuraciones, integraciones, prompts y desarrollos creados para el proyecto.</li>
-        <li>El Cliente recibe una licencia de uso no exclusiva, intransferible y revocable para utilizar el sistema mientras el contrato de mantenimiento esté vigente.</li>
-        <li>Esta licencia no autoriza al Cliente a: copiar, modificar, transferir, sublicenciar, replicar ni divulgar los desarrollos a terceros.</li>
-        <li>Al terminar el contrato de mantenimiento, la licencia se extingue automáticamente. Automa desactivará el sistema en un plazo máximo de quince (15) días calendario tras la terminación.</li>
-        <li>Si el Cliente desea adquirir la propiedad de los desarrollos al terminar el contrato, podrá solicitarlo. Automa cotizará el valor de la transferencia, el cual no está incluido en los pagos de mantenimiento previos.</li>
+        <li>Automa entregará el sistema funcional y probado en el entorno&nbsp;acordado.</li>
+        <li>Una vez recibido el pago total y firmada el acta de entrega, la propiedad de los flujos, configuraciones y desarrollos específicos creados para ese proyecto se transfiere al&nbsp;Cliente.</li>
+        <li>La transferencia incluye: los flujos de n8n exportados, las configuraciones de integración y la documentación técnica&nbsp;entregada.</li>
+        <li>La transferencia NO incluye: metodologías propietarias de Automa, prompts base reutilizables, plantillas genéricas ni conocimiento técnico&nbsp;acumulado.</li>
+        <li>Tras la entrega, el Cliente asume toda responsabilidad por el mantenimiento, las actualizaciones y la continuidad del&nbsp;sistema.</li>
       </ul>
 
-      <h3>3.3 Elementos siempre reservados de Automa</h3>
-      <p>Independientemente de la modalidad contratada, Automa retiene siempre la propiedad sobre:</p>
+      <h3>3.2 Modalidad B — Implementación con mantenimiento (pago&nbsp;recurrente)</h3>
+      <p>Cuando el Cliente contrata implementación más un plan de mantenimiento&nbsp;mensual:</p>
       <ul>
-        <li>Su metodología de diseño y construcción de flujos</li>
-        <li>Prompts y estructuras de instrucciones genéricas o reutilizables</li>
-        <li>Plantillas, módulos o componentes preexistentes al proyecto</li>
-        <li>Conocimiento técnico, know-how y procesos internos de trabajo</li>
+        <li>Automa retiene en todo momento la titularidad de los flujos, configuraciones, integraciones, prompts y desarrollos creados para el&nbsp;proyecto.</li>
+        <li>El Cliente recibe una licencia de uso no exclusiva, intransferible y revocable para utilizar el sistema mientras el contrato de mantenimiento esté&nbsp;vigente.</li>
+        <li>Esta licencia no autoriza al Cliente a: copiar, modificar, transferir, sublicenciar, replicar ni divulgar los desarrollos a&nbsp;terceros.</li>
+        <li>Al terminar el contrato de mantenimiento, la licencia se extingue automáticamente. Automa desactivará el sistema en un plazo máximo de quince (15) días calendario tras la&nbsp;terminación.</li>
+        <li>Si el Cliente desea adquirir la propiedad de los desarrollos al terminar el contrato, podrá solicitarlo. Automa cotizará el valor de la transferencia, el cual no está incluido en los pagos de mantenimiento&nbsp;previos.</li>
       </ul>
 
-      <h2>4. Precios, Pagos y Facturación</h2>
-      <p><strong style="color:var(--white)">4.1 Tarifas.</strong> Los valores de cada proyecto o plan de mantenimiento se establecen en la Propuesta Comercial. Automa se reserva el derecho de ajustar sus tarifas con un aviso previo de treinta (30) días calendario para contratos de mantenimiento vigentes.</p>
-      <p><strong style="color:var(--white)">4.2 Condiciones de pago — Implementación.</strong> Salvo pacto en contrario en la propuesta:</p>
+      <h3>3.3 Elementos siempre reservados de&nbsp;Automa</h3>
+      <p>Independientemente de la modalidad contratada, Automa retiene siempre la propiedad&nbsp;sobre:</p>
       <ul>
-        <li>Cincuenta por ciento (50 %) al inicio del proyecto, antes de comenzar el desarrollo.</li>
-        <li>Cincuenta por ciento (50 %) restante contra entrega funcional y probada del sistema.</li>
-      </ul>
-      <p><strong style="color:var(--white)">4.3 Condiciones de pago — Mantenimiento.</strong> El pago mensual se realizará por adelantado dentro de los primeros cinco (5) días hábiles de cada mes. El incumplimiento de pago por más de diez (10) días hábiles faculta a Automa a suspender el servicio sin responsabilidad.</p>
-      <p><strong style="color:var(--white)">4.4 Facturación.</strong> Automa emitirá factura electrónica conforme a la normativa de la DIAN. El Cliente deberá proporcionar los datos de facturación correctos. Los impuestos aplicables (IVA u otros) corren por cuenta del Cliente, salvo que la propuesta comercial los incluya expresamente.</p>
-      <p><strong style="color:var(--white)">4.5 Mora.</strong> Los pagos no realizados en la fecha acordada causarán intereses de mora a la tasa máxima legal permitida en Colombia, calculados desde el día siguiente al vencimiento.</p>
-
-      <h2>5. Obligaciones de las Partes</h2>
-
-      <h3>5.1 Obligaciones de Automa</h3>
-      <ul>
-        <li>Ejecutar los servicios con diligencia profesional y conforme al alcance acordado.</li>
-        <li>Mantener confidencialidad sobre la información del Cliente (véase cláusula 8).</li>
-        <li>Informar oportunamente al Cliente sobre los obstáculos técnicos que afecten los plazos.</li>
-        <li>Tratar los datos personales conforme a la Política de Privacidad vigente y la Ley 1581 de 2012.</li>
-        <li>Implementar medidas de seguridad razonables para proteger los sistemas desarrollados.</li>
+        <li>Su metodología de diseño y construcción de&nbsp;flujos</li>
+        <li>Prompts y estructuras de instrucciones genéricas o&nbsp;reutilizables</li>
+        <li>Plantillas, módulos o componentes preexistentes al&nbsp;proyecto</li>
+        <li>Conocimiento técnico, know-how y procesos internos de&nbsp;trabajo</li>
       </ul>
 
-      <h3>5.2 Obligaciones del Cliente</h3>
+      <h2 id="s4">4. Precios, Pagos y&nbsp;Facturación</h2>
+      <p><strong style="color:var(--white)">4.1 Tarifas.</strong> Los valores de cada proyecto o plan de mantenimiento se establecen en la Propuesta Comercial. Automa se reserva el derecho de ajustar sus tarifas con un aviso previo de treinta (30) días calendario para contratos de mantenimiento&nbsp;vigentes.</p>
+      <p><strong style="color:var(--white)">4.2 Condiciones de pago — Implementación.</strong> Salvo pacto en contrario en la&nbsp;propuesta:</p>
       <ul>
-        <li>Proporcionar oportunamente la información, los accesos y los recursos necesarios para el desarrollo del proyecto.</li>
-        <li>Designar un interlocutor con capacidad de decisión para el proyecto.</li>
-        <li>Revisar y aprobar entregables en los plazos acordados. La falta de respuesta en más de cinco (5) días hábiles se entenderá como aprobación tácita.</li>
-        <li>Garantizar que los datos que comparte con Automa han sido recopilados con las autorizaciones legales correspondientes.</li>
-        <li>No compartir con Automa datos sensibles (salud, financieros de terceros, datos de menores de edad) sin haberlo pactado expresamente y sin contar con las autorizaciones legales para ello.</li>
-        <li>Pagar en las condiciones pactadas.</li>
+        <li>Cincuenta por ciento (50 %) al inicio del proyecto, antes de comenzar el&nbsp;desarrollo.</li>
+        <li>Cincuenta por ciento (50 %) restante contra entrega funcional y probada del&nbsp;sistema.</li>
+      </ul>
+      <p><strong style="color:var(--white)">4.3 Condiciones de pago — Mantenimiento.</strong> El pago mensual se realizará por adelantado dentro de los primeros cinco (5) días hábiles de cada mes. El incumplimiento de pago por más de diez (10) días hábiles faculta a Automa a suspender el servicio sin&nbsp;responsabilidad.</p>
+      <p><strong style="color:var(--white)">4.4 Facturación.</strong> Automa emitirá factura electrónica conforme a la normativa de la DIAN. El Cliente deberá proporcionar los datos de facturación correctos. Los impuestos aplicables (IVA u otros) corren por cuenta del Cliente, salvo que la propuesta comercial los incluya&nbsp;expresamente.</p>
+      <p><strong style="color:var(--white)">4.5 Mora.</strong> Los pagos no realizados en la fecha acordada causarán intereses de mora a la tasa máxima legal permitida en Colombia, calculados desde el día siguiente al&nbsp;vencimiento.</p>
+
+      <h2 id="s5">5. Obligaciones de las&nbsp;Partes</h2>
+
+      <h3>5.1 Obligaciones de&nbsp;Automa</h3>
+      <ul>
+        <li>Ejecutar los servicios con diligencia profesional y conforme al alcance&nbsp;acordado.</li>
+        <li>Mantener confidencialidad sobre la información del Cliente (véase cláusula&nbsp;8).</li>
+        <li>Informar oportunamente al Cliente sobre los obstáculos técnicos que afecten los&nbsp;plazos.</li>
+        <li>Tratar los datos personales conforme a la Política de Privacidad vigente y la Ley 1581 de&nbsp;2012.</li>
+        <li>Implementar medidas de seguridad razonables para proteger los sistemas&nbsp;desarrollados.</li>
       </ul>
 
-      <h2>6. Plazos y Entrega</h2>
-      <p><strong style="color:var(--white)">6.1 Estimaciones.</strong> Los plazos de entrega indicados en las propuestas comerciales son estimaciones basadas en el alcance definido. No constituyen compromisos absolutos salvo que se establezcan expresamente como fechas límite con consecuencias contractuales.</p>
-      <p><strong style="color:var(--white)">6.2 Causas de retraso imputables al Cliente.</strong> Los plazos se suspenden automáticamente cuando el retraso se deba a: demora del Cliente en entregar información o accesos, cambios de alcance solicitados durante el desarrollo, o falta de aprobación oportuna de entregables.</p>
-      <p><strong style="color:var(--white)">6.3 Cambios de alcance.</strong> Cualquier solicitud de funcionalidades o modificaciones no incluidas en el alcance original deberá ser cotizada y aprobada por escrito. Automa no está obligado a ejecutar cambios de alcance sin acuerdo previo sobre costo y plazo adicionales.</p>
-
-      <h2>7. Limitación de Responsabilidad</h2>
-      <p><strong style="color:var(--white)">7.1 Límite general.</strong> La responsabilidad total de Automa frente al Cliente por cualquier concepto derivado de la prestación de servicios no excederá el valor total pagado por el Cliente en los tres (3) meses inmediatamente anteriores al evento que origina la reclamación.</p>
-      <p><strong style="color:var(--white)">7.2 Exclusión por fallas de terceros.</strong> Automa no será responsable por interrupciones, cambios de funcionalidad, suspensiones de cuenta o cualquier falla atribuible a plataformas de terceros, incluyendo, sin limitarse a:</p>
+      <h3>5.2 Obligaciones del&nbsp;Cliente</h3>
       <ul>
-        <li>Caídas o cambios en la API de WhatsApp Business de Meta</li>
-        <li>Cambios en los modelos o en las políticas de uso de Claude API (Anthropic)</li>
-        <li>Interrupciones en la infraestructura de Railway o Google</li>
-        <li>Cambios en las políticas de Meta Ads o Google Ads que afecten campañas automatizadas</li>
-        <li>Suspensión de cuentas del Cliente en cualquiera de estas plataformas por incumplimiento de sus propias políticas</li>
+        <li>Proporcionar oportunamente la información, los accesos y los recursos necesarios para el desarrollo del&nbsp;proyecto.</li>
+        <li>Designar un interlocutor con capacidad de decisión para el&nbsp;proyecto.</li>
+        <li>Revisar y aprobar entregables en los plazos acordados. La falta de respuesta en más de cinco (5) días hábiles se entenderá como aprobación&nbsp;tácita.</li>
+        <li>Garantizar que los datos que comparte con Automa han sido recopilados con las autorizaciones legales&nbsp;correspondientes.</li>
+        <li>No compartir con Automa datos sensibles (salud, financieros de terceros, datos de menores de edad) sin haberlo pactado expresamente y sin contar con las autorizaciones legales para&nbsp;ello.</li>
+        <li>Pagar en las condiciones&nbsp;pactadas.</li>
       </ul>
-      <p><strong style="color:var(--white)">7.3 Exclusión de daños indirectos.</strong> En ningún caso Automa será responsable por lucro cesante, pérdida de oportunidad de negocio, daño a la reputación, pérdida de datos del Cliente ni cualquier daño indirecto o consecuencial, aunque Automa hubiera sido advertido de la posibilidad de dichos daños.</p>
-      <p><strong style="color:var(--white)">7.4 Uso inadecuado del sistema.</strong> Automa no responde por los resultados obtenidos cuando el Cliente o sus usuarios utilicen el sistema de forma distinta a la prevista, realicen modificaciones no autorizadas, o cuando el sistema opere sobre datos incorrectos o incompletos proporcionados por el Cliente.</p>
-      <p><strong style="color:var(--white)">7.5 Resultados de negocio.</strong> Automa no garantiza resultados comerciales específicos derivados del uso de los sistemas implementados (número de leads, ventas, conversiones u otros indicadores de negocio). Los sistemas son herramientas de automatización; su efectividad depende de factores ajenos al control de Automa.</p>
 
-      <h2>8. Confidencialidad</h2>
-      <p><strong style="color:var(--white)">8.1 Información confidencial.</strong> Cada parte se compromete a mantener en estricta confidencialidad toda la información que reciba de la otra en el marco de la relación contractual, incluyendo: información técnica, comercial, financiera, de clientes, estrategias de negocio y cualquier información que por su naturaleza deba entenderse como confidencial.</p>
-      <p><strong style="color:var(--white)">8.2 Excepciones.</strong> La obligación de confidencialidad no aplica a información que: (i) sea de dominio público sin culpa de quien la recibió, (ii) deba revelarse por mandato legal o de autoridad competente, o (iii) haya sido conocida previamente por quien la recibe de fuente legítima e independiente.</p>
-      <p><strong style="color:var(--white)">8.3 Vigencia.</strong> La obligación de confidencialidad se extiende durante la vigencia del contrato y por dos (2) años adicionales tras su terminación.</p>
-      <p><strong style="color:var(--white)">8.4 Casos de uso y portafolio.</strong> Automa podrá mencionar al Cliente como referencia comercial y describir de forma general el tipo de proyecto desarrollado (sector, tipo de automatización, resultado aproximado), sin revelar información confidencial ni datos específicos del negocio, salvo autorización expresa por escrito del Cliente. El Cliente podrá revocar esta autorización en cualquier momento.</p>
+      <h2 id="s6">6. Plazos y&nbsp;Entrega</h2>
+      <p><strong style="color:var(--white)">6.1 Estimaciones.</strong> Los plazos de entrega indicados en las propuestas comerciales son estimaciones basadas en el alcance definido. No constituyen compromisos absolutos salvo que se establezcan expresamente como fechas límite con consecuencias&nbsp;contractuales.</p>
+      <p><strong style="color:var(--white)">6.2 Causas de retraso imputables al Cliente.</strong> Los plazos se suspenden automáticamente cuando el retraso se deba a: demora del Cliente en entregar información o accesos, cambios de alcance solicitados durante el desarrollo, o falta de aprobación oportuna de&nbsp;entregables.</p>
+      <p><strong style="color:var(--white)">6.3 Cambios de alcance.</strong> Cualquier solicitud de funcionalidades o modificaciones no incluidas en el alcance original deberá ser cotizada y aprobada por escrito. Automa no está obligado a ejecutar cambios de alcance sin acuerdo previo sobre costo y plazo&nbsp;adicionales.</p>
 
-      <h2>9. Terminación del Contrato</h2>
-      <p><strong style="color:var(--white)">9.1 Terminación por mutuo acuerdo.</strong> Las partes podrán terminar el contrato en cualquier momento mediante acuerdo escrito.</p>
-      <p><strong style="color:var(--white)">9.2 Terminación por incumplimiento.</strong> Cualquier parte podrá terminar el contrato si la otra incumple obligaciones esenciales y no subsana el incumplimiento dentro de los diez (10) días hábiles siguientes a la notificación escrita del mismo.</p>
-      <p><strong style="color:var(--white)">9.3 Terminación unilateral del Cliente — Contratos de mantenimiento.</strong> El Cliente podrá terminar un contrato de mantenimiento con un preaviso mínimo de treinta (30) días calendario. Los pagos realizados no son reembolsables. Si la terminación ocurre antes de completar la implementación inicial incluida en el plan, el Cliente deberá pagar el proporcional del valor de implementación no cubierto.</p>
-      <p><strong style="color:var(--white)">9.4 Terminación por Automa.</strong> Automa podrá terminar el contrato de forma inmediata y sin responsabilidad si el Cliente: (i) incumple el pago por más de veinte (20) días hábiles, (ii) utiliza los sistemas para actividades ilegales, (iii) viola derechos de terceros a través de los sistemas implementados, o (iv) incumple las condiciones de uso de las plataformas de terceros integradas.</p>
-      <p><strong style="color:var(--white)">9.5 Efectos de la terminación.</strong> Ante cualquier modalidad de terminación: (i) las obligaciones de pago causadas son exigibles de forma inmediata; (ii) en contratos bajo Modalidad B, la licencia de uso se extingue y Automa desactivará el sistema dentro de los quince (15) días calendario siguientes; (iii) cada parte devolverá o destruirá la información confidencial de la otra parte a solicitud de esta.</p>
-
-      <h2>10. Uso Aceptable</h2>
-      <p><strong style="color:var(--white)">10.1 Prohibiciones.</strong> El Cliente no podrá usar los sistemas desarrollados por Automa para:</p>
+      <h2 id="s7">7. Limitación de&nbsp;Responsabilidad</h2>
+      <p><strong style="color:var(--white)">7.1 Límite general.</strong> La responsabilidad total de Automa frente al Cliente por cualquier concepto derivado de la prestación de servicios no excederá el valor total pagado por el Cliente en los tres (3) meses inmediatamente anteriores al evento que origina la&nbsp;reclamación.</p>
+      <p><strong style="color:var(--white)">7.2 Exclusión por fallas de terceros.</strong> Automa no será responsable por interrupciones, cambios de funcionalidad, suspensiones de cuenta o cualquier falla atribuible a plataformas de terceros, incluyendo, sin limitarse&nbsp;a:</p>
       <ul>
-        <li>Enviar mensajes no solicitados (spam) en violación de las políticas de WhatsApp Business o de la normativa aplicable</li>
-        <li>Recopilar o tratar datos personales sin las autorizaciones legales requeridas</li>
-        <li>Realizar actividades ilegales, fraudulentas o que infrinjan derechos de terceros</li>
-        <li>Automatizar prácticas de engaño al consumidor</li>
-        <li>Cualquier actividad que viole las políticas de uso de las plataformas integradas (Meta, Google, Anthropic)</li>
+        <li>Caídas o cambios en la API de WhatsApp Business de&nbsp;Meta</li>
+        <li>Cambios en los modelos o en las políticas de uso de Claude API&nbsp;(Anthropic)</li>
+        <li>Interrupciones en la infraestructura de Railway o&nbsp;Google</li>
+        <li>Cambios en las políticas de Meta Ads o Google Ads que afecten campañas&nbsp;automatizadas</li>
+        <li>Suspensión de cuentas del Cliente en cualquiera de estas plataformas por incumplimiento de sus propias&nbsp;políticas</li>
       </ul>
-      <p><strong style="color:var(--white)">10.2 Responsabilidad del Cliente por el uso.</strong> El Cliente es el único responsable del contenido que circula a través de los sistemas implementados y del cumplimiento de las normas aplicables a su sector (incluyendo normativa sectorial de salud, financiera o educativa, según corresponda).</p>
+      <p><strong style="color:var(--white)">7.3 Exclusión de daños indirectos.</strong> En ningún caso Automa será responsable por lucro cesante, pérdida de oportunidad de negocio, daño a la reputación, pérdida de datos del Cliente ni cualquier daño indirecto o consecuencial, aunque Automa hubiera sido advertido de la posibilidad de dichos&nbsp;daños.</p>
+      <p><strong style="color:var(--white)">7.4 Uso inadecuado del sistema.</strong> Automa no responde por los resultados obtenidos cuando el Cliente o sus usuarios utilicen el sistema de forma distinta a la prevista, realicen modificaciones no autorizadas, o cuando el sistema opere sobre datos incorrectos o incompletos proporcionados por el&nbsp;Cliente.</p>
+      <p><strong style="color:var(--white)">7.5 Resultados de negocio.</strong> Automa no garantiza resultados comerciales específicos derivados del uso de los sistemas implementados (número de leads, ventas, conversiones u otros indicadores de negocio). Los sistemas son herramientas de automatización; su efectividad depende de factores ajenos al control de&nbsp;Automa.</p>
 
-      <h2>11. Protección de Datos Personales</h2>
-      <p><strong style="color:var(--white)">11.1 Roles.</strong> En el tratamiento de datos personales de los usuarios finales del Cliente, este actúa como responsable del Tratamiento y Automa como Encargado, en los términos de la Ley 1581 de 2012.</p>
-      <p><strong style="color:var(--white)">11.2 Instrucciones del responsable.</strong> Automa tratará los datos de los usuarios finales del Cliente únicamente conforme a las instrucciones documentadas de este, y no los utilizará para fines propios.</p>
-      <p><strong style="color:var(--white)">11.3 Contrato de encargo.</strong> Para proyectos que involucren tratamiento de datos personales de terceros, las partes suscribirán un Contrato de Encargo de Tratamiento como documento complementario a estos T&amp;C. La ausencia de dicho contrato no exime al Cliente de su responsabilidad como responsable del Tratamiento.</p>
-      <p><strong style="color:var(--white)">11.4 Política de privacidad.</strong> El tratamiento de datos se rige también por la <a href="/privacidad" style="color:var(--accent-light);text-decoration:underline;text-underline-offset:3px;">Política de Privacidad y Tratamiento de Datos Personales de Automa</a>, disponible en su sitio web, cuyo contenido forma parte integral de estos T&amp;C.</p>
-      <p><strong style="color:var(--white)">11.5 Garantía del Cliente.</strong> El Cliente garantiza que los datos personales que comparte con Automa para el desarrollo y la operación de los sistemas han sido recopilados con el consentimiento válido de sus titulares y con base legal suficiente conforme a la normativa aplicable.</p>
+      <h2 id="s8">8. Confidencialidad</h2>
+      <p><strong style="color:var(--white)">8.1 Información confidencial.</strong> Cada parte se compromete a mantener en estricta confidencialidad toda la información que reciba de la otra en el marco de la relación contractual, incluyendo: información técnica, comercial, financiera, de clientes, estrategias de negocio y cualquier información que por su naturaleza deba entenderse como&nbsp;confidencial.</p>
+      <p><strong style="color:var(--white)">8.2 Excepciones.</strong> La obligación de confidencialidad no aplica a información que: (i) sea de dominio público sin culpa de quien la recibió, (ii) deba revelarse por mandato legal o de autoridad competente, o (iii) haya sido conocida previamente por quien la recibe de fuente legítima e&nbsp;independiente.</p>
+      <p><strong style="color:var(--white)">8.3 Vigencia.</strong> La obligación de confidencialidad se extiende durante la vigencia del contrato y por dos (2) años adicionales tras su&nbsp;terminación.</p>
+      <p><strong style="color:var(--white)">8.4 Casos de uso y portafolio.</strong> Automa podrá mencionar al Cliente como referencia comercial y describir de forma general el tipo de proyecto desarrollado (sector, tipo de automatización, resultado aproximado), sin revelar información confidencial ni datos específicos del negocio, salvo autorización expresa por escrito del Cliente. El Cliente podrá revocar esta autorización en cualquier&nbsp;momento.</p>
 
-      <h2>12. Niveles de Servicio (SLA) — Contratos con Mantenimiento</h2>
+      <h2 id="s9">9. Terminación del&nbsp;Contrato</h2>
+      <p><strong style="color:var(--white)">9.1 Terminación por mutuo acuerdo.</strong> Las partes podrán terminar el contrato en cualquier momento mediante acuerdo&nbsp;escrito.</p>
+      <p><strong style="color:var(--white)">9.2 Terminación por incumplimiento.</strong> Cualquier parte podrá terminar el contrato si la otra incumple obligaciones esenciales y no subsana el incumplimiento dentro de los diez (10) días hábiles siguientes a la notificación escrita del&nbsp;mismo.</p>
+      <p><strong style="color:var(--white)">9.3 Terminación unilateral del Cliente — Contratos de mantenimiento.</strong> El Cliente podrá terminar un contrato de mantenimiento con un preaviso mínimo de treinta (30) días calendario. Los pagos realizados no son reembolsables. Si la terminación ocurre antes de completar la implementación inicial incluida en el plan, el Cliente deberá pagar el proporcional del valor de implementación no&nbsp;cubierto.</p>
+      <p><strong style="color:var(--white)">9.4 Terminación por Automa.</strong> Automa podrá terminar el contrato de forma inmediata y sin responsabilidad si el Cliente: (i) incumple el pago por más de veinte (20) días hábiles, (ii) utiliza los sistemas para actividades ilegales, (iii) viola derechos de terceros a través de los sistemas implementados, o (iv) incumple las condiciones de uso de las plataformas de terceros&nbsp;integradas.</p>
+      <p><strong style="color:var(--white)">9.5 Efectos de la terminación.</strong> Ante cualquier modalidad de terminación: (i) las obligaciones de pago causadas son exigibles de forma inmediata; (ii) en contratos bajo Modalidad B, la licencia de uso se extingue y Automa desactivará el sistema dentro de los quince (15) días calendario siguientes; (iii) cada parte devolverá o destruirá la información confidencial de la otra parte a solicitud de&nbsp;esta.</p>
+
+      <h2 id="s10">10. Uso&nbsp;Aceptable</h2>
+      <p><strong style="color:var(--white)">10.1 Prohibiciones.</strong> El Cliente no podrá usar los sistemas desarrollados por Automa&nbsp;para:</p>
+      <ul>
+        <li>Enviar mensajes no solicitados (spam) en violación de las políticas de WhatsApp Business o de la normativa&nbsp;aplicable</li>
+        <li>Recopilar o tratar datos personales sin las autorizaciones legales&nbsp;requeridas</li>
+        <li>Realizar actividades ilegales, fraudulentas o que infrinjan derechos de&nbsp;terceros</li>
+        <li>Automatizar prácticas de engaño al&nbsp;consumidor</li>
+        <li>Cualquier actividad que viole las políticas de uso de las plataformas integradas (Meta, Google,&nbsp;Anthropic)</li>
+      </ul>
+      <p><strong style="color:var(--white)">10.2 Responsabilidad del Cliente por el uso.</strong> El Cliente es el único responsable del contenido que circula a través de los sistemas implementados y del cumplimiento de las normas aplicables a su sector (incluyendo normativa sectorial de salud, financiera o educativa, según&nbsp;corresponda).</p>
+
+      <h2 id="s11">11. Protección de Datos&nbsp;Personales</h2>
+      <p><strong style="color:var(--white)">11.1 Roles.</strong> En el tratamiento de datos personales de los usuarios finales del Cliente, este actúa como responsable del Tratamiento y Automa como Encargado, en los términos de la Ley 1581 de&nbsp;2012.</p>
+      <p><strong style="color:var(--white)">11.2 Instrucciones del responsable.</strong> Automa tratará los datos de los usuarios finales del Cliente únicamente conforme a las instrucciones documentadas de este, y no los utilizará para fines&nbsp;propios.</p>
+      <p><strong style="color:var(--white)">11.3 Contrato de encargo.</strong> Para proyectos que involucren tratamiento de datos personales de terceros, las partes suscribirán un Contrato de Encargo de Tratamiento como documento complementario a estos T&amp;C. La ausencia de dicho contrato no exime al Cliente de su responsabilidad como responsable del&nbsp;Tratamiento.</p>
+      <p><strong style="color:var(--white)">11.4 Política de privacidad.</strong> El tratamiento de datos se rige también por la <a href="/privacidad" style="color:var(--accent-light);text-decoration:underline;text-underline-offset:3px;">Política de Privacidad y Tratamiento de Datos Personales de Automa</a>, disponible en su sitio web, cuyo contenido forma parte integral de estos&nbsp;T&amp;C.</p>
+      <p><strong style="color:var(--white)">11.5 Garantía del Cliente.</strong> El Cliente garantiza que los datos personales que comparte con Automa para el desarrollo y la operación de los sistemas han sido recopilados con el consentimiento válido de sus titulares y con base legal suficiente conforme a la normativa&nbsp;aplicable.</p>
+
+      <h2 id="s12">12. Niveles de Servicio (SLA) — Contratos con&nbsp;Mantenimiento</h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Tipo de incidente</th>
               <th>Tiempo de respuesta</th>
-              <th>Tiempo de resolución</th>
+              <th>Objetivo de resolución</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Falla crítica (sistema caído)</td>
-              <td>4 horas hábiles</td>
-              <td>24 horas hábiles</td>
+              <td>Falla crítica (sistema&nbsp;caído)</td>
+              <td>4 horas&nbsp;hábiles</td>
+              <td>24 horas&nbsp;hábiles</td>
             </tr>
             <tr>
-              <td>Falla funcional (módulo no opera)</td>
-              <td>8 horas hábiles</td>
-              <td>48 horas hábiles</td>
+              <td>Falla funcional (módulo no&nbsp;opera)</td>
+              <td>8 horas&nbsp;hábiles</td>
+              <td>48 horas&nbsp;hábiles</td>
             </tr>
             <tr>
-              <td>Consulta o ajuste menor</td>
-              <td>1 día hábil</td>
-              <td>5 días hábiles</td>
+              <td>Consulta o ajuste&nbsp;menor</td>
+              <td>1 día&nbsp;hábil</td>
+              <td>5 días&nbsp;hábiles</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p>Los tiempos anteriores aplican en días y horas hábiles (lunes a viernes, 8:00 a.m. – 6:00 p.m., hora Colombia). Las fallas atribuibles a plataformas de terceros (Meta, Anthropic, Google, Railway) no se computan dentro de estos SLA.</p>
+      <p>Los tiempos anteriores aplican en días y horas hábiles (lunes a viernes, 8:00 a.m. – 6:00 p.m., hora Colombia). Las fallas atribuibles a plataformas de terceros (Meta, Anthropic, Google, Railway) no se computan dentro de estos&nbsp;SLA.</p>
+      <p>Los tiempos de respuesta son compromisos de servicio. Los tiempos de resolución son objetivos: si una falla requiere más tiempo, Automa informará al Cliente el avance y la fecha estimada de solución. La propuesta comercial puede establecer niveles de servicio distintos, en cuyo caso&nbsp;prevalecen.</p>
 
-      <h2>13. Ley Aplicable y Resolución de Conflictos</h2>
-      <p><strong style="color:var(--white)">13.1 Ley aplicable.</strong> Estos T&amp;C se rigen por las leyes de la República de Colombia, incluyendo el Código Civil, el Código de Comercio, la Ley 527 de 1999 y la Ley 1581 de 2012.</p>
-      <p><strong style="color:var(--white)">13.2 Resolución directa.</strong> Ante cualquier controversia derivada de estos T&amp;C, las partes se comprometen a intentar una solución amigable dentro de los quince (15) días hábiles siguientes a la notificación del conflicto.</p>
-      <p><strong style="color:var(--white)">13.3 Jurisdicción.</strong> Si no se logra acuerdo en el plazo anterior, las partes se someten a la jurisdicción de los jueces y tribunales de la ciudad de Bogotá, Colombia, renunciando a cualquier otro fuero que pudiera corresponderles.</p>
-      <p><strong style="color:var(--white)">13.4 Clientes en el exterior.</strong> Para Clientes ubicados en países distintos a Colombia, las partes podrán pactar en la propuesta comercial el uso de arbitraje internacional conforme al Reglamento de la Cámara de Comercio de Bogotá, como mecanismo alternativo de resolución de conflictos.</p>
+      <h2 id="s13">13. Ley Aplicable y Resolución de&nbsp;Conflictos</h2>
+      <p><strong style="color:var(--white)">13.1 Ley aplicable.</strong> Estos T&amp;C se rigen por las leyes de la República de Colombia, incluyendo el Código Civil, el Código de Comercio, la Ley 527 de 1999 y la Ley 1581 de&nbsp;2012.</p>
+      <p><strong style="color:var(--white)">13.2 Resolución directa.</strong> Ante cualquier controversia derivada de estos T&amp;C, las partes se comprometen a intentar una solución amigable dentro de los quince (15) días hábiles siguientes a la notificación del&nbsp;conflicto.</p>
+      <p><strong style="color:var(--white)">13.3 Jurisdicción.</strong> Si no se logra acuerdo en el plazo anterior, las partes se someten a la jurisdicción de los jueces y tribunales de la ciudad de Bogotá, Colombia, renunciando a cualquier otro fuero que pudiera&nbsp;corresponderles.</p>
+      <p><strong style="color:var(--white)">13.4 Clientes en el exterior.</strong> Para Clientes ubicados en países distintos a Colombia, las partes podrán pactar en la propuesta comercial el uso de arbitraje internacional conforme al Reglamento de la Cámara de Comercio de Bogotá, como mecanismo alternativo de resolución de&nbsp;conflictos.</p>
 
-      <h2>14. Modificaciones a estos T&amp;C</h2>
-      <p>Automa podrá modificar estos T&amp;C con un preaviso de treinta (30) días calendario publicado en su sitio web y notificado por correo electrónico a los Clientes con contratos activos. Las modificaciones no aplicarán retroactivamente a contratos en ejecución, salvo que sean requeridas por cambios normativos. El uso continuado de los servicios tras el vencimiento del preaviso implica aceptación de los cambios.</p>
+      <h2 id="s14">14. Modificaciones a estos&nbsp;T&amp;C</h2>
+      <p>Automa podrá modificar estos T&amp;C con un preaviso de treinta (30) días calendario publicado en su sitio web y notificado por correo electrónico a los Clientes con contratos activos. Las modificaciones no aplicarán retroactivamente a contratos en ejecución, salvo que sean requeridas por cambios normativos. El uso continuado de los servicios tras el vencimiento del preaviso implica aceptación de los&nbsp;cambios.</p>
 
-      <h2>15. Disposiciones Generales</h2>
-      <p><strong style="color:var(--white)">15.1 Integralidad.</strong> Estos T&amp;C, junto con la Propuesta Comercial y la Política de Privacidad de Automa, constituyen el acuerdo completo entre las partes y reemplazan cualquier comunicación o acuerdo previo sobre el mismo objeto.</p>
-      <p><strong style="color:var(--white)">15.2 Independencia de cláusulas.</strong> Si alguna cláusula de estos T&amp;C es declarada nula o inaplicable por una autoridad competente, las demás cláusulas mantendrán su plena vigencia.</p>
-      <p><strong style="color:var(--white)">15.3 No renuncia.</strong> La omisión de Automa en exigir el cumplimiento de alguna cláusula no implica renuncia a exigirla en el futuro.</p>
-      <p><strong style="color:var(--white)">15.4 Notificaciones.</strong> Las notificaciones entre las partes se realizarán por escrito al correo electrónico indicado en la Propuesta Comercial o, para el caso de Automa, al correo flowautomainfo@gmail.com.</p>
-      <p><strong style="color:var(--white)">15.5 Vigencia.</strong> Estos T&amp;C rigen a partir de su publicación en el sitio web de Automa y se aplican a todos los contratos suscritos desde esa fecha.</p>
+      <h2 id="s15">15. Disposiciones&nbsp;Generales</h2>
+      <p><strong style="color:var(--white)">15.1 Integralidad.</strong> Estos T&amp;C, junto con la Propuesta Comercial y la Política de Privacidad de Automa, constituyen el acuerdo completo entre las partes y reemplazan cualquier comunicación o acuerdo previo sobre el mismo&nbsp;objeto.</p>
+      <p><strong style="color:var(--white)">15.2 Independencia de cláusulas.</strong> Si alguna cláusula de estos T&amp;C es declarada nula o inaplicable por una autoridad competente, las demás cláusulas mantendrán su plena&nbsp;vigencia.</p>
+      <p><strong style="color:var(--white)">15.3 No renuncia.</strong> La omisión de Automa en exigir el cumplimiento de alguna cláusula no implica renuncia a exigirla en el&nbsp;futuro.</p>
+      <p><strong style="color:var(--white)">15.4 Notificaciones.</strong> Las notificaciones entre las partes se realizarán por escrito al correo electrónico indicado en la Propuesta Comercial o, para el caso de Automa, al correo&nbsp;flowautomainfo@gmail.com.</p>
+      <p><strong style="color:var(--white)">15.5 Vigencia.</strong> Estos T&amp;C rigen a partir de su publicación en el sitio web de Automa y se aplican a todos los contratos suscritos desde esa&nbsp;fecha.</p>
 
+    </div>
     </div>
   </div>
   </main>
@@ -488,7 +557,6 @@
         <div class="footer-brand">
           <p class="wordmark"><svg class="logo" viewBox="0 0 169.23 37.44" width="135.6" height="30" role="img" aria-label="Automa"><use href="#logo-automa"/></svg></p>
           <p class="small">Automatización con inteligencia artificial para negocios reales. Bogotá, Colombia.</p>
-          <a class="footer-wa js-wa" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
         </div>
         <nav class="footer-nav" aria-label="Navegación del pie de página">
           <p class="footer-h">Navegación</p>

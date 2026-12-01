@@ -3,54 +3,102 @@
 // Contact email: one constant, used by the footer, Contacto, Nosotros, JSON-LD and the legal pages.
 const EMAIL = 'flowautomainfo@gmail.com';
 
-module.exports = ({ waBtn, link, arrow, ext, contactBand, faqBlock, closing }) => {
+module.exports = ({ waBtn, link, arrow, ext, contactBand, faqBlock, nextStep }) => {
   const chk = '<svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>';
   const tile = id => `<span class="tile" aria-hidden="true"><svg><use href="#${id}"/></svg></span>`;
+  // Steps as white cards joined by the flow motif: a thin path behind the cards; in view, an emerald
+  // dot travels from the first to the last step once and each card lights up as it is reached (site.js).
+  const flowSteps = (steps, name) => `        <div class="steps-wrap" data-motion="${name}" data-motion-kind="once" data-motion-state="ready">
+          <svg class="steps-flow" aria-hidden="true" focusable="false"></svg>
+          <ol class="flow-steps flow-steps--${steps.length}">
+${steps.map(([icon, title, body], i) => `            <li class="fstep"><div class="fstep-top">${tile(icon)}<p class="eyebrow">Paso ${i + 1}</p></div><h3>${title}</h3><p class="body">${body}</p></li>`).join('\n')}
+          </ol>
+        </div>`;
 
   /* ======================= shared section bodies ======================= */
 
-  const FAMILIES = [
-    ['Atender', 'Que nadie quede sin respuesta.', [
-      ['Atención y ventas por WhatsApp', 'Responde preguntas, toma pedidos y agenda citas. A las once de la noche igual que a las diez de la mañana.'],
-      ['Agendamiento y recordatorios', 'Confirmaciones y recordatorios que salen solos. Menos citas perdidas y sin llamar a cada cliente.']
-    ]],
-    ['Organizar', 'Todo en un solo lugar.', [
-      ['Plataformas de gestión a la medida', 'La información de tu negocio en un solo lugar, al día y sin archivos sueltos.'],
-      ['Reportes automáticos', 'Los números que importan llegan a tu celular cada mañana, listos para decidir.']
-    ]],
-    ['Crecer', 'Más clientes, ninguno perdido.', [
-      ['Seguimiento automático de clientes', 'Contacta a quien quedó sin respuesta en el momento correcto y registra cada interacción.'],
-      ['Campañas y automatización', 'Pauta en Meta y Google para atraer clientes, y un sistema que los califica y les hace seguimiento.']
-    ]]
+  /* ---------------- Soluciones: the customer journey ---------------- */
+  // Each stage: label, serif title (accent part), narrative, services ([name, href|null]), panel mockup key.
+  const JOURNEY = [
+    ['1 · Te encuentra', 'Alguien busca', 'lo que vendes.',
+      'Tu anuncio aparece en Meta o Google frente a quien puede comprarte. Cuando alguien muestra interés, el sistema lo registra y te dice a quién atender primero.',
+      [['Campañas y automatización', null]], 'leads'],
+    ['2 · Te escribe', 'Pregunta y', 'recibe respuesta.',
+      'Pregunta por precios, horarios o disponibilidad y le responden enseguida, también de noche o en fin de semana. Si la conversación necesita criterio, pasa a ti o a tu equipo.',
+      [['Atención y ventas por WhatsApp', '/casos#case1']], 'chat'],
+    ['3 · Agenda o compra', 'Reserva o compra', 'sin vueltas.',
+      'La cita queda en tu agenda o el pedido llega a tu equipo. Antes de la fecha, el cliente recibe la confirmación y un recordatorio, sin que nadie tenga que llamar.',
+      [['Agendamiento y recordatorios', null]], 'agenda'],
+    ['4 · Vuelve', 'Nadie se queda', 'en el olvido.',
+      'Si alguien preguntó y no compró, o hace tiempo no vuelve, el sistema le escribe en el momento indicado. Cada conversación queda registrada.',
+      [['Seguimiento automático de clientes', null]], 'follow'],
+    ['5 · Detrás, tu operación en orden', 'Tú ves todo', 'en un solo lugar.',
+      'Pedidos, clientes y números quedan en una plataforma hecha a tu medida. Cada mañana te llega un resumen con lo que importa para decidir.',
+      [['Plataformas de gestión a la medida', '/casos#case2'], ['Reportes automáticos', '/casos#case4']], 'fund']
   ];
 
+  // Small illustrative mockups for the journey panel (dark, like the case mockups; no numbers).
+  const miniRows = rows => rows.map(([a, b, ok]) => `            <div class="mini-row"><span class="mini-dot"></span><span class="skel" style="width:${a}px"></span><span class="mini-src">${b}</span><span class="${ok ? 'ok-pill' : 'mini-pill'}">${ok || 'Por revisar'}</span></div>`).join('\n');
+  const MINI = {
+    leads: () => `<div class="dash mini-mock">
+            <div class="dash-top"><span class="dash-name">Interesados de la campaña</span><span class="mini-src">Meta · Google</span></div>
+${miniRows([[96, 'Meta', 'Calificado'], [72, 'Google', 'Calificado'], [84, 'Meta', ''], [64, 'Google', 'Calificado'], [90, 'Meta', '']])}
+          </div>`,
+    agenda: () => `<div class="dash mini-mock">
+            <div class="dash-top"><span class="dash-name">Agenda de mañana</span><span class="mini-src">Confirmaciones</span></div>
+${miniRows([[88, 'Cita', 'Confirmada'], [70, 'Cita', 'Recordatorio enviado'], [96, 'Pedido', 'Confirmada'], [62, 'Cita', 'Recordatorio enviado']])}
+          </div>`,
+    follow: () => `<div class="dash mini-mock">
+            <div class="dash-top"><span class="dash-name">Seguimiento</span><span class="mini-src">Automático</span></div>
+${miniRows([[90, 'Sin respuesta', 'Mensaje enviado'], [72, 'Cliente inactivo', 'Mensaje enviado'], [84, 'Sin respuesta', 'Respondió'], [66, 'Cliente inactivo', 'Mensaje enviado']])}
+          </div>`,
+    chat: () => MOCK_WA.replace(/\s*<span class="typing"[^]*?<\/span>/, ''),
+    fund: () => MOCK_FUND
+  };
+
   const SERVICIOS = (n, h) => `    <!-- ============================================================
-         SERVICIOS
+         SOLUCIONES — the customer journey (line draws as you scroll)
     ============================================================ -->
     <section id="servicios" class="page-top">
       <div class="container">
         <div class="page-head reveal">
           <p class="eyebrow">Qué construimos</p>
-          <${h} class="h-section">Sistemas hechos sobre <em class="accent wraps">tu forma de trabajar.</em></${h}>
-          <p class="lead">Cada negocio pierde tiempo en un lugar distinto. Empezamos por encontrar el tuyo.</p>
-          ${link('/asesoria', '¿No sabes cuál necesitas? Conoce la asesoría')}
+          <${h} class="h-section">Sistemas que acompañan a tu cliente. <em class="accent wraps line">De principio a fin.</em></${h}>
+          <p class="lead">Cada negocio pierde tiempo en un lugar distinto. Así se ve el recorrido de tu cliente cuando el sistema hace la parte repetitiva.</p>
+          ${link('/asesoria', '¿No sabes cuál necesitas? Conoce la&nbsp;asesoría')}
         </div>
 
-        <!-- Three families, editorial two-column rows, no icons. -->
-        <div class="families">
-${FAMILIES.map(([label, title, items]) => `          <div class="family reveal">
-            <div class="family-head"><p class="eyebrow">${label}</p><h2 class="family-title">${title}</h2></div>
-            <div class="family-list">
-${items.map(([t, b]) => `              <div class="svc-row"><h3>${t}</h3><p class="body">${b}</p></div>`).join('\n')}
-            </div>
-          </div>`).join('\n')}
-          <div class="family family-foot reveal">
-            <div class="family-head"><p class="eyebrow">Ya operando en</p></div>
-            <div class="family-list">
-              <p class="body">Restaurantes, fondos de inversión inmobiliaria y distribución de repuestos diésel. Podemos construir sistemas para salud y bienestar, ecommerce, servicios profesionales, inmobiliarias, concesionarios y educación.</p>
-              ${link('/casos', 'Ver los proyectos')}
+        <div class="journey" id="recorrido">
+          <div class="journey-steps">
+            <span class="journey-track" aria-hidden="true"><i></i></span>
+            <ol class="stages">
+${JOURNEY.map(([label, t1, t2, body, svcs], i) => `              <li class="stage" id="etapa-${i + 1}" data-stage="${i}">
+                <span class="stage-node" aria-hidden="true"></span>
+                <p class="eyebrow">${label}</p>
+                <h2 class="stage-title">${t1} <em class="accent">${t2}</em></h2>
+                <p class="body">${body}</p>
+                <ul class="stage-svc">
+${svcs.map(([name, href]) => href ? `                  <li><a href="${href}">${name}${arrow}</a></li>` : `                  <li><span>${name}</span></li>`).join('\n')}
+                </ul>
+              </li>`).join('\n')}
+            </ol>
+          </div>
+          <!-- Desktop only: sticky panel with the mockup of the stage in view. -->
+          <div class="journey-panel" aria-hidden="true">
+            <div class="jp-sticky">
+              <div class="jp-frame">
+${JOURNEY.map((s, i) => `                <div class="jp-item jp-${s[5]}${i ? '' : ' is-on'}" data-stage="${i}" data-motion="etapa-${i + 1}" data-motion-group="recorrido" data-motion-kind="once" data-motion-state="ready">
+          ${MINI[s[5]]()}
+                </div>`).join('\n')}
+              </div>
+              <p class="caption">Ejemplo ilustrativo</p>
             </div>
           </div>
+        </div>
+
+        <div class="sol-strip reveal">
+          <p class="small">Ya operando en restaurantes, fondos de inversión inmobiliaria y distribución de repuestos diésel.</p>
+          ${link('/casos', 'Ver los proyectos')}
         </div>
       </div>
     </section>
@@ -58,15 +106,15 @@ ${items.map(([t, b]) => `              <div class="svc-row"><h3>${t}</h3><p clas
 
   const STEPS4 = [
     ['i-step1', '01', 'Conversación', 'Nos cuentas qué te consume el día. Sin formularios largos ni propuestas antes de entender el problema.'],
-    ['i-step2', '02', 'Propuesta clara', 'Qué vamos a automatizar, cómo funciona, cuánto cuesta y cómo se divide por etapas. En español, sin tecnicismos.'],
+    ['i-step2', '02', 'Propuesta clara', 'Qué vamos a automatizar, cómo funciona, cuánto cuesta y cómo se divide por etapas. En español, sin&nbsp;tecnicismos.'],
     ['i-step3', '03', 'Construcción', 'Lo probamos con datos reales de tu negocio. Lo ves funcionando antes del pago final.'],
-    ['i-step4', '04', 'Entrega y soporte', 'Queda entregado, funcionando y monitoreado. Si tu negocio cambia, lo ajustamos.']
+    ['i-step4', '04', 'Entrega y soporte', 'Queda entregado, funcionando y monitoreado. Si tu negocio cambia, lo&nbsp;ajustamos.']
   ];
 
   const PROCESO_FULL = n => `    <!-- ============================================================
          CÓMO TRABAJAMOS
     ============================================================ -->
-    <section id="proceso" class="soft tier-chapter">
+    <section id="proceso" class="band-sand grid-dots">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Cómo trabajamos</p>
@@ -74,16 +122,14 @@ ${items.map(([t, b]) => `              <div class="svc-row"><h3>${t}</h3><p clas
           <p class="lead">Sabes qué pasa en cada etapa, cuánto cuesta y qué necesitamos de ti. Y la IA trabaja con reglas que no se negocian.</p>
         </div>
 
-        <ol class="steps">
-${STEPS4.map(([i, num, t, b]) => `          <li class="step reveal">${tile(i)}<span class="step-num" aria-hidden="true">${num}</span><div><h3>${t}</h3><p class="body">${b}</p></div></li>`).join('\n')}
-        </ol>
+${flowSteps(STEPS4.map(([i, , t, b]) => [i, t, b]), 'pasos')}
 
-        <!-- Text only: three columns with a top rule, no icons, no panel. -->
-        <div class="rules-open reveal" id="confianza">
+        <!-- Its own white card: three columns split by hairlines, a short emerald bar above each rule. No icons. -->
+        <div class="rules-card reveal" id="confianza">
           <h3 class="rules-title">Reglas que no negociamos</h3>
           <div class="rules-cols">
             <div class="rule-col"><h4>Hace solo lo que acordamos</h4><p class="body">Trabaja dentro de las reglas de tu negocio: precios, horarios, tono y límites.</p></div>
-            <div class="rule-col"><h4>Te pasa la conversación</h4><p class="body">Si una pregunta sale de lo previsto o necesita criterio, la atiende una persona de tu equipo.</p></div>
+            <div class="rule-col"><h4>Te pasa la conversación</h4><p class="body">Si una pregunta sale de lo previsto o necesita criterio, la atiende una persona de tu&nbsp;equipo.</p></div>
             <div class="rule-col"><h4>Tus datos no se mezclan</h4><p class="body">Cada cliente opera en un entorno separado, conforme a la Ley 1581 de 2012.</p></div>
           </div>
         </div>
@@ -210,13 +256,13 @@ ${STEPS4.map(([i, num, t, b]) => `          <li class="step reveal">${tile(i)}<s
   /* ---------------- home: routes, proof line, collage ---------------- */
   const ROUTES = [
     ['/asesoria#diagnostico', 'Diagnóstico', '¿No sabes por dónde empezar? Revisamos tu operación y te decimos qué vale la pena automatizar y cómo.'],
-    ['/soluciones', 'Implementación', '¿Ya sabes qué necesitas? Lo construimos, lo probamos con tus datos y te lo entregamos funcionando.'],
+    ['/soluciones', 'Implementación', '¿Ya sabes qué necesitas? Lo construimos, lo probamos con tus datos y te lo entregamos&nbsp;funcionando.'],
     ['/asesoria#acompanamiento', 'Acompañamiento con IA', '¿Ya usas inteligencia artificial? Te ayudamos a usarla mejor en tu negocio.']
   ];
   const PROOF_LINE = 'Sistemas en producción, que sus dueños y equipos usan en su operación real.';
   // Three existing mockups, scaled and overlapped. Decorative copy of /casos: hidden from assistive tech.
   const collage = cls => `        <div class="collage-wrap ${cls} reveal">
-          <div class="collage" aria-hidden="true">
+          <div class="collage" aria-hidden="true" data-motion="tilt" data-motion-kind="hover">
             <div class="collage-stage">
               <div class="collage-item c-fund">${MOCK_FUND}</div>
               <div class="collage-item c-mail">${MOCK_MAIL}</div>
@@ -229,33 +275,42 @@ ${STEPS4.map(([i, num, t, b]) => `          <li class="step reveal">${tile(i)}<s
   /* ---------------- cases (/casos) ---------------- */
   const CASES = [
     { tab: 'Restaurante', sector: 'Restaurante', title: 'Pedidos por WhatsApp que se atienden solos',
-      body: 'Un asistente de WhatsApp entiende el pedido, confirma disponibilidad y calcula el total. Después verifica el comprobante de pago y manda la comanda a cocina. El restaurante solo cocina.',
-      made: 'WhatsApp Business, Claude, n8n y Supabase', mock: () => MOCK_WA, kind: 'chat' },
+      before: 'Cada pedido por WhatsApp lo tomaba una persona, uno por&nbsp;uno.',
+      after: 'El asistente toma el pedido, calcula el total, verifica el pago y manda la comanda a&nbsp;cocina.',
+      made: 'WhatsApp Business, Claude, n8n y&nbsp;Supabase', mock: () => MOCK_WA, kind: 'chat' },
     { tab: 'Fondo inmobiliario', sector: 'Fondo de inversión inmobiliario', title: 'La posición de cada socio, al día y en un solo lugar',
-      body: 'Cinco socios entran a una sola plataforma que consolida el estado del fondo. Registra cada compra y venta de inmuebles y muestra la posición de cada socio en tiempo real. Se acabaron los archivos de Excel desactualizados.',
-      made: 'React, Supabase y Claude', mock: () => MOCK_FUND, kind: 'dash' },
+      before: 'La información del fondo vivía en archivos de Excel que se&nbsp;desactualizaban.',
+      after: 'Los cinco socios ven su posición al día, en una sola&nbsp;plataforma.',
+      made: 'React, Supabase y&nbsp;Claude', mock: () => MOCK_FUND, kind: 'dash' },
     { tab: 'Fondo de inversión', sector: 'Fondo de inversión', title: 'Nueve socios, cada fondo con sus datos aparte',
-      body: 'Un segundo fondo, un cliente distinto. Nueve socios sobre una plataforma que mantiene los datos de cada fondo totalmente separados. El mismo sistema, adaptado a otra operación.',
-      made: 'React y Supabase, con importación desde Excel', mock: () => MOCK_MULTI, kind: 'dash' },
+      before: 'Necesitaban la misma plataforma, pero con los datos de su fondo totalmente&nbsp;aparte.',
+      after: 'Nueve socios trabajan sobre un sistema que mantiene cada fondo&nbsp;separado.',
+      made: 'React y Supabase, con importación desde&nbsp;Excel', mock: () => MOCK_MULTI, kind: 'dash' },
     { tab: 'Repuestos', sector: 'Distribuidor de repuestos diésel', title: 'Análisis de importaciones que llega solo por correo',
-      body: 'El cliente envía por correo el archivo de importaciones y exportaciones. El sistema lo recibe, extrae solo la información que necesita, como referencia, descripción, marca y cantidad, y le devuelve el análisis listo para trabajar.',
-      made: 'n8n, Claude, correo y Excel', mock: () => MOCK_MAIL, kind: 'mail' }
+      before: 'Revisar cada archivo de importaciones y sacar las columnas necesarias se hacía a&nbsp;mano.',
+      after: 'Envían el archivo por correo y reciben el análisis listo para&nbsp;trabajar.',
+      made: 'n8n, Claude, correo y&nbsp;Excel', mock: () => MOCK_MAIL, kind: 'mail' }
   ];
 
   // One editorial row per case, alternating sides. Three text styles: label, title, body.
-  const caseRow = (c, i) => `          <article class="case case-row${i % 2 ? ' flip' : ''} reveal" id="case${i + 1}">
-            <div class="case-copy">
-              <p class="case-meta"><span class="case-sector">${c.sector}</span><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span></p>
-              <h2 class="case-title">${c.title}</h2>
-              <p class="body">${c.body}</p>
-              <p class="body case-made">Hecho con: ${c.made}.</p>
-            </div>
-            <div class="case-visual">
-              <div class="mock-panel mock-panel--${c.kind}">
-${c.mock().replace(/^/gm, '  ')}
+  // Project sheet ("ficha"): the mockup on a mint inner panel, then status + sector + title, then a
+  // three-row definition list (Antes / Ahora / Hecho con). All sheets share one cell of the card on desktop.
+  const caseRow = (c, i) => `          <article class="case case-row ficha" id="case${i + 1}" data-motion="caso-${i + 1}" data-motion-group="casos" data-motion-kind="once" data-motion-state="ready">
+            <div class="ficha-visual">
+              <div class="ficha-media ficha-media--${c.kind}">
+${c.mock().replace(/^/gm, '                ')}
               </div>
               <p class="caption">Recreación ilustrativa</p>
             </div>
+            <div class="ficha-head">
+              <div class="case-meta"><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span><span class="case-sector">${c.sector}</span></div>
+              <h2 class="case-title">${c.title}</h2>
+            </div>
+            <dl class="ficha-dl">
+              <div><dt>Antes</dt><dd>${c.before}</dd></div>
+              <div><dt>Ahora</dt><dd>${c.after}</dd></div>
+              <div><dt>Hecho con</dt><dd>${c.made}.</dd></div>
+            </dl>
           </article>`;
 
   const casosPage = () => `    <!-- ============================================================
@@ -272,19 +327,33 @@ ${c.mock().replace(/^/gm, '  ')}
               ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHead" data-wa-inline')}
             </div>
           </div>
-          <!-- Index of the four projects (desktop). Below 1024px the tabs do this job. -->
-          <nav class="case-index reveal" aria-label="Índice de proyectos">
-${CASES.map((c, i) => `            <a href="#case${i + 1}"><span class="ci-sector">${c.sector}</span><span class="ci-title">${c.title}</span>${arrow}</a>`).join('\n')}
-          </nav>
         </div>
+      </div>
 
-        <!-- Below 1024px the four cases become tabs; on desktop the tablist is hidden. -->
-        <div class="case-tabs four" role="tablist" aria-label="Proyectos entregados">
-${CASES.map((c, i) => `          <button type="button" class="case-tab" role="tab" id="tabCase${i + 1}" aria-controls="case${i + 1}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${c.tab}</button>`).join('\n')}
-        </div>
-
-        <div class="case-list">
+      <!-- Demo/prueba: one large white card on a mint panel. Left 4/12: the projects as navigation rows
+           (ARIA tabs set up by site.js; without JS they are plain anchors). Right 8/12: the selected sheet. -->
+      <div class="panel-mint casos-panel">
+        <div class="container">
+          <div class="ficha-card reveal">
+            <div class="ficha-nav">
+              <div class="case-index" id="caseIndex" aria-label="Proyectos entregados">
+${CASES.map((c, i) => `                <a class="ci-row" id="tabCase${i + 1}" href="#case${i + 1}"><span class="ci-sector">${c.sector}</span><span class="ci-title">${c.title}</span>${arrow}</a>`).join('\n')}
+              </div>
+              <!-- Previous / next case (same selection as the rows: hash, demo). Shown only once the tabs are active. -->
+              <div class="ficha-step">
+                <button type="button" class="ficha-step-btn" id="casePrev"><svg class="flip" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>Anterior</button>
+                <button type="button" class="ficha-step-btn" id="caseNext">Siguiente<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+              </div>
+              <div class="ficha-cta">
+                <p class="ficha-cta-title">¿Quieres algo así para tu negocio?</p>
+                <p class="small">Cuéntanos tu caso y te decimos cómo lo haríamos.</p>
+                ${waBtn('btn-secondary', 'Escríbenos por WhatsApp', ' data-wa-inline')}
+              </div>
+            </div>
+            <div class="case-list" id="caseList">
 ${CASES.map(caseRow).join('\n\n')}
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -297,7 +366,7 @@ ${CASES.map(caseRow).join('\n\n')}
     ogTitle: 'Automa — Automatización con IA para negocios',
     ogDesc: 'Sistemas con inteligencia artificial que atienden clientes, toman pedidos y arman reportes.',
     // Old one-page anchors that now live on other pages (links already shared in outreach).
-    preHead: `  <script>(function(){var m={'#servicios':'/soluciones','#confianza':'/soluciones#confianza','#inversion':'/precios','#proceso':'/soluciones#proceso','#faq':'/precios#faq'};function go(){var t=m[location.hash];if(t)location.replace(t);}go();addEventListener('hashchange',go);})();</script>
+    preHead: `  <script>(function(){var m={'#servicios':'/soluciones','#confianza':'/soluciones#confianza','#inversion':'/precios','#nosotros':'/nosotros','#proceso':'/soluciones#proceso','#faq':'/precios#faq'};function go(){var t=m[location.hash];if(t)location.replace(t);}go();addEventListener('hashchange',go);})();</script>
 `,
     main: `  <main id="main">
 
@@ -314,20 +383,21 @@ ${CASES.map(caseRow).join('\n\n')}
           <div class="hero-ctas">
             ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHero" data-wa-inline')}
           </div>
-          <p class="trust"><img src="/avatar-juan-v1-224.jpg" alt="" width="28" height="28" decoding="async">Hablas directamente con Juan, el fundador.</p>
           <ul class="assure">
-            <li>${chk}Proyectos entregados y operando</li>
+            <li>${chk}Hablas directamente con el fundador</li>
             <li>${chk}Primera conversación sin costo</li>
             <li>${chk}Lo ves funcionando antes del pago final</li>
           </ul>
         </div>
 
-        <div class="hero-visual">
-          <div class="hero-glow" aria-hidden="true"></div>
+        <!-- An event travels from its source (WhatsApp, agenda, payments) into the activity card: one choreography with the feed. -->
+        <div class="hero-visual" data-motion="flow" data-motion-kind="loop">
+          <svg class="flow" aria-hidden="true" focusable="false"></svg>
           <div class="mock-card feed-card" id="feedCard" data-mock>
             <div class="feed-head">
               <span class="feed-title">Actividad del sistema</span>
               <span class="feed-sample"><i aria-hidden="true"></i>Vista de ejemplo</span>
+              <button type="button" class="motion-toggle" id="motionToggle" aria-label="Pausar animación"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1.5" width="2.6" height="9" rx=".8"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".8"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg></button>
             </div>
             <!-- First rows are in the HTML so the card is complete without JS; the script rotates them. -->
             <div class="feed-list" id="feedList" aria-live="off">
@@ -344,18 +414,19 @@ ${CASES.map(caseRow).join('\n\n')}
     <!-- ============================================================
          EL PROBLEMA
     ============================================================ -->
-    <section id="problema" class="soft tier-chapter">
+    <section id="problema" class="has-panel">
+      <div class="panel-mint">
       <div class="container">
-        <p class="eyebrow reveal">El problema</p>
         <div class="grid12">
           <div class="problem-copy reveal">
+            <p class="eyebrow">El problema</p>
             <h2>Tus mejores horas se van en tareas que <em class="accent">no te necesitan.</em></h2>
             <p class="lead">Confirmar citas una por una, responder las mismas preguntas, perseguir clientes que no contestaron. Y fuera de horario, nadie responde y la venta se pierde.</p>
-            <p class="lead">Un sistema puede hacer ese trabajo por ti. Prueba el interruptor.</p>
+            <p class="lead">Un sistema puede hacer ese trabajo por ti. Prueba el&nbsp;interruptor.</p>
           </div>
 
           <div class="problem-visual reveal">
-            <div class="mock-card day-card" id="dayCard" data-mock>
+            <div class="mock-card day-card" id="dayCard" data-mock data-motion="interruptor" data-motion-kind="once">
               <div class="ctl">
                 <span class="ctl-label is-on" id="ctlOff">Modo manual</span>
                 <button type="button" class="switch" id="ctlSwitch" role="switch" aria-checked="false" aria-label="Con Automa">
@@ -378,12 +449,13 @@ ${CASES.map(caseRow).join('\n\n')}
           </div>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- ============================================================
          TRES CAMINOS — typographic rows, no icons
     ============================================================ -->
-    <section id="caminos">
+    <section id="caminos" class="band-sand">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Cómo podemos ayudarte</p>
@@ -399,7 +471,8 @@ ${ROUTES.map(([href, t, line]) => `          <a class="route reveal" href="${hre
     <!-- ============================================================
          PRUEBA — light, copy left, collage of the mockups right
     ============================================================ -->
-    <section id="casos" class="soft proof">
+    <section id="casos" class="proof has-panel">
+      <div class="panel-mint">
       <div class="container grid12">
         <div class="proof-copy reveal">
           <p class="eyebrow">Proyectos entregados</p>
@@ -412,21 +485,6 @@ ${CASES.map((c, i) => `            <li><a href="/casos#case${i + 1}">${c.title}$
         </div>
 ${collage('proof-visual')}
       </div>
-    </section>
-
-    <!-- ============================================================
-         FUNDADOR — quiet strip
-    ============================================================ -->
-    <section id="nosotros" class="founder-strip">
-      <div class="container">
-        <div class="strip reveal">
-          ${avatar}
-          <div class="strip-text">
-            <p class="strip-name">Juan Campo</p>
-            <p class="body">Une tres cosas que pocas veces van juntas: ingeniería de procesos, atracción de clientes y automatización con IA.</p>
-          </div>
-          ${link('/nosotros', 'Conoce a Juan')}
-        </div>
       </div>
     </section>
 
@@ -477,17 +535,40 @@ ${contactBand()}
     ['Confirmación de citas', 'Automatizar primero', 'is-first', 30, 88],
     ['Respuestas frecuentes', 'Automatizar primero', 'is-first', 40, 76],
     ['Seguimiento a clientes', 'Automatizar después', 'is-later', 68, 60],
-    ['Reporte semanal', 'No vale la pena', 'is-skip', 56, 22]
+    ['Negociación con proveedores', 'No vale la pena', 'is-skip', 56, 22]
   ];
-  const advCard = (id, name, q, who, label, items) => `          <article class="format reveal" id="${id}">
-            <h2 class="format-title">${name}<em class="accent wraps">${q}</em></h2>
-            <p class="format-label">Para quién</p>
-            <p class="body">${who}</p>
-            <p class="format-label">${label}</p>
-            <ul class="format-list">
-${items.map(t => `              <li>${chk}${t}</li>`).join('\n')}
-            </ul>
-          </article>`;
+  // Comparison: two columns whose rows line up (subgrid). Three text styles: serif, label, body.
+  const FORMATS = [
+    { id: 'diagnostico', tab: 'Diagnóstico', name: 'Diagnóstico', q: '¿No sabes qué automatizar?',
+      who: 'Dueños de negocio que sienten que pierden tiempo, pero no saben por dónde empezar o les preocupa cambiar su forma de&nbsp;trabajar.',
+      label: 'Qué recibes', items: [
+        'Una conversación para entender tu operación',
+        'Un mapa de los procesos que más tiempo consumen',
+        'Qué automatizar primero y qué no vale la pena',
+        'Opciones de cómo hacerlo, con distintas herramientas y niveles de inversión',
+        'Un documento claro, en español y sin&nbsp;tecnicismos'],
+      format: 'Conversación, revisión de tu operación y documento final.',
+      cta: 'Quiero un diagnóstico', msg: 'diagnostico' },
+    { id: 'acompanamiento', tab: 'Acompañamiento', name: 'Acompañamiento con IA', q: '¿Ya usas IA?',
+      who: 'Personas y equipos que ya usan herramientas de inteligencia artificial y quieren sacarles más provecho en su negocio.',
+      label: 'Qué incluye', items: [
+        'Sesiones de trabajo sobre tus casos reales',
+        'Cómo organizar tus flujos de trabajo con IA',
+        'Buenas prácticas para manejar información sensible',
+        'Recomendaciones de herramientas según lo que haces'],
+      format: 'Sesiones de trabajo sobre tus casos reales.',
+      cta: 'Quiero acompañamiento', msg: 'acompanamiento' }
+  ];
+  const cmpCol = (f, i) => `            <article class="cmp-col" id="${f.id}">
+              <h3 class="cmp-head">${f.name}<em class="accent wraps">${f.q}</em></h3>
+              <div class="cmp-cell"><p class="cmp-label">Para quién</p><p class="body">${f.who}</p></div>
+              <div class="cmp-cell"><p class="cmp-label">${f.label}</p><ul class="format-list">
+${f.items.map(t => `                <li>${chk}${t}</li>`).join('\n')}
+              </ul></div>
+              <div class="cmp-cell"><p class="cmp-label">Formato</p><p class="body">${f.format}</p></div>
+              <div class="cmp-cell"><p class="cmp-label">Inversión</p><p class="body">Se cotiza según el tamaño de tu operación.</p></div>
+              <div class="cmp-cta">${waBtn('btn-secondary', f.cta, ` data-wa-msg="${f.msg}" data-wa-inline="bar"`)}</div>
+            </article>`;
 
   const asesoria = {
     title: 'Asesoría en automatización e IA | Automa',
@@ -508,13 +589,13 @@ ${items.map(t => `              <li>${chk}${t}</li>`).join('\n')}
             <p class="lead">No necesitas tener nada construido. Revisamos tu operación y te decimos qué automatizar, cómo y con qué herramientas, incluso lo que puedes hacer por tu cuenta.</p>
             <div class="head-actions">
               ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' id="ctaHead" data-wa-inline')}
-              ${link('/soluciones', '¿Ya sabes qué necesitas? Mira lo que construimos')}
+              ${link('/soluciones', '¿Ya sabes qué necesitas? Mira lo que&nbsp;construimos')}
             </div>
           </div>
 
           <!-- Illustrative Diagnóstico deliverable (>=1024px only). Generic rows, no numbers. -->
           <figure class="doc-preview reveal">
-            <div class="doc-card" role="img" aria-label="Ejemplo ilustrativo de un diagnóstico de procesos: cada proceso con su prioridad, esfuerzo e impacto">
+            <div class="doc-card" data-motion="diagnostico" data-motion-kind="once" data-motion-state="ready" role="img" aria-label="Ejemplo ilustrativo de un diagnóstico de procesos: cada proceso con su prioridad, esfuerzo e impacto">
               <div class="doc-head" aria-hidden="true"><span class="doc-title">Diagnóstico de procesos</span><span class="skel-l" style="width:72px"></span></div>
               <div class="doc-cols" aria-hidden="true"><span>Proceso</span><span>Prioridad</span><span>Esfuerzo</span><span>Impacto</span></div>
 ${DOC_ROWS.map(([p, tag, cls, eff, imp]) => `              <div class="doc-row" aria-hidden="true"><span class="doc-proc">${p}</span><span class="doc-tag ${cls}">${tag}</span><span class="doc-bar"><i style="width:${eff}%"></i></span><span class="doc-bar"><i style="width:${imp}%"></i></span></div>`).join('\n')}
@@ -523,50 +604,53 @@ ${DOC_ROWS.map(([p, tag, cls, eff, imp]) => `              <div class="doc-row" 
             <figcaption class="caption">Ejemplo ilustrativo</figcaption>
           </figure>
         </div>
+      </div>
+    </section>
 
-        <div class="formats">
-${advCard('diagnostico', 'Diagnóstico', '¿No sabes qué automatizar?',
-  'Dueños de negocio que sienten que pierden tiempo, pero no saben por dónde empezar o les preocupa cambiar su forma de trabajar.',
-  'Qué recibes', [
-    'Una conversación para entender tu operación',
-    'Un mapa de los procesos que más tiempo consumen',
-    'Qué automatizar primero y qué no vale la pena',
-    'Opciones de cómo hacerlo, con distintas herramientas y niveles de inversión',
-    'Un documento claro, en español y sin tecnicismos'
-  ])}
-${advCard('acompanamiento', 'Acompañamiento con IA', '¿Ya usas IA?',
-  'Personas y equipos que ya usan herramientas de inteligencia artificial y quieren sacarles más provecho en su negocio.',
-  'Qué incluye', [
-    'Sesiones de trabajo sobre tus casos reales',
-    'Cómo organizar tus flujos de trabajo con IA',
-    'Buenas prácticas para manejar información sensible',
-    'Recomendaciones de herramientas según lo que haces'
-  ])}
+    <!-- ============================================================
+         FORMATOS — los dos formatos comparados fila por fila
+    ============================================================ -->
+    <section class="formats has-panel">
+      <div class="panel-mint">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Dos formatos</p>
+          <h2>Elige cómo&nbsp;<em class="accent">empezar.</em></h2>
         </div>
-        <p class="formats-note reveal">Ambos formatos se cotizan según el tamaño de tu operación.</p>
+
+        <!-- Two formats compared row by row, in a white card. Below 768px a segmented control shows one column at a time. -->
+        <div class="compare reveal" id="formatos">
+          <div class="compare-switch" role="tablist" aria-label="Formatos de asesoría">
+${FORMATS.map((f, i) => `            <button type="button" class="cmp-tab" role="tab" id="cmpTab${i + 1}" aria-controls="${f.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${f.tab}</button>`).join('\n')}
+          </div>
+          <div class="compare-grid">
+${FORMATS.map(cmpCol).join('\n')}
+          </div>
+        </div>
+      </div>
       </div>
     </section>
 
     <!-- ============================================================
          CÓMO FUNCIONA
     ============================================================ -->
-    <section id="proceso" class="soft">
+    <section id="proceso" class="soft band-sand grid-dots">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Cómo funciona</p>
-          <h2>Tres pasos. <em class="accent wraps line">Sin compromiso de implementar.</em></h2>
+          <h2>Tres pasos. <em class="accent wraps line">Sin compromiso de&nbsp;implementar.</em></h2>
         </div>
 
-        <ol class="steps steps-3">
-          <li class="step reveal">${tile('i-step1')}<span class="step-num" aria-hidden="true">01</span><div><h3>Conversación inicial sin costo</h3><p class="body">Nos cuentas cómo opera tu negocio y dónde se te va el tiempo.</p></div></li>
-          <li class="step reveal">${tile('i-step2')}<span class="step-num" aria-hidden="true">02</span><div><h3>Propuesta de alcance</h3><p class="body">Te decimos qué incluye, cuántas sesiones toma y cuánto cuesta antes de empezar.</p></div></li>
-          <li class="step reveal">${tile('i-step4')}<span class="step-num" aria-hidden="true">03</span><div><h3>Sesiones y entrega</h3><p class="body">Trabajamos sobre tu operación real. Al final sabes qué hacer, cómo y con qué.</p></div></li>
-        </ol>
+${flowSteps([
+          ['i-step1', 'Conversación inicial sin costo', 'Nos cuentas cómo opera tu negocio y dónde se te va el tiempo.'],
+          ['i-step2', 'Propuesta de alcance', 'Te decimos qué incluye, cuántas sesiones toma y cuánto cuesta antes de empezar.'],
+          ['i-step4', 'Sesiones y entrega', 'Trabajamos sobre tu operación real. Al final sabes qué hacer, cómo y con qué.']
+        ], 'pasos')}
       </div>
     </section>
 
-${faqBlock(advFaq, false, 'Antes de empezar. <em class="accent wraps line">Lo que suelen preguntarnos.</em>')}
-${closing('Cuéntanos <em class="accent">cómo opera tu negocio.</em>')}
+${faqBlock(advFaq, '', 'Antes de empezar. <em class="accent wraps line">Lo que suelen&nbsp;preguntarnos.</em>')}
+${nextStep('Mira proyectos que <em class="accent">ya están operando.</em>', '/casos')}
   </main>
 `
   };
@@ -580,7 +664,7 @@ ${closing('Cuéntanos <em class="accent">cómo opera tu negocio.</em>')}
 
 ${SERVICIOS('01', 'h1')}
 ${PROCESO_FULL('02')}
-${closing('Cuéntanos qué te está <em class="accent">quitando tiempo.</em>')}
+${nextStep('Mira estos sistemas&nbsp;<em class="accent">funcionando.</em>', '/casos')}
   </main>
 `
   };
@@ -593,7 +677,7 @@ ${closing('Cuéntanos qué te está <em class="accent">quitando tiempo.</em>')}
     main: `  <main id="main" class="ruled">
 
 ${casosPage()}
-${closing('¿Quieres algo así <em class="accent">para tu negocio?</em>')}
+${nextStep('Sabes cuánto cuesta <em class="accent">antes de empezar.</em>', '/precios')}
   </main>
 `
   };
@@ -604,8 +688,8 @@ ${closing('¿Quieres algo así <em class="accent">para tu negocio?</em>')}
     ['¿Cuánto tarda tener el sistema funcionando?', 'Depende del alcance. Un sistema sencillo puede estar listo en pocos días; un asistente de WhatsApp o una plataforma de gestión toma más. En la propuesta queda el plan por etapas y lo que necesitamos de tu parte en cada una.'],
     ['¿Necesito saber de tecnología para usarlo?', 'No. El sistema se entrega funcionando y con capacitación. Lo que necesitas cambiar seguido, como precios, horarios o mensajes, queda en herramientas que ya conoces.'],
     ['¿Qué pasa si la inteligencia artificial responde algo mal?', 'El sistema opera dentro de reglas que definimos contigo. Cuando algo sale de lo previsto, le pasa la conversación a una persona. Antes de entregarlo lo probamos con casos reales de tu negocio, y durante el mantenimiento lo seguimos ajustando.'],
-    ['¿De quién es el sistema?', 'Si contratas solo la implementación, los desarrollos hechos para tu proyecto pasan a ser tuyos al completar el pago. Si contratas implementación con mantenimiento, recibes una licencia de uso mientras el contrato esté vigente. Todo está detallado en nuestros <a href="/terminos">Términos y Condiciones</a>.'],
-    ['¿Qué pasa con los datos de mis clientes?', 'Cada cliente opera en un entorno separado y los datos no se mezclan. Actuamos como encargados del tratamiento y seguimos las instrucciones de tu negocio, conforme a la Ley 1581 de 2012. Consulta nuestra <a href="/privacidad">Política de Privacidad</a>.'],
+    ['¿De quién es el sistema?', 'Si contratas solo la implementación, los desarrollos hechos para tu proyecto pasan a ser tuyos al completar el pago. Si contratas implementación con mantenimiento, recibes una licencia de uso mientras el contrato esté vigente. Todo está detallado en nuestros <a href="/terminos">Términos y&nbsp;Condiciones</a>.'],
+    ['¿Qué pasa con los datos de mis clientes?', 'Cada cliente opera en un entorno separado y los datos no se mezclan. Actuamos como encargados del tratamiento y seguimos las instrucciones de tu negocio, conforme a la Ley 1581 de 2012. Consulta nuestra <a href="/privacidad">Política de&nbsp;Privacidad</a>.'],
     ['¿Trabajan con negocios fuera de Bogotá?', 'Sí. Todo el sistema funciona por WhatsApp y en la nube, así que no necesitamos estar en tu ciudad para construirlo ni para darle soporte. Hoy nuestros proyectos entregados son en Bogotá, y las reuniones y la implementación las hacemos a distancia para cualquier negocio en Colombia.'],
     ['¿Y si al final no funciona como esperaba?', 'Ves el sistema funcionando antes del pago final. Si en la entrega no cumple lo que quedó escrito en la propuesta, lo ajustamos hasta que lo cumpla.']
   ];
@@ -628,57 +712,71 @@ ${closing('¿Quieres algo así <em class="accent">para tu negocio?</em>')}
           <p class="lead">La implementación y el mantenimiento tienen un precio de partida. La asesoría se cotiza según el tamaño de tu operación.</p>
         </div>
 
-        <!-- Three text styles per column: label, serif figure, text. -->
-        <div class="plans">
-          <article class="plan reveal" id="plan-asesoria">
-            <div class="plan-head"><p class="plan-name">Asesoría</p></div>
-            <p class="plan-figure plan-figure--text">Se cotiza según el tamaño de tu operación</p>
-            <ul class="plan-list">
-              <li>${chk}Diagnóstico</li>
-              <li>${chk}Acompañamiento con IA</li>
-            </ul>
-            <a class="plan-link" href="/asesoria">Conoce la asesoría${arrow}</a>
-          </article>
+      </div>
 
-          <article class="plan reveal">
-            <div class="plan-head"><p class="plan-name">Implementación</p></div>
-            <p class="plan-figure"><span class="plan-text">desde</span> $1.200.000</p>
-            <p class="plan-text plan-sub">COP · pago único</p>
-            <ul class="plan-list">
-              <li>${chk}Análisis del proceso a automatizar</li>
-              <li>${chk}Diseño y construcción del sistema</li>
-              <li>${chk}Pruebas con datos reales de tu negocio</li>
-              <li>${chk}Entrega, documentación y capacitación</li>
-              <li>${chk}Plan por etapas, definido en la propuesta</li>
-            </ul>
-          </article>
-
-          <article class="plan plan--rec reveal">
-            <div class="plan-head"><p class="plan-name">Mantenimiento</p><span class="plan-name plan-rec">Recomendado</span></div>
-            <p class="plan-figure"><span class="plan-text">desde</span> $400.000</p>
-            <p class="plan-text plan-sub">COP al mes · sin permanencia</p>
-            <ul class="plan-list">
-              <li>${chk}Monitoreo del sistema en producción</li>
-              <li>${chk}Corrección de fallas del sistema</li>
-              <li>${chk}Ajustes menores cuando cambie tu operación</li>
-              <li>${chk}Infraestructura incluida</li>
-              <li>${chk}Cancelas con 30 días de aviso</li>
-            </ul>
-          </article>
+      <!-- Mint panel: the three plans (Mantenimiento is the elevated white card) and, below, an 8/4 row:
+           the hint and the legal note | the primary button. -->
+      <div class="panel-mint plans-panel">
+      <div class="container">
+        <!-- Pricing table card: three columns whose rows line up (subgrid): name / price / condition /
+             included / action. A hairline under the header rows spans all columns; columns are split by
+             hairlines; Mantenimiento is tinted. The footer row sits inside the same card. -->
+        <div class="price-table reveal">
+          <div class="pt-grid">
+            <article class="pt-col" id="plan-asesoria">
+              <div class="pt-name"><p class="plan-name">Asesoría</p></div>
+              <p class="plan-figure plan-figure--text">Se cotiza según el tamaño de tu operación</p>
+              <ul class="plan-list">
+                <li>${chk}Diagnóstico</li>
+                <li>${chk}Acompañamiento con IA</li>
+              </ul>
+              <div class="pt-action"><a class="plan-link" href="/asesoria">Conoce la asesoría${arrow}</a></div>
+            </article>
+            <article class="pt-col">
+              <div class="pt-name"><p class="plan-name">Implementación</p></div>
+              <p class="plan-figure"><span class="plan-text">desde</span> $1.200.000</p>
+              <p class="plan-text plan-sub">COP · pago único</p>
+              <ul class="plan-list">
+                <li>${chk}Análisis del proceso a&nbsp;automatizar</li>
+                <li>${chk}Diseño y construcción del sistema</li>
+                <li>${chk}Pruebas con datos reales de tu negocio</li>
+                <li>${chk}Entrega, documentación y&nbsp;capacitación</li>
+                <li>${chk}Plan por etapas, definido en la propuesta</li>
+              </ul>
+              <div class="pt-action"></div>
+            </article>
+            <article class="pt-col pt-col--rec" data-motion="brillo" data-motion-kind="hover">
+              <span class="rec-sheen" aria-hidden="true"><i></i></span>
+              <div class="pt-name"><p class="plan-name">Mantenimiento</p><span class="plan-name rec-pill">Recomendado</span></div>
+              <p class="plan-figure"><span class="plan-text">desde</span> $400.000</p>
+              <p class="plan-text plan-sub">COP al mes · sin permanencia</p>
+              <ul class="plan-list">
+                <li>${chk}Monitoreo del sistema en&nbsp;producción</li>
+                <li>${chk}Corrección de fallas del sistema</li>
+                <li>${chk}Ajustes menores cuando cambie tu operación</li>
+                <li>${chk}Infraestructura incluida</li>
+                <li>${chk}Cancelas con 30 días de aviso</li>
+              </ul>
+              <div class="pt-action"></div>
+            </article>
+          </div>
+          <div class="pt-foot">
+            <div class="pt-foot-copy">
+              <p class="plans-hint">¿No sabes cuál necesitas? <a href="/asesoria">Empieza por el diagnóstico${arrow}</a></p>
+              <p class="small">El valor final depende de la complejidad del proceso, del uso de inteligencia artificial y de cuántas herramientas hay que conectar. La pauta se cotiza aparte; el presupuesto publicitario lo pagas directamente a Meta o Google.</p>
+            </div>
+            <a class="btn btn-primary" id="ctaPricing" data-wa-inline="bar" href="https://wa.me/573178878200" ${ext}>
+              <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
+              Preguntar por mi caso
+            </a>
+          </div>
         </div>
-
-        <div class="plans-note reveal">
-          <p class="small">El valor final depende de la complejidad del proceso, del uso de inteligencia artificial y de cuántas herramientas hay que conectar. La pauta se cotiza aparte; el presupuesto publicitario lo pagas directamente a Meta o Google.</p>
-          <a class="btn btn-primary" id="ctaPricing" data-wa-inline="bar" href="https://wa.me/573178878200" ${ext}>
-            <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
-            Preguntar por mi caso
-          </a>
-        </div>
+      </div>
       </div>
     </section>
 
-${faqBlock(generalFaq, true)}
-${closing('¿Tienes un proceso en mente? <em class="accent">Cuéntanos.</em>')}
+${faqBlock(generalFaq, 'band-sand')}
+${nextStep('Conoce a quien <em class="accent">está detrás.</em>', '/nosotros')}
   </main>
 `
   };
@@ -690,24 +788,18 @@ ${closing('¿Tienes un proceso en mente? <em class="accent">Cuéntanos.</em>')}
      `crop: null` (object-fit: cover) and raise `frame` to enlarge it. `frame` is
      the display width in CSS px; keep it at or below the crop width so the photo
      is never upscaled beyond the source. */
-  const PHOTO = { src: '/Foto_CV.jpg', width: 1224, height: 1848, frame: 320, crop: { x: 498, y: 346, w: 320 }, position: '50% 20%' };
+  // foto-juan-v1.jpg is the head-and-shoulders window of Foto_CV.jpg (source x 458, y 296, 400×500) with a
+  // margin around the visible 320×400 crop for the parallax; 30 KB instead of 190 KB.
+  const PHOTO = { src: '/foto-juan-v1.jpg', width: 400, height: 500, frame: 320, crop: { x: 40, y: 50, w: 320 }, position: '50% 20%' };
   const portrait = () => {
     const c = PHOTO.crop, h = c ? c.w * 5 / 4 : 0;
     const style = c
       ? `width:${(PHOTO.width / c.w * 100).toFixed(3)}%;left:${(-c.x / c.w * 100).toFixed(3)}%;top:${(-c.y / h * 100).toFixed(3)}%`
       : `object-position:${PHOTO.position}`;
-    return `<figure class="portrait${c ? ' portrait--crop' : ''}" style="--portrait-w:${PHOTO.frame}px">
-            <img src="${PHOTO.src}" alt="Juan Campo, fundador de Automa" width="${PHOTO.width}" height="${PHOTO.height}" loading="eager" decoding="async" style="${style}">
+    return `<figure class="portrait${c ? ' portrait--crop' : ''}" style="--portrait-w:${PHOTO.frame}px" data-motion="parallax" data-motion-kind="scroll">
+            <img src="${PHOTO.src}" alt="Juan Campo, fundador de Automa" width="${PHOTO.width}" height="${PHOTO.height}" loading="eager" fetchpriority="high" decoding="async" style="${style}">
           </figure>`;
   };
-  const TRACK = [
-    ['Ingeniería Industrial', 'Javeriana'],
-    ['Máster en Dirección de Marketing y Gestión Comercial', 'ESIC Barcelona'],
-    ['Pauta digital', 'Omnicom Media Group'],
-    ['Ecommerce Europa', 'Mars Inc.'],
-    ['Fundador', 'Automa']
-  ];
-
   const nosotros = {
     title: 'Nosotros: Juan Campo, fundador | Automa',
     desc: 'Ingeniero Industrial de la Javeriana con Máster en Dirección de Marketing y Gestión Comercial de ESIC. Pasó por Omnicom Media Group y Mars Inc. antes de fundar Automa en Bogotá.',
@@ -729,7 +821,7 @@ ${closing('¿Tienes un proceso en mente? <em class="accent">Cuéntanos.</em>')}
           <div class="about-text reveal">
             <h2 class="about-name">Juan Campo</h2>
             <p class="about-role">Fundador de Automa · Ingeniero Industrial</p>
-            <p class="body">Ingeniero Industrial de la Javeriana, con un Máster en Dirección de Marketing y Gestión Comercial de ESIC Business School, en Barcelona.</p>
+            <p class="body">Ingeniero Industrial de la Javeriana, con un Máster en Dirección de Marketing y Gestión Comercial de ESIC Business School, en&nbsp;Barcelona.</p>
             <p class="body">Gestioné pauta digital para Frito Lay, Gatorade y Kaiser Permanente en Omnicom Media Group. Después lideré las operaciones de ecommerce en Amazon para mercados europeos en Mars Inc.</p>
             <p class="body">Al volver a Colombia vi el mismo patrón en todos lados: gente muy capaz perdiendo sus mejores horas en tareas que no la necesitaban. Automa nació ahí.</p>
             <p class="body">Por eso Automa une tres cosas que pocas veces van juntas: ingeniería de procesos para entender cómo opera tu negocio, atracción de clientes para traer más ventas y automatización con IA para que la operación no dependa de hacerlo todo a mano.</p>
@@ -741,23 +833,11 @@ ${closing('¿Tienes un proceso en mente? <em class="accent">Cuéntanos.</em>')}
     <!-- ============================================================
          CITA
     ============================================================ -->
-    <section class="about-quote">
+    <section class="about-quote band-sand">
       <div class="container">
-        <blockquote class="pull reveal">
+        <blockquote class="pull" data-motion="cita" data-motion-kind="once" data-motion-state="ready">
           <p>«No construimos tecnología por construirla. Construimos sistemas que liberan tiempo real para personas reales.»</p>
         </blockquote>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         TRAYECTORIA — timeline, no dates
-    ============================================================ -->
-    <section class="about-track soft">
-      <div class="container">
-        <p class="eyebrow reveal">Trayectoria</p>
-        <ol class="timeline reveal">
-${TRACK.map(([what, where]) => `          <li><p class="tl-what">${what}</p><p class="tl-where">${where}</p></li>`).join('\n')}
-        </ol>
       </div>
     </section>
 
@@ -788,17 +868,19 @@ ${TRACK.map(([what, where]) => `          <li><p class="tl-what">${what}</p><p c
     main: `  <main id="main" class="ruled">
 
     <section class="page-top nf">
-      <div class="container">
-        <p class="eyebrow">Error 404</p>
-        <h1 class="h-section">Esta página <em class="accent">no existe.</em></h1>
-        <p class="lead">Es posible que el enlace haya cambiado o que la dirección tenga un error. Estas son las páginas principales:</p>
-        <div class="link-row">
+      <div class="container nf-grid">
+        <div class="nf-main">
+          <p class="eyebrow">Error 404</p>
+          <h1 class="h-section">Esta página <em class="accent">no existe.</em></h1>
+          <p class="lead">Es posible que el enlace haya cambiado o que la dirección tenga un error. Estas son las páginas principales:</p>
+        </div>
+        <nav class="nf-links" aria-label="Páginas principales">
           ${link('/', 'Inicio')}
           ${link('/asesoria', 'Asesoría')}
           ${link('/soluciones', 'Soluciones')}
           ${link('/casos', 'Casos')}
-        </div>
-        ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' data-wa-inline')}
+        </nav>
+        <div class="nf-cta">${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' data-wa-inline')}</div>
       </div>
     </section>
 

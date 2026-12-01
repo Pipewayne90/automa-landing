@@ -9,7 +9,7 @@ const parts = {
   footer: s => s.match(/<footer id="footer"[\s\S]*?<\/footer>/),
   waFixed: s => s.match(/<a class="wa-float[\s\S]*?<div class="m-bar"[\s\S]*?<\/div>/)
 };
-const norm = s => s.replace(/\r\n/g, '\n').replace(/ class="active" aria-current="page"/g, '').replace(/ aria-current="page"/g, '');
+const norm = s => s.replace(/\r\n/g, '\n').replace(/ class="active" aria-current="page"/g, '').replace(/ aria-current="page"/g, '').split('<span class="nav-ind" aria-hidden="true"></span>').join('');
 let ok = true;
 for (const [name, fn] of Object.entries(parts)) {
   const hashes = {};

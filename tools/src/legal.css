@@ -148,3 +148,51 @@
       .legal-content h2 { margin-top: 44px; padding-top: 24px; }
       .info-card { grid-template-columns: 1fr; }
     }
+
+    /* ============================================================
+       V5b · Line budget on the legal pages (styling only, legal text untouched):
+       sections separated by space, not rules; tables keep only the separators
+       between rows; the info card becomes an open key/value grid.
+    ============================================================ */
+    .legal-hero { border-bottom: 0; padding-bottom: 24px; }
+    .legal-hero .meta-item { background: rgba(11,18,32,.045); border: 0; box-shadow: none; }
+    .legal-content h2 { border-top: 0; padding-top: 0; margin-top: 72px; }
+    .legal-content .table-wrap { border: 0; border-radius: 0; box-shadow: none; }
+    .legal-content table, .legal-content table thead tr { background: transparent; }
+    .legal-content table th:first-child, .legal-content table td:first-child { padding-left: 0; }
+    .info-card { background: transparent; border: 0; border-radius: 0; box-shadow: none; gap: 24px 40px; }
+    .info-card .info-row { background: transparent; padding: 0; }
+
+    /* ============================================================
+       Type tokens on the legal pages (styling only, legal text untouched).
+       Geist Mono is no longer used: chips and table headers use the sans tokens.
+    ============================================================ */
+    .legal-hero h1 { font-size: var(--t-title); line-height: var(--lh-display); letter-spacing: -0.02em; }
+    .legal-hero .back-link { font-family: var(--font-sans); font-size: var(--t-label); font-weight: 500; }
+    .legal-hero .meta-item { font-family: var(--font-sans); font-size: var(--t-small); line-height: var(--lh-small); font-weight: 400; }
+    .legal-content h2 { font-size: var(--t-sub); line-height: var(--lh-sub); letter-spacing: -0.01em; }
+    .legal-content h3 { font-family: var(--font-sans); font-size: var(--t-label); line-height: var(--lh-label); font-weight: 500; }
+    .legal-content p, .legal-content ul li, .info-card .info-value { font-size: var(--t-body); line-height: var(--lh-body); }
+    .legal-content strong, .legal-hero .meta-item strong { font-weight: 500; }
+    .legal-content table th, .info-card .info-label { font-family: var(--font-sans); font-size: var(--t-eyebrow); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; line-height: 1.4; }
+    .legal-content table td { font-size: var(--t-small); line-height: var(--lh-small); }
+    .legal-content strong, .legal-hero .meta-item strong { font-weight: inherit; color: var(--ink-0); }
+
+    /* ---------- Grid: header across the container, then 4/8 (index | text) ---------- */
+    .legal-wrapper.container { max-width: 1140px; padding-inline: 24px; }
+    .legal-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+    .legal-toc { grid-column: 1 / 5; position: sticky; top: 120px; padding-top: 52px; }
+    .legal-toc ol { list-style: none; margin: 0; padding: 0; }
+    .legal-toc li { margin: 0; }
+    .legal-toc li::before { content: none; }
+    .legal-toc a { display: block; padding: 6px 16px 6px 0; font-family: var(--font-sans); font-size: 14px; line-height: 1.45; color: var(--muted); text-decoration: none; }
+    .legal-toc a:hover { color: var(--ink-0); }
+    .legal-content { grid-column: 5 / 13; min-width: 0; }
+    @media (max-width: 1023px) {
+      .legal-layout { display: block; }
+      .legal-toc { display: none; }
+    }
+    @media (max-width: 767px) { .legal-wrapper.container { padding-inline: 20px; } }
+    /* Scan list type: index items separated by hairlines. */
+    .legal-toc li + li { border-top: 1px solid rgba(11,18,32,.08); }
+    .legal-toc a { padding-block: 9px; }

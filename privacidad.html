@@ -36,7 +36,7 @@
   <meta name="twitter:image" content="https://www.flowautoma.com/og-image-1200x630.png">
   <meta name="twitter:image:alt" content="Automa — Procesos que funcionan solos.">
 
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -46,10 +46,7 @@
   <link rel="preload" href="/fonts/geist-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
-  <!-- Geist Mono: only for the legal meta chips and table headers. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+  <noscript><style>[data-motion-state="ready"] :is(.doc-row,.doc-foot,.mini-row,.bubble,.ok-pill,.bar,.act-row,tbody tr,.import-row,.mail-row,.extract-head,.iso-badge,.pull p){opacity:1!important}</style></noscript>
 
   <style>
     /* Legal body styles, unchanged from the one-page version. Nav, footer,
@@ -202,6 +199,54 @@
       .legal-content h2 { margin-top: 44px; padding-top: 24px; }
       .info-card { grid-template-columns: 1fr; }
     }
+
+    /* ============================================================
+       V5b · Line budget on the legal pages (styling only, legal text untouched):
+       sections separated by space, not rules; tables keep only the separators
+       between rows; the info card becomes an open key/value grid.
+    ============================================================ */
+    .legal-hero { border-bottom: 0; padding-bottom: 24px; }
+    .legal-hero .meta-item { background: rgba(11,18,32,.045); border: 0; box-shadow: none; }
+    .legal-content h2 { border-top: 0; padding-top: 0; margin-top: 72px; }
+    .legal-content .table-wrap { border: 0; border-radius: 0; box-shadow: none; }
+    .legal-content table, .legal-content table thead tr { background: transparent; }
+    .legal-content table th:first-child, .legal-content table td:first-child { padding-left: 0; }
+    .info-card { background: transparent; border: 0; border-radius: 0; box-shadow: none; gap: 24px 40px; }
+    .info-card .info-row { background: transparent; padding: 0; }
+
+    /* ============================================================
+       Type tokens on the legal pages (styling only, legal text untouched).
+       Geist Mono is no longer used: chips and table headers use the sans tokens.
+    ============================================================ */
+    .legal-hero h1 { font-size: var(--t-title); line-height: var(--lh-display); letter-spacing: -0.02em; }
+    .legal-hero .back-link { font-family: var(--font-sans); font-size: var(--t-label); font-weight: 500; }
+    .legal-hero .meta-item { font-family: var(--font-sans); font-size: var(--t-small); line-height: var(--lh-small); font-weight: 400; }
+    .legal-content h2 { font-size: var(--t-sub); line-height: var(--lh-sub); letter-spacing: -0.01em; }
+    .legal-content h3 { font-family: var(--font-sans); font-size: var(--t-label); line-height: var(--lh-label); font-weight: 500; }
+    .legal-content p, .legal-content ul li, .info-card .info-value { font-size: var(--t-body); line-height: var(--lh-body); }
+    .legal-content strong, .legal-hero .meta-item strong { font-weight: 500; }
+    .legal-content table th, .info-card .info-label { font-family: var(--font-sans); font-size: var(--t-eyebrow); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; line-height: 1.4; }
+    .legal-content table td { font-size: var(--t-small); line-height: var(--lh-small); }
+    .legal-content strong, .legal-hero .meta-item strong { font-weight: inherit; color: var(--ink-0); }
+
+    /* ---------- Grid: header across the container, then 4/8 (index | text) ---------- */
+    .legal-wrapper.container { max-width: 1140px; padding-inline: 24px; }
+    .legal-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+    .legal-toc { grid-column: 1 / 5; position: sticky; top: 120px; padding-top: 52px; }
+    .legal-toc ol { list-style: none; margin: 0; padding: 0; }
+    .legal-toc li { margin: 0; }
+    .legal-toc li::before { content: none; }
+    .legal-toc a { display: block; padding: 6px 16px 6px 0; font-family: var(--font-sans); font-size: 14px; line-height: 1.45; color: var(--muted); text-decoration: none; }
+    .legal-toc a:hover { color: var(--ink-0); }
+    .legal-content { grid-column: 5 / 13; min-width: 0; }
+    @media (max-width: 1023px) {
+      .legal-layout { display: block; }
+      .legal-toc { display: none; }
+    }
+    @media (max-width: 767px) { .legal-wrapper.container { padding-inline: 20px; } }
+    /* Scan list type: index items separated by hairlines. */
+    .legal-toc li + li { border-top: 1px solid rgba(11,18,32,.08); }
+    .legal-toc a { padding-block: 9px; }
   </style>
 </head>
 
@@ -281,12 +326,13 @@
   </header>
 
   <main id="main" class="ruled">
-  <div class="legal-wrapper">
+  <div class="aurora is-paused" aria-hidden="true" data-motion="aurora" data-motion-kind="loop"><i></i><i></i><i></i></div>
+  <div class="legal-wrapper container">
 
     <!-- HERO -->
     <div class="legal-hero">
       <a href="/" class="back-link">← Volver al inicio</a>
-      <h1>Política de Privacidad<br><em class="accent">y Tratamiento de Datos Personales</em></h1>
+      <h1>Política de Privacidad<br><em class="accent">y Tratamiento de Datos&nbsp;Personales</em></h1>
       <div class="meta-row">
         <span class="meta-item"><strong>Versión:</strong> 1.0</span>
         <span class="meta-item"><strong>Fecha:</strong> Mayo 2026</span>
@@ -294,10 +340,30 @@
       </div>
     </div>
 
+    <div class="legal-layout">
+      <nav class="legal-toc" aria-label="Contenido">
+        <ol>
+          <li><a href="#s1">1. Identificación del Responsable del&nbsp;Tratamiento</a></li>
+          <li><a href="#s2">2. Marco Legal&nbsp;Aplicable</a></li>
+          <li><a href="#s3">3. Ámbito de&nbsp;Aplicación</a></li>
+          <li><a href="#s4">4. Datos Personales que&nbsp;Tratamos</a></li>
+          <li><a href="#s5">5. Finalidades del&nbsp;Tratamiento</a></li>
+          <li><a href="#s6">6. Base Legal del&nbsp;Tratamiento</a></li>
+          <li><a href="#s7">7. Transferencia de Datos a Terceros y&nbsp;Subprocesadores</a></li>
+          <li><a href="#s8">8. Derechos de los&nbsp;Titulares</a></li>
+          <li><a href="#s9">9. Medidas de&nbsp;Seguridad</a></li>
+          <li><a href="#s10">10. Conservación y Eliminación de&nbsp;Datos</a></li>
+          <li><a href="#s11">11. Cookies y Tecnologías de&nbsp;Rastreo</a></li>
+          <li><a href="#s12">12. Menores de&nbsp;Edad</a></li>
+          <li><a href="#s13">13. Cambios en esta&nbsp;Política</a></li>
+          <li><a href="#s14">14. Vigencia</a></li>
+        </ol>
+      </nav>
+
     <!-- CONTENT -->
     <div class="legal-content" id="contenido">
 
-      <h2>1. Identificación del Responsable del Tratamiento</h2>
+      <h2 id="s1">1. Identificación del Responsable del&nbsp;Tratamiento</h2>
       <div class="info-card">
         <div class="info-row">
           <span class="info-label">Razón social</span>
@@ -320,30 +386,30 @@
           <span class="info-value">Flowautoma.com</span>
         </div>
       </div>
-      <p>En adelante, "Automa", "nosotros" o "la Agencia".</p>
+      <p>En adelante, "Automa", "nosotros" o "la&nbsp;Agencia".</p>
 
-      <h2>2. Marco Legal Aplicable</h2>
-      <p>Esta Política se rige por las siguientes normas:</p>
+      <h2 id="s2">2. Marco Legal&nbsp;Aplicable</h2>
+      <p>Esta Política se rige por las siguientes&nbsp;normas:</p>
       <ul>
-        <li>Ley 1581 de 2012 — Régimen General de Protección de Datos Personales de Colombia</li>
-        <li>Decreto 1377 de 2013 — Reglamentario de la Ley 1581 de 2012</li>
-        <li>Ley 527 de 1999 — Comercio electrónico en Colombia</li>
-        <li>Reglamento (UE) 2016/679 (GDPR) — Aplicable cuando tratamos datos de personas ubicadas en la Unión Europea o España</li>
-        <li>Políticas de uso de datos de Meta Platforms, Inc., Anthropic PBC, Google LLC y Railway Technologies, en su calidad de subencargados o procesadores de datos</li>
+        <li>Ley 1581 de 2012 — Régimen General de Protección de Datos Personales de&nbsp;Colombia</li>
+        <li>Decreto 1377 de 2013 — Reglamentario de la Ley 1581 de&nbsp;2012</li>
+        <li>Ley 527 de 1999 — Comercio electrónico en&nbsp;Colombia</li>
+        <li>Reglamento (UE) 2016/679 (GDPR) — Aplicable cuando tratamos datos de personas ubicadas en la Unión Europea o&nbsp;España</li>
+        <li>Políticas de uso de datos de Meta Platforms, Inc., Anthropic PBC, Google LLC y Railway Technologies, en su calidad de subencargados o procesadores de&nbsp;datos</li>
       </ul>
-      <p>Cuando exista conflicto entre estas normas, aplicaremos el estándar de protección más alto en favor del titular.</p>
+      <p>Cuando exista conflicto entre estas normas, aplicaremos el estándar de protección más alto en favor del&nbsp;titular.</p>
 
-      <h2>3. Ámbito de Aplicación</h2>
-      <p>Esta Política aplica a:</p>
+      <h2 id="s3">3. Ámbito de&nbsp;Aplicación</h2>
+      <p>Esta Política aplica&nbsp;a:</p>
       <ul>
-        <li><strong style="color:var(--white)">Clientes empresariales:</strong> personas naturales o jurídicas que contratan los servicios de Automa directamente.</li>
-        <li><strong style="color:var(--white)">Usuarios finales de los sistemas automatizados:</strong> personas que interactúan con los chatbots, flujos de agendamiento, sistemas de seguimiento de leads u otras soluciones construidas por Automa para sus clientes.</li>
-        <li><strong style="color:var(--white)">Visitantes del sitio web</strong> y contactos comerciales de Automa.</li>
+        <li><strong style="color:var(--white)">Clientes empresariales:</strong> personas naturales o jurídicas que contratan los servicios de Automa&nbsp;directamente.</li>
+        <li><strong style="color:var(--white)">Usuarios finales de los sistemas automatizados:</strong> personas que interactúan con los chatbots, flujos de agendamiento, sistemas de seguimiento de leads u otras soluciones construidas por Automa para sus&nbsp;clientes.</li>
+        <li><strong style="color:var(--white)">Visitantes del sitio web</strong> y contactos comerciales de&nbsp;Automa.</li>
       </ul>
 
-      <h2>4. Datos Personales que Tratamos</h2>
+      <h2 id="s4">4. Datos Personales que&nbsp;Tratamos</h2>
 
-      <h3>4.1 Datos de clientes empresariales</h3>
+      <h3>4.1 Datos de clientes&nbsp;empresariales</h3>
       <div class="table-wrap">
         <table>
           <thead>
@@ -353,16 +419,16 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>Identificación</td><td>Nombre completo, tipo y número de documento</td></tr>
-            <tr><td>Contacto</td><td>Correo electrónico corporativo, teléfono, WhatsApp</td></tr>
-            <tr><td>Facturación</td><td>NIT o cédula, dirección de facturación, datos de contacto del área financiera</td></tr>
-            <tr><td>Operacionales</td><td>Información sobre los procesos del negocio necesaria para diseñar las automatizaciones</td></tr>
+            <tr><td>Identificación</td><td>Nombre completo, tipo y número de&nbsp;documento</td></tr>
+            <tr><td>Contacto</td><td>Correo electrónico corporativo, teléfono,&nbsp;WhatsApp</td></tr>
+            <tr><td>Facturación</td><td>NIT o cédula, dirección de facturación, datos de contacto del área&nbsp;financiera</td></tr>
+            <tr><td>Operacionales</td><td>Información sobre los procesos del negocio necesaria para diseñar las&nbsp;automatizaciones</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3>4.2 Datos de usuarios finales (tratados como Encargado)</h3>
-      <p>Estos datos son recopilados a través de los sistemas que construimos para nuestros clientes. El cliente es el responsable del Tratamiento; Automa actúa como Encargado.</p>
+      <h3>4.2 Datos de usuarios finales (tratados como&nbsp;Encargado)</h3>
+      <p>Estos datos son recopilados a través de los sistemas que construimos para nuestros clientes. El cliente es el responsable del Tratamiento; Automa actúa como&nbsp;Encargado.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -372,38 +438,38 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>Identificación básica</td><td>Nombre, número de teléfono de WhatsApp</td></tr>
-            <tr><td>Comunicaciones</td><td>Contenido de mensajes intercambiados con chatbots o asistentes automatizados</td></tr>
-            <tr><td>Comportamiento comercial</td><td>Intención de compra, productos consultados, etapa en el proceso de venta</td></tr>
-            <tr><td>Operativos del negocio</td><td>Citas agendadas, pedidos, estado de leads, datos de seguimiento postventa</td></tr>
+            <tr><td>Identificación básica</td><td>Nombre, número de teléfono de&nbsp;WhatsApp</td></tr>
+            <tr><td>Comunicaciones</td><td>Contenido de mensajes intercambiados con chatbots o asistentes&nbsp;automatizados</td></tr>
+            <tr><td>Comportamiento comercial</td><td>Intención de compra, productos consultados, etapa en el proceso de&nbsp;venta</td></tr>
+            <tr><td>Operativos del&nbsp;negocio</td><td>Citas agendadas, pedidos, estado de leads, datos de seguimiento&nbsp;postventa</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3>4.3 Datos que NO tratamos</h3>
-      <p>Automa no recopila ni trata datos sensibles en los términos del artículo 6 de la Ley 1581 de 2012, tales como datos de salud, origen racial, orientación sexual, datos biométricos o afiliación política, salvo que el cliente opere en el sector salud y así lo haya informado expresamente.</p>
+      <h3>4.3 Datos que NO&nbsp;tratamos</h3>
+      <p>Automa no recopila ni trata datos sensibles en los términos del artículo 6 de la Ley 1581 de 2012, tales como datos de salud, origen racial, orientación sexual, datos biométricos o afiliación política, salvo que el cliente opere en el sector salud y así lo haya informado&nbsp;expresamente.</p>
 
-      <h2>5. Finalidades del Tratamiento</h2>
+      <h2 id="s5">5. Finalidades del&nbsp;Tratamiento</h2>
 
-      <h3>Para datos de clientes empresariales</h3>
+      <h3>Para datos de clientes&nbsp;empresariales</h3>
       <ul>
-        <li>Gestionar la relación contractual: cotización, contratación, facturación y soporte.</li>
-        <li>Diseñar, construir y mantener los flujos de automatización contratados.</li>
-        <li>Enviar comunicaciones relacionadas con el servicio: actualizaciones, alertas de sistema, renovaciones.</li>
-        <li>Cumplir obligaciones legales, contables y tributarias ante la DIAN y demás autoridades colombianas.</li>
-        <li>Mejorar nuestros servicios a partir del análisis de los proyectos ejecutados (únicamente con datos anonimizados o agregados).</li>
+        <li>Gestionar la relación contractual: cotización, contratación, facturación y&nbsp;soporte.</li>
+        <li>Diseñar, construir y mantener los flujos de automatización&nbsp;contratados.</li>
+        <li>Enviar comunicaciones relacionadas con el servicio: actualizaciones, alertas de sistema,&nbsp;renovaciones.</li>
+        <li>Cumplir obligaciones legales, contables y tributarias ante la DIAN y demás autoridades&nbsp;colombianas.</li>
+        <li>Mejorar nuestros servicios a partir del análisis de los proyectos ejecutados (únicamente con datos anonimizados o&nbsp;agregados).</li>
       </ul>
 
-      <h3>5.2 Para datos de usuarios finales (como Encargado)</h3>
+      <h3>5.2 Para datos de usuarios finales (como&nbsp;Encargado)</h3>
       <ul>
-        <li>Ejecutar los flujos automatizados instruidos por el cliente: atención por WhatsApp, agendamiento, seguimiento de leads, notificaciones operativas.</li>
-        <li>Procesar lenguaje natural a través de modelos de inteligencia artificial para generar respuestas automatizadas.</li>
-        <li>Registrar y almacenar conversaciones e interacciones según las instrucciones del cliente.</li>
-        <li>Transferir datos a los subprocesadores necesarios para la operación del servicio (ver numeral 7).</li>
+        <li>Ejecutar los flujos automatizados instruidos por el cliente: atención por WhatsApp, agendamiento, seguimiento de leads, notificaciones&nbsp;operativas.</li>
+        <li>Procesar lenguaje natural a través de modelos de inteligencia artificial para generar respuestas&nbsp;automatizadas.</li>
+        <li>Registrar y almacenar conversaciones e interacciones según las instrucciones del&nbsp;cliente.</li>
+        <li>Transferir datos a los subprocesadores necesarios para la operación del servicio (ver numeral&nbsp;7).</li>
       </ul>
-      <p>Automa no utilizará los datos de usuarios finales para fines propios, distintos a los instruidos por el cliente responsable.</p>
+      <p>Automa no utilizará los datos de usuarios finales para fines propios, distintos a los instruidos por el cliente&nbsp;responsable.</p>
 
-      <h2>6. Base Legal del Tratamiento</h2>
+      <h2 id="s6">6. Base Legal del&nbsp;Tratamiento</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -415,36 +481,36 @@
           </thead>
           <tbody>
             <tr>
-              <td>Datos de clientes para ejecución del contrato</td>
-              <td>Ejecución de relación contractual (Art. 10, Ley 1581)</td>
-              <td>Art. 6.1(b) GDPR</td>
+              <td>Datos de clientes para ejecución del&nbsp;contrato</td>
+              <td>Ejecución de relación contractual (Art. 10, Ley&nbsp;1581)</td>
+              <td>Art. 6.1(b)&nbsp;GDPR</td>
             </tr>
             <tr>
-              <td>Datos de usuarios finales de sistemas automatizados</td>
-              <td>Autorización de la titular obtenida por el cliente responsable</td>
-              <td>Art. 6.1(a) o (b) GDPR según contexto</td>
+              <td>Datos de usuarios finales de sistemas&nbsp;automatizados</td>
+              <td>Autorización de la titular obtenida por el cliente&nbsp;responsable</td>
+              <td>Art. 6.1(a) o (b) GDPR según&nbsp;contexto</td>
             </tr>
             <tr>
-              <td>Facturación y cumplimiento tributario</td>
+              <td>Facturación y cumplimiento&nbsp;tributario</td>
               <td>Obligación legal</td>
-              <td>Art. 6.1(c) GDPR</td>
+              <td>Art. 6.1(c)&nbsp;GDPR</td>
             </tr>
             <tr>
-              <td>Comunicaciones comerciales de Automa</td>
+              <td>Comunicaciones comerciales de&nbsp;Automa</td>
               <td>Consentimiento</td>
-              <td>Art. 6.1(a) GDPR</td>
+              <td>Art. 6.1(a)&nbsp;GDPR</td>
             </tr>
             <tr>
-              <td>Mejora de servicios con datos anonimizados</td>
-              <td>Datos no personales tras anonimización</td>
-              <td>Art. 6.1(f) GDPR</td>
+              <td>Mejora de servicios con datos&nbsp;anonimizados</td>
+              <td>Datos no personales tras&nbsp;anonimización</td>
+              <td>Art. 6.1(f)&nbsp;GDPR</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>7. Transferencia de Datos a Terceros y Subprocesadores</h2>
-      <p>Para prestar nuestros servicios, Automa utiliza herramientas de terceros que actúan como subencargados o procesadores de datos. Al contratar con Automa o interactuar con sus sistemas, usted reconoce que sus datos podrán ser transferidos a:</p>
+      <h2 id="s7">7. Transferencia de Datos a Terceros y&nbsp;Subprocesadores</h2>
+      <p>Para prestar nuestros servicios, Automa utiliza herramientas de terceros que actúan como subencargados o procesadores de datos. Al contratar con Automa o interactuar con sus sistemas, usted reconoce que sus datos podrán ser transferidos&nbsp;a:</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -457,37 +523,37 @@
           </thead>
           <tbody>
             <tr>
-              <td>Anthropic PBC (Claude API)</td>
+              <td>Anthropic PBC (Claude&nbsp;API)</td>
               <td>Estados Unidos</td>
-              <td>Procesamiento de lenguaje natural e IA generativa</td>
+              <td>Procesamiento de lenguaje natural e IA&nbsp;generativa</td>
               <td><a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener noreferrer">anthropic.com/privacy</a></td>
             </tr>
             <tr>
-              <td>Meta Platforms, Inc. (WhatsApp Business API)</td>
+              <td>Meta Platforms, Inc. (WhatsApp Business&nbsp;API)</td>
               <td>Estados Unidos</td>
-              <td>Transmisión de mensajes de WhatsApp</td>
+              <td>Transmisión de mensajes de&nbsp;WhatsApp</td>
               <td><a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener noreferrer">facebook.com/privacy/policy</a></td>
             </tr>
             <tr>
-              <td>Google LLC (Google Sheets, Google Workspace)</td>
+              <td>Google LLC (Google Sheets, Google&nbsp;Workspace)</td>
               <td>Estados Unidos</td>
-              <td>Almacenamiento de datos operativos y bases de datos ligeras</td>
+              <td>Almacenamiento de datos operativos y bases de datos&nbsp;ligeras</td>
               <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a></td>
             </tr>
             <tr>
-              <td>Railway Technologies, Inc.</td>
+              <td>Railway Technologies,&nbsp;Inc.</td>
               <td>Estados Unidos</td>
-              <td>Infraestructura de servidores donde corren los flujos n8n</td>
+              <td>Infraestructura de servidores donde corren los flujos&nbsp;n8n</td>
               <td><a href="https://railway.app/legal/privacy" target="_blank" rel="noopener noreferrer">railway.app/legal/privacy</a></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p>Transferencias internacionales de datos: Todos los proveedores anteriores tienen sede en Estados Unidos. Para titulares colombianos, estas transferencias se realizan bajo el marco del artículo 26 de la Ley 1581 de 2012. Para titulares en la Unión Europea o España, Automa verificará que existan garantías adecuadas conforme al Capítulo V del GDPR (Cláusulas Contractuales Tipo o equivalentes).</p>
-      <p>Automa no vende, cede ni comercializa datos personales a terceros con fines distintos a los descritos en esta Política.</p>
+      <p>Transferencias internacionales de datos: Todos los proveedores anteriores tienen sede en Estados Unidos. Para titulares colombianos, estas transferencias se realizan bajo el marco del artículo 26 de la Ley 1581 de 2012. Para titulares en la Unión Europea o España, Automa verificará que existan garantías adecuadas conforme al Capítulo V del GDPR (Cláusulas Contractuales Tipo o&nbsp;equivalentes).</p>
+      <p>Automa no vende, cede ni comercializa datos personales a terceros con fines distintos a los descritos en esta&nbsp;Política.</p>
 
-      <h2>8. Derechos de los Titulares</h2>
-      <p>Conforme a la Ley 1581 de 2012 y al GDPR (para titulares europeos), usted tiene los siguientes derechos:</p>
+      <h2 id="s8">8. Derechos de los&nbsp;Titulares</h2>
+      <p>Conforme a la Ley 1581 de 2012 y al GDPR (para titulares europeos), usted tiene los siguientes&nbsp;derechos:</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -497,43 +563,43 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>Acceso</td><td>Conocer qué datos personales suyos tratamos y cómo los usamos</td></tr>
-            <tr><td>Rectificación</td><td>Solicitar la corrección de datos inexactos o incompletos</td></tr>
-            <tr><td>Supresión</td><td>Solicitar la eliminación de sus datos cuando no exista obligación legal de conservarlos</td></tr>
-            <tr><td>Revocación del consentimiento</td><td>Retirar su autorización para el tratamiento, sin efectos retroactivos</td></tr>
-            <tr><td>Oposición</td><td>Oponerse al tratamiento para finalidades específicas, como comunicaciones comerciales</td></tr>
-            <tr><td>Portabilidad (GDPR)</td><td>Recibir sus datos en formato estructurado y legible por máquina</td></tr>
-            <tr><td>Limitación del tratamiento (GDPR)</td><td>Solicitar que restrinjamos el uso de sus datos en ciertos supuestos</td></tr>
-            <tr><td>No ser objeto de decisiones automatizadas</td><td>Solicitar intervención humana cuando una decisión automatizada le afecte significativamente</td></tr>
+            <tr><td>Acceso</td><td>Conocer qué datos personales suyos tratamos y cómo los&nbsp;usamos</td></tr>
+            <tr><td>Rectificación</td><td>Solicitar la corrección de datos inexactos o&nbsp;incompletos</td></tr>
+            <tr><td>Supresión</td><td>Solicitar la eliminación de sus datos cuando no exista obligación legal de&nbsp;conservarlos</td></tr>
+            <tr><td>Revocación del&nbsp;consentimiento</td><td>Retirar su autorización para el tratamiento, sin efectos&nbsp;retroactivos</td></tr>
+            <tr><td>Oposición</td><td>Oponerse al tratamiento para finalidades específicas, como comunicaciones&nbsp;comerciales</td></tr>
+            <tr><td>Portabilidad (GDPR)</td><td>Recibir sus datos en formato estructurado y legible por&nbsp;máquina</td></tr>
+            <tr><td>Limitación del tratamiento&nbsp;(GDPR)</td><td>Solicitar que restrinjamos el uso de sus datos en ciertos&nbsp;supuestos</td></tr>
+            <tr><td>No ser objeto de decisiones&nbsp;automatizadas</td><td>Solicitar intervención humana cuando una decisión automatizada le afecte&nbsp;significativamente</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3>8.1 Cómo ejercer sus derechos</h3>
+      <h3>8.1 Cómo ejercer sus&nbsp;derechos</h3>
       <p>Envíe su solicitud a: <strong style="color:var(--accent-light)">flowautomainfo@gmail.com</strong><br>
-      Incluya: nombre completo, documento de identidad, descripción clara de su solicitud y, si aplica, el nombre de la empresa cliente de Automa con la que está relacionado.</p>
-      <p><strong style="color:var(--white)">Tiempos de respuesta:</strong></p>
+      Incluya: nombre completo, documento de identidad, descripción clara de su solicitud y, si aplica, el nombre de la empresa cliente de Automa con la que está&nbsp;relacionado.</p>
+      <p><strong style="color:var(--white)">Tiempos de&nbsp;respuesta:</strong></p>
       <ul>
-        <li>Colombia (Ley 1581): 10 días hábiles para responder; 8 días hábiles adicionales si se necesita más tiempo, informando al titular.</li>
-        <li>GDPR: 30 días calendario, prorrogables por 2 meses adicionales en casos complejos.</li>
+        <li>Colombia (Ley 1581): 10 días hábiles para responder; 8 días hábiles adicionales si se necesita más tiempo, informando al&nbsp;titular.</li>
+        <li>GDPR: 30 días calendario, prorrogables por 2 meses adicionales en casos&nbsp;complejos.</li>
       </ul>
-      <p>Ante incumplimiento, el titular puede acudir a:</p>
+      <p>Ante incumplimiento, el titular puede acudir&nbsp;a:</p>
       <ul>
-        <li>Colombia: Superintendencia de Industria y Comercio (SIC) — www.sic.gov.co</li>
-        <li>Unión Europea / España: Autoridad de control del país de residencia del titular (ej. AEPD en España)</li>
-      </ul>
-
-      <h2>9. Medidas de Seguridad</h2>
-      <p>Automa implementa medidas técnicas y organizativas para proteger los datos personales contra acceso no autorizado, pérdida, alteración o destrucción:</p>
-      <ul>
-        <li><strong style="color:var(--white)">Cifrado en tránsito:</strong> todas las comunicaciones entre sistemas usan HTTPS/TLS.</li>
-        <li><strong style="color:var(--white)">Acceso restringido:</strong> solo el personal autorizado accede a los datos de cada cliente.</li>
-        <li><strong style="color:var(--white)">Aislamiento por cliente:</strong> cada cliente opera en flujos separados; sus datos no se mezclan con los de otros clientes.</li>
-        <li>Sin almacenamiento permanente de conversaciones en servidores propios de Automa salvo instrucción expresa del cliente.</li>
-        <li>Revisión periódica de permisos y accesos a los sistemas n8n y herramientas conectadas.</li>
+        <li>Colombia: Superintendencia de Industria y Comercio (SIC) —&nbsp;www.sic.gov.co</li>
+        <li>Unión Europea / España: Autoridad de control del país de residencia del titular (ej. AEPD en&nbsp;España)</li>
       </ul>
 
-      <h2>10. Conservación y Eliminación de Datos</h2>
+      <h2 id="s9">9. Medidas de&nbsp;Seguridad</h2>
+      <p>Automa implementa medidas técnicas y organizativas para proteger los datos personales contra acceso no autorizado, pérdida, alteración o&nbsp;destrucción:</p>
+      <ul>
+        <li><strong style="color:var(--white)">Cifrado en tránsito:</strong> todas las comunicaciones entre sistemas usan&nbsp;HTTPS/TLS.</li>
+        <li><strong style="color:var(--white)">Acceso restringido:</strong> solo el personal autorizado accede a los datos de cada&nbsp;cliente.</li>
+        <li><strong style="color:var(--white)">Aislamiento por cliente:</strong> cada cliente opera en flujos separados; sus datos no se mezclan con los de otros&nbsp;clientes.</li>
+        <li>Sin almacenamiento permanente de conversaciones en servidores propios de Automa salvo instrucción expresa del&nbsp;cliente.</li>
+        <li>Revisión periódica de permisos y accesos a los sistemas n8n y herramientas&nbsp;conectadas.</li>
+      </ul>
+
+      <h2 id="s10">10. Conservación y Eliminación de&nbsp;Datos</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -545,53 +611,54 @@
           </thead>
           <tbody>
             <tr>
-              <td>Datos de clientes (contractuales y facturación)</td>
-              <td>10 años desde la terminación del contrato</td>
-              <td>Obligación tributaria y contable (DIAN)</td>
+              <td>Datos de clientes (contractuales y&nbsp;facturación)</td>
+              <td>10 años desde la terminación del&nbsp;contrato</td>
+              <td>Obligación tributaria y contable&nbsp;(DIAN)</td>
             </tr>
             <tr>
-              <td>Datos de usuarios finales (durante el servicio activo)</td>
-              <td>Mientras el contrato con el cliente esté vigente</td>
-              <td>Instrucción del cliente responsable</td>
+              <td>Datos de usuarios finales (durante el servicio&nbsp;activo)</td>
+              <td>Mientras el contrato con el cliente esté&nbsp;vigente</td>
+              <td>Instrucción del cliente&nbsp;responsable</td>
             </tr>
             <tr>
-              <td>Datos de usuarios finales (tras terminación del contrato)</td>
-              <td>Máximo 30 días calendario</td>
-              <td>Se eliminan o entregan al cliente</td>
+              <td>Datos de usuarios finales (tras terminación del&nbsp;contrato)</td>
+              <td>Máximo 30 días&nbsp;calendario</td>
+              <td>Se eliminan o entregan al&nbsp;cliente</td>
             </tr>
             <tr>
-              <td>Comunicaciones comerciales propias</td>
-              <td>Hasta revocación del consentimiento</td>
-              <td>Solicitud del titular</td>
+              <td>Comunicaciones comerciales&nbsp;propias</td>
+              <td>Hasta revocación del&nbsp;consentimiento</td>
+              <td>Solicitud del&nbsp;titular</td>
             </tr>
             <tr>
-              <td>Logs y registros de sistema</td>
+              <td>Logs y registros de&nbsp;sistema</td>
               <td>6 meses</td>
-              <td>Gestión de incidentes y soporte técnico</td>
+              <td>Gestión de incidentes y soporte&nbsp;técnico</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p>Tras el vencimiento de estos plazos, los datos serán eliminados de forma segura o anonimizados de manera irreversible.</p>
+      <p>Tras el vencimiento de estos plazos, los datos serán eliminados de forma segura o anonimizados de manera&nbsp;irreversible.</p>
 
-      <h2>11. Cookies y Tecnologías de Rastreo</h2>
-      <p>Esta sección aplica únicamente al sitio web de Automa.</p>
-      <p>Nuestro sitio web puede utilizar cookies técnicas necesarias para su funcionamiento. Si utilizamos cookies analíticas o de terceros (Google Analytics, Meta Pixel, etc.), lo informaremos mediante un banner de cookies al ingresar al sitio, donde podrá gestionar sus preferencias.</p>
+      <h2 id="s11">11. Cookies y Tecnologías de&nbsp;Rastreo</h2>
+      <p>Esta sección aplica únicamente al sitio web de&nbsp;Automa.</p>
+      <p>Nuestro sitio web puede utilizar cookies técnicas necesarias para su funcionamiento. Si utilizamos cookies analíticas o de terceros (Google Analytics, Meta Pixel, etc.), lo informaremos mediante un banner de cookies al ingresar al sitio, donde podrá gestionar sus&nbsp;preferencias.</p>
 
-      <h2>12. Menores de Edad</h2>
-      <p>Los servicios de Automa están dirigidos exclusivamente a empresas y personas mayores de 18 años. No recopilamos ni tratamos intencionalmente datos de menores de edad. Si un menor ha proporcionado datos a través de alguno de los sistemas que operamos, el titular o su representante legal puede solicitarnos su eliminación inmediata a través del correo indicado en el numeral 1.</p>
+      <h2 id="s12">12. Menores de&nbsp;Edad</h2>
+      <p>Los servicios de Automa están dirigidos exclusivamente a empresas y personas mayores de 18 años. No recopilamos ni tratamos intencionalmente datos de menores de edad. Si un menor ha proporcionado datos a través de alguno de los sistemas que operamos, el titular o su representante legal puede solicitarnos su eliminación inmediata a través del correo indicado en el numeral&nbsp;1.</p>
 
-      <h2>13. Cambios en esta Política</h2>
-      <p>Automa podrá modificar esta Política para reflejar cambios normativos, operativos o en las herramientas que utilizamos. Cuando los cambios sean sustanciales:</p>
+      <h2 id="s13">13. Cambios en esta&nbsp;Política</h2>
+      <p>Automa podrá modificar esta Política para reflejar cambios normativos, operativos o en las herramientas que utilizamos. Cuando los cambios sean&nbsp;sustanciales:</p>
       <ul>
-        <li>Notificaremos a nuestros clientes por correo electrónico con al menos 15 días de anticipación.</li>
-        <li>Publicaremos la versión actualizada en nuestro sitio web con la fecha de entrada en vigor.</li>
+        <li>Notificaremos a nuestros clientes por correo electrónico con al menos 15 días de&nbsp;anticipación.</li>
+        <li>Publicaremos la versión actualizada en nuestro sitio web con la fecha de entrada en&nbsp;vigor.</li>
       </ul>
-      <p>El uso continuado de los servicios tras la notificación implica aceptación de los cambios.</p>
+      <p>El uso continuado de los servicios tras la notificación implica aceptación de los&nbsp;cambios.</p>
 
-      <h2>14. Vigencia</h2>
-      <p>Esta Política rige a partir del 19 de mayo de 2026 y deroga cualquier versión anterior.</p>
+      <h2 id="s14">14. Vigencia</h2>
+      <p>Esta Política rige a partir del 19 de mayo de 2026 y deroga cualquier versión&nbsp;anterior.</p>
 
+    </div>
     </div>
   </div>
   </main>
@@ -605,7 +672,6 @@
         <div class="footer-brand">
           <p class="wordmark"><svg class="logo" viewBox="0 0 169.23 37.44" width="135.6" height="30" role="img" aria-label="Automa"><use href="#logo-automa"/></svg></p>
           <p class="small">Automatización con inteligencia artificial para negocios reales. Bogotá, Colombia.</p>
-          <a class="footer-wa js-wa" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
         </div>
         <nav class="footer-nav" aria-label="Navegación del pie de página">
           <p class="footer-h">Navegación</p>

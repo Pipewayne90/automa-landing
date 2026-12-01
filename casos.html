@@ -10,7 +10,7 @@
   <meta name="description" content="Un restaurante, dos fondos de inversión y un distribuidor de repuestos diésel. Sistemas con inteligencia artificial entregados y operando hoy.">
   <meta name="author" content="Juan Campo">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)">
 
   <!-- ===================== CANONICAL & HREFLANG ===================== -->
@@ -48,6 +48,7 @@
   <link rel="preload" href="/fonts/geist-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  <noscript><style>[data-motion-state="ready"] :is(.doc-row,.doc-foot,.mini-row,.bubble,.ok-pill,.bar,.act-row,tbody tr,.import-row,.mail-row,.extract-head,.iso-badge,.pull p){opacity:1!important}</style></noscript>
 </head>
 
 <body data-wa="casos">
@@ -95,7 +96,7 @@
         <div class="nav-links" id="navLinks">
           <a href="/asesoria">Asesoría</a>
           <a href="/soluciones">Soluciones</a>
-          <a href="/casos" class="active" aria-current="page">Casos</a>
+          <a href="/casos" class="active" aria-current="page">Casos<span class="nav-ind" aria-hidden="true"></span></a>
           <a href="/precios">Precios</a>
           <a href="/nosotros">Nosotros</a>
         </div>
@@ -126,6 +127,7 @@
   </header>
 
   <main id="main" class="ruled">
+  <div class="aurora is-paused" aria-hidden="true" data-motion="aurora" data-motion-kind="loop"><i></i><i></i><i></i></div>
 
     <!-- ============================================================
          CASOS — light page: header with a project index, editorial rows
@@ -144,196 +146,217 @@
             </a>
             </div>
           </div>
-          <!-- Index of the four projects (desktop). Below 1024px the tabs do this job. -->
-          <nav class="case-index reveal" aria-label="Índice de proyectos">
-            <a href="#case1"><span class="ci-sector">Restaurante</span><span class="ci-title">Pedidos por WhatsApp que se atienden solos</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-            <a href="#case2"><span class="ci-sector">Fondo de inversión inmobiliario</span><span class="ci-title">La posición de cada socio, al día y en un solo lugar</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-            <a href="#case3"><span class="ci-sector">Fondo de inversión</span><span class="ci-title">Nueve socios, cada fondo con sus datos aparte</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-            <a href="#case4"><span class="ci-sector">Distribuidor de repuestos diésel</span><span class="ci-title">Análisis de importaciones que llega solo por correo</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-          </nav>
         </div>
+      </div>
 
-        <!-- Below 1024px the four cases become tabs; on desktop the tablist is hidden. -->
-        <div class="case-tabs four" role="tablist" aria-label="Proyectos entregados">
-          <button type="button" class="case-tab" role="tab" id="tabCase1" aria-controls="case1" aria-selected="true">Restaurante</button>
-          <button type="button" class="case-tab" role="tab" id="tabCase2" aria-controls="case2" aria-selected="false" tabindex="-1">Fondo inmobiliario</button>
-          <button type="button" class="case-tab" role="tab" id="tabCase3" aria-controls="case3" aria-selected="false" tabindex="-1">Fondo de inversión</button>
-          <button type="button" class="case-tab" role="tab" id="tabCase4" aria-controls="case4" aria-selected="false" tabindex="-1">Repuestos</button>
-        </div>
-
-        <div class="case-list">
-          <article class="case case-row reveal" id="case1">
-            <div class="case-copy">
-              <p class="case-meta"><span class="case-sector">Restaurante</span><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span></p>
+      <!-- Demo/prueba: one large white card on a mint panel. Left 4/12: the projects as navigation rows
+           (ARIA tabs set up by site.js; without JS they are plain anchors). Right 8/12: the selected sheet. -->
+      <div class="panel-mint casos-panel">
+        <div class="container">
+          <div class="ficha-card reveal">
+            <div class="ficha-nav">
+              <div class="case-index" id="caseIndex" aria-label="Proyectos entregados">
+                <a class="ci-row" id="tabCase1" href="#case1"><span class="ci-sector">Restaurante</span><span class="ci-title">Pedidos por WhatsApp que se atienden solos</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+                <a class="ci-row" id="tabCase2" href="#case2"><span class="ci-sector">Fondo de inversión inmobiliario</span><span class="ci-title">La posición de cada socio, al día y en un solo lugar</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+                <a class="ci-row" id="tabCase3" href="#case3"><span class="ci-sector">Fondo de inversión</span><span class="ci-title">Nueve socios, cada fondo con sus datos aparte</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+                <a class="ci-row" id="tabCase4" href="#case4"><span class="ci-sector">Distribuidor de repuestos diésel</span><span class="ci-title">Análisis de importaciones que llega solo por correo</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+              </div>
+              <!-- Previous / next case (same selection as the rows: hash, demo). Shown only once the tabs are active. -->
+              <div class="ficha-step">
+                <button type="button" class="ficha-step-btn" id="casePrev"><svg class="flip" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>Anterior</button>
+                <button type="button" class="ficha-step-btn" id="caseNext">Siguiente<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+              </div>
+              <div class="ficha-cta">
+                <p class="ficha-cta-title">¿Quieres algo así para tu negocio?</p>
+                <p class="small">Cuéntanos tu caso y te decimos cómo lo haríamos.</p>
+                <a class="btn btn-secondary js-wa" data-wa-inline href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
+              Escríbenos por WhatsApp
+            </a>
+              </div>
+            </div>
+            <div class="case-list" id="caseList">
+          <article class="case case-row ficha" id="case1" data-motion="caso-1" data-motion-group="casos" data-motion-kind="once" data-motion-state="ready">
+            <div class="ficha-visual">
+              <div class="ficha-media ficha-media--chat">
+                <div class="wa-mock" data-mock>
+                  <div class="wa-head">
+                    <span class="wa-avatar" aria-hidden="true">R</span>
+                    <span><span class="wa-name">Restaurante</span><span class="wa-status">en línea</span></span>
+                  </div>
+                  <p class="bubble in">Buenas, quiero 2 bandejas paisas a domicilio<time>7:42 p. m.</time></p>
+                  <p class="bubble out">Claro. 2 bandejas paisas $56.000 más $5.000 de domicilio. Total $61.000. ¿Te la enviamos a la dirección de siempre?<time>7:42 p. m.</time></p>
+                  <p class="bubble in">Sí, la misma<time>7:43 p. m.</time></p>
+                  <p class="bubble out">Perfecto. Puedes pagar por Nequi y me envías el comprobante.<time>7:43 p. m.</time></p>
+                  <div class="bubble in">
+                    <span class="img-bubble" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M5 2h14v20l-2.3-1.6-2.4 1.6-2.3-1.6L9.7 22l-2.4-1.6L5 22z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+                      <small>comprobante.jpg</small>
+                    </span>
+                    <time>7:45 p. m.</time>
+                  </div>
+                  <p class="bubble out"><svg class="inline-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Pago verificado. Tu pedido ya está en cocina. Llega en 35 minutos.<time>7:45 p. m.</time></p>
+                  <span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+              </div>
+              <p class="caption">Recreación ilustrativa</p>
+            </div>
+            <div class="ficha-head">
+              <div class="case-meta"><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span><span class="case-sector">Restaurante</span></div>
               <h2 class="case-title">Pedidos por WhatsApp que se atienden solos</h2>
-              <p class="body">Un asistente de WhatsApp entiende el pedido, confirma disponibilidad y calcula el total. Después verifica el comprobante de pago y manda la comanda a cocina. El restaurante solo cocina.</p>
-              <p class="body case-made">Hecho con: WhatsApp Business, Claude, n8n y Supabase.</p>
             </div>
-            <div class="case-visual">
-              <div class="mock-panel mock-panel--chat">
-  <div class="wa-mock" data-mock>
-    <div class="wa-head">
-      <span class="wa-avatar" aria-hidden="true">R</span>
-      <span><span class="wa-name">Restaurante</span><span class="wa-status">en línea</span></span>
-    </div>
-    <p class="bubble in">Buenas, quiero 2 bandejas paisas a domicilio<time>7:42 p. m.</time></p>
-    <p class="bubble out">Claro. 2 bandejas paisas $56.000 más $5.000 de domicilio. Total $61.000. ¿Te la enviamos a la dirección de siempre?<time>7:42 p. m.</time></p>
-    <p class="bubble in">Sí, la misma<time>7:43 p. m.</time></p>
-    <p class="bubble out">Perfecto. Puedes pagar por Nequi y me envías el comprobante.<time>7:43 p. m.</time></p>
-    <div class="bubble in">
-      <span class="img-bubble" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M5 2h14v20l-2.3-1.6-2.4 1.6-2.3-1.6L9.7 22l-2.4-1.6L5 22z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
-        <small>comprobante.jpg</small>
-      </span>
-      <time>7:45 p. m.</time>
-    </div>
-    <p class="bubble out"><svg class="inline-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Pago verificado. Tu pedido ya está en cocina. Llega en 35 minutos.<time>7:45 p. m.</time></p>
-    <span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>
-  </div>
+            <dl class="ficha-dl">
+              <div><dt>Antes</dt><dd>Cada pedido por WhatsApp lo tomaba una persona, uno por&nbsp;uno.</dd></div>
+              <div><dt>Ahora</dt><dd>El asistente toma el pedido, calcula el total, verifica el pago y manda la comanda a&nbsp;cocina.</dd></div>
+              <div><dt>Hecho con</dt><dd>WhatsApp Business, Claude, n8n y&nbsp;Supabase.</dd></div>
+            </dl>
+          </article>
+
+          <article class="case case-row ficha" id="case2" data-motion="caso-2" data-motion-group="casos" data-motion-kind="once" data-motion-state="ready">
+            <div class="ficha-visual">
+              <div class="ficha-media ficha-media--dash">
+                <div class="dash" data-mock role="img" aria-label="Plataforma del fondo de inversión inmobiliario: estado del fondo, 5 socios y actividad reciente">
+                  <div class="dash-top" aria-hidden="true">
+                    <span class="dash-name">Fondo inmobiliario</span>
+                    <span class="avatars">
+                      <i style="background:#047857"></i><i style="background:#374151"></i><i style="background:#1F2937"></i>
+                      <span class="plus-chip">+2</span>
+                    </span>
+                  </div>
+                  <div class="stats" aria-hidden="true">
+                    <div class="stat"><p class="stat-label">Capital</p><span class="skel"></span></div>
+                    <div class="stat"><p class="stat-label">Propiedades</p><span class="skel" style="width:48%"></span></div>
+                    <div class="stat"><p class="stat-label">Socios</p><p class="stat-val">5</p></div>
+                  </div>
+                  <div class="chart" aria-hidden="true">
+                    <span class="bar" style="height:58%"></span>
+                    <span class="bar" style="height:80%"></span>
+                    <span class="bar" style="height:46%"></span>
+                    <span class="bar" style="height:70%"></span>
+                    <span class="bar" style="height:52%"></span>
+                    <span class="bar" style="height:64%"></span>
+                  </div>
+                  <div class="chart-axis" aria-hidden="true"></div>
+                  <div class="chart-labels" aria-hidden="true"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span></div>
+                  <div class="act-row" aria-hidden="true"><span class="act-left"><i style="background:#10B981"></i>Operación registrada</span><span class="act-time">hace 2 h</span></div>
+                  <div class="act-row" aria-hidden="true"><span class="act-left"><i style="background:#8B95A7"></i>Reporte generado</span><span class="act-time">hace 1 d</span></div>
+                  <div class="act-row" aria-hidden="true"><span class="act-left"><i style="background:#374151"></i>Nuevo inmueble</span><span class="act-time">hace 3 d</span></div>
+                </div>
               </div>
               <p class="caption">Recreación ilustrativa</p>
             </div>
-          </article>
-
-          <article class="case case-row flip reveal" id="case2">
-            <div class="case-copy">
-              <p class="case-meta"><span class="case-sector">Fondo de inversión inmobiliario</span><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span></p>
+            <div class="ficha-head">
+              <div class="case-meta"><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span><span class="case-sector">Fondo de inversión inmobiliario</span></div>
               <h2 class="case-title">La posición de cada socio, al día y en un solo lugar</h2>
-              <p class="body">Cinco socios entran a una sola plataforma que consolida el estado del fondo. Registra cada compra y venta de inmuebles y muestra la posición de cada socio en tiempo real. Se acabaron los archivos de Excel desactualizados.</p>
-              <p class="body case-made">Hecho con: React, Supabase y Claude.</p>
             </div>
-            <div class="case-visual">
-              <div class="mock-panel mock-panel--dash">
-  <div class="dash" data-mock role="img" aria-label="Plataforma del fondo de inversión inmobiliario: estado del fondo, 5 socios y actividad reciente">
-    <div class="dash-top" aria-hidden="true">
-      <span class="dash-name">Fondo inmobiliario</span>
-      <span class="avatars">
-        <i style="background:#047857"></i><i style="background:#374151"></i><i style="background:#1F2937"></i>
-        <span class="plus-chip">+2</span>
-      </span>
-    </div>
-    <div class="stats" aria-hidden="true">
-      <div class="stat"><p class="stat-label">Capital</p><span class="skel"></span></div>
-      <div class="stat"><p class="stat-label">Propiedades</p><span class="skel" style="width:48%"></span></div>
-      <div class="stat"><p class="stat-label">Socios</p><p class="stat-val">5</p></div>
-    </div>
-    <div class="chart" aria-hidden="true">
-      <span class="bar" style="height:58%"></span>
-      <span class="bar" style="height:80%"></span>
-      <span class="bar" style="height:46%"></span>
-      <span class="bar" style="height:70%"></span>
-      <span class="bar" style="height:52%"></span>
-      <span class="bar" style="height:64%"></span>
-    </div>
-    <div class="chart-axis" aria-hidden="true"></div>
-    <div class="chart-labels" aria-hidden="true"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span></div>
-    <div class="act-row" aria-hidden="true"><span class="act-left"><i style="background:#10B981"></i>Operación registrada</span><span class="act-time">hace 2 h</span></div>
-    <div class="act-row" aria-hidden="true"><span class="act-left"><i style="background:#8B95A7"></i>Reporte generado</span><span class="act-time">hace 1 d</span></div>
-    <div class="act-row" aria-hidden="true"><span class="act-left"><i style="background:#374151"></i>Nuevo inmueble</span><span class="act-time">hace 3 d</span></div>
-  </div>
+            <dl class="ficha-dl">
+              <div><dt>Antes</dt><dd>La información del fondo vivía en archivos de Excel que se&nbsp;desactualizaban.</dd></div>
+              <div><dt>Ahora</dt><dd>Los cinco socios ven su posición al día, en una sola&nbsp;plataforma.</dd></div>
+              <div><dt>Hecho con</dt><dd>React, Supabase y&nbsp;Claude.</dd></div>
+            </dl>
+          </article>
+
+          <article class="case case-row ficha" id="case3" data-motion="caso-3" data-motion-group="casos" data-motion-kind="once" data-motion-state="ready">
+            <div class="ficha-visual">
+              <div class="ficha-media ficha-media--dash">
+                <div class="dash dash-multi" data-mock role="img" aria-label="Plataforma del fondo de inversión: dos subfondos con datos aislados, 9 socios e importación de Excel">
+                  <span class="iso-badge" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Datos aislados</span>
+                  <div class="dash-top" aria-hidden="true">
+                    <span class="fund-pill">Fondo de inversión<svg viewBox="0 0 24 24" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+                    <span class="avatars">
+                      <i style="background:#047857"></i><i style="background:#374151"></i><i style="background:#0E7490"></i><i style="background:#1F2937"></i><i style="background:#4B5563"></i>
+                      <span class="plus-chip">+4</span>
+                    </span>
+                  </div>
+                  <div class="seg" aria-hidden="true"><span class="on">Subfondo A</span><span>Subfondo B</span></div>
+                  <table class="partner-table" aria-hidden="true">
+                    <thead><tr><th>Socio</th><th>Participación</th><th>Estado</th></tr></thead>
+                    <tbody>
+                      <tr><td>Socio 1</td><td><span class="skel"></span></td><td><span class="ok-pill">Al día</span></td></tr>
+                      <tr><td>Socio 2</td><td><span class="skel"></span></td><td><span class="ok-pill">Al día</span></td></tr>
+                      <tr><td>Socio 3</td><td><span class="skel"></span></td><td><span class="ok-pill">Al día</span></td></tr>
+                      <tr><td>Socio 4</td><td><span class="skel"></span></td><td><span class="ok-pill">Al día</span></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="import-row" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+                    <span>Importación de Excel completada</span>
+                    <span class="act-time">hace 1 d</span>
+                  </div>
+                </div>
               </div>
               <p class="caption">Recreación ilustrativa</p>
             </div>
-          </article>
-
-          <article class="case case-row reveal" id="case3">
-            <div class="case-copy">
-              <p class="case-meta"><span class="case-sector">Fondo de inversión</span><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span></p>
+            <div class="ficha-head">
+              <div class="case-meta"><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span><span class="case-sector">Fondo de inversión</span></div>
               <h2 class="case-title">Nueve socios, cada fondo con sus datos aparte</h2>
-              <p class="body">Un segundo fondo, un cliente distinto. Nueve socios sobre una plataforma que mantiene los datos de cada fondo totalmente separados. El mismo sistema, adaptado a otra operación.</p>
-              <p class="body case-made">Hecho con: React y Supabase, con importación desde Excel.</p>
             </div>
-            <div class="case-visual">
-              <div class="mock-panel mock-panel--dash">
-  <div class="dash dash-multi" data-mock role="img" aria-label="Plataforma del fondo de inversión: dos subfondos con datos aislados, 9 socios e importación de Excel">
-    <span class="iso-badge" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Datos aislados</span>
-    <div class="dash-top" aria-hidden="true">
-      <span class="fund-pill">Fondo de inversión<svg viewBox="0 0 24 24" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
-      <span class="avatars">
-        <i style="background:#047857"></i><i style="background:#374151"></i><i style="background:#0E7490"></i><i style="background:#1F2937"></i><i style="background:#4B5563"></i>
-        <span class="plus-chip">+4</span>
-      </span>
-    </div>
-    <div class="seg" aria-hidden="true"><span class="on">Subfondo A</span><span>Subfondo B</span></div>
-    <table class="partner-table" aria-hidden="true">
-      <thead><tr><th>Socio</th><th>Participación</th><th>Estado</th></tr></thead>
-      <tbody>
-        <tr><td>Socio 1</td><td><span class="skel"></span></td><td><span class="ok-pill">Al día</span></td></tr>
-        <tr><td>Socio 2</td><td><span class="skel"></span></td><td><span class="ok-pill">Al día</span></td></tr>
-        <tr><td>Socio 3</td><td><span class="skel"></span></td><td><span class="ok-pill">Al día</span></td></tr>
-        <tr><td>Socio 4</td><td><span class="skel"></span></td><td><span class="ok-pill">Al día</span></td></tr>
-      </tbody>
-    </table>
-    <div class="import-row" aria-hidden="true">
-      <svg viewBox="0 0 24 24" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
-      <span>Importación de Excel completada</span>
-      <span class="act-time">hace 1 d</span>
-    </div>
-  </div>
-              </div>
-              <p class="caption">Recreación ilustrativa</p>
-            </div>
+            <dl class="ficha-dl">
+              <div><dt>Antes</dt><dd>Necesitaban la misma plataforma, pero con los datos de su fondo totalmente&nbsp;aparte.</dd></div>
+              <div><dt>Ahora</dt><dd>Nueve socios trabajan sobre un sistema que mantiene cada fondo&nbsp;separado.</dd></div>
+              <div><dt>Hecho con</dt><dd>React y Supabase, con importación desde&nbsp;Excel.</dd></div>
+            </dl>
           </article>
 
-          <article class="case case-row flip reveal" id="case4">
-            <div class="case-copy">
-              <p class="case-meta"><span class="case-sector">Distribuidor de repuestos diésel</span><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span></p>
-              <h2 class="case-title">Análisis de importaciones que llega solo por correo</h2>
-              <p class="body">El cliente envía por correo el archivo de importaciones y exportaciones. El sistema lo recibe, extrae solo la información que necesita, como referencia, descripción, marca y cantidad, y le devuelve el análisis listo para trabajar.</p>
-              <p class="body case-made">Hecho con: n8n, Claude, correo y Excel.</p>
-            </div>
-            <div class="case-visual">
-              <div class="mock-panel mock-panel--mail">
-  <div class="dash mail-mock" data-mock role="img" aria-label="Correo con el archivo de importaciones y, debajo, el análisis listo con referencia, descripción, marca y cantidad">
-    <div class="mail-row" aria-hidden="true">
-      <span class="mail-ico"><svg focusable="false"><use href="#i-mail"/></svg></span>
-      <span class="mail-meta">
-        <span class="mail-from">Cliente</span>
-        <span class="mail-subj">Archivo de importaciones y exportaciones</span>
-        <span class="mail-file"><svg focusable="false"><use href="#i-sheet"/></svg>importaciones.xlsx</span>
-      </span>
-      <span class="act-time">ahora</span>
-    </div>
-    <div class="extract-head" aria-hidden="true">
-      <span class="extract-title">Análisis listo</span>
-      <span class="ok-pill">Enviado</span>
-    </div>
-    <table class="partner-table parts-table" aria-hidden="true">
-      <thead><tr><th>Referencia</th><th>Descripción</th><th>Marca</th><th>Cantidad</th></tr></thead>
-      <tbody>
-        <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
-        <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
-        <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
-        <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
-        <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
-      </tbody>
-    </table>
-    <div class="import-row" aria-hidden="true">
-      <svg focusable="false"><use href="#i-mail"/></svg>
-      <span>Análisis enviado por correo</span>
-      <span class="act-time">ahora</span>
-    </div>
-  </div>
+          <article class="case case-row ficha" id="case4" data-motion="caso-4" data-motion-group="casos" data-motion-kind="once" data-motion-state="ready">
+            <div class="ficha-visual">
+              <div class="ficha-media ficha-media--mail">
+                <div class="dash mail-mock" data-mock role="img" aria-label="Correo con el archivo de importaciones y, debajo, el análisis listo con referencia, descripción, marca y cantidad">
+                  <div class="mail-row" aria-hidden="true">
+                    <span class="mail-ico"><svg focusable="false"><use href="#i-mail"/></svg></span>
+                    <span class="mail-meta">
+                      <span class="mail-from">Cliente</span>
+                      <span class="mail-subj">Archivo de importaciones y exportaciones</span>
+                      <span class="mail-file"><svg focusable="false"><use href="#i-sheet"/></svg>importaciones.xlsx</span>
+                    </span>
+                    <span class="act-time">ahora</span>
+                  </div>
+                  <div class="extract-head" aria-hidden="true">
+                    <span class="extract-title">Análisis listo</span>
+                    <span class="ok-pill">Enviado</span>
+                  </div>
+                  <table class="partner-table parts-table" aria-hidden="true">
+                    <thead><tr><th>Referencia</th><th>Descripción</th><th>Marca</th><th>Cantidad</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
+                      <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
+                      <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
+                      <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
+                      <tr><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="import-row" aria-hidden="true">
+                    <svg focusable="false"><use href="#i-mail"/></svg>
+                    <span>Análisis enviado por correo</span>
+                    <span class="act-time">ahora</span>
+                  </div>
+                </div>
               </div>
               <p class="caption">Recreación ilustrativa</p>
             </div>
+            <div class="ficha-head">
+              <div class="case-meta"><span class="case-state"><span class="live-dot" aria-hidden="true"></span>Entregado · Operando</span><span class="case-sector">Distribuidor de repuestos diésel</span></div>
+              <h2 class="case-title">Análisis de importaciones que llega solo por correo</h2>
+            </div>
+            <dl class="ficha-dl">
+              <div><dt>Antes</dt><dd>Revisar cada archivo de importaciones y sacar las columnas necesarias se hacía a&nbsp;mano.</dd></div>
+              <div><dt>Ahora</dt><dd>Envían el archivo por correo y reciben el análisis listo para&nbsp;trabajar.</dd></div>
+              <div><dt>Hecho con</dt><dd>n8n, Claude, correo y&nbsp;Excel.</dd></div>
+            </dl>
           </article>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         CIERRE — light strip
+         SIGUIENTE PASO
     ============================================================ -->
-    <section class="closing">
-      <div class="container">
-        <div class="closing-inner reveal">
-          <p class="closing-line">¿Quieres algo así <em class="accent">para tu negocio?</em></p>
-          <a class="btn btn-primary js-wa" data-wa-inline href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">
-              <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
-              Escríbenos por WhatsApp
-            </a>
-        </div>
+    <section class="next-step" aria-label="Siguiente paso">
+      <div class="container next-grid">
+        <p class="eyebrow reveal">Siguiente paso</p>
+        <a class="next-link reveal" href="/precios">Sabes cuánto cuesta <em class="accent">antes de empezar.<svg class="next-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></em></a>
       </div>
     </section>
 
@@ -348,7 +371,6 @@
         <div class="footer-brand">
           <p class="wordmark"><svg class="logo" viewBox="0 0 169.23 37.44" width="135.6" height="30" role="img" aria-label="Automa"><use href="#logo-automa"/></svg></p>
           <p class="small">Automatización con inteligencia artificial para negocios reales. Bogotá, Colombia.</p>
-          <a class="footer-wa js-wa" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
         </div>
         <nav class="footer-nav" aria-label="Navegación del pie de página">
           <p class="footer-h">Navegación</p>

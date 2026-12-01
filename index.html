@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="color-scheme" content="only light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <script>(function(){var m={'#servicios':'/soluciones','#confianza':'/soluciones#confianza','#inversion':'/precios','#proceso':'/soluciones#proceso','#faq':'/precios#faq'};function go(){var t=m[location.hash];if(t)location.replace(t);}go();addEventListener('hashchange',go);})();</script>
+  <script>(function(){var m={'#servicios':'/soluciones','#confianza':'/soluciones#confianza','#inversion':'/precios','#nosotros':'/nosotros','#proceso':'/soluciones#proceso','#faq':'/precios#faq'};function go(){var t=m[location.hash];if(t)location.replace(t);}go();addEventListener('hashchange',go);})();</script>
 
   <!-- ===================== PRIMARY META ===================== -->
   <title>Automa | Automatización con IA para negocios en Colombia</title>
   <meta name="description" content="Te ayudamos a decidir qué automatizar y construimos sistemas con inteligencia artificial que atienden clientes, toman pedidos y arman reportes. Proyectos entregados y operando.">
   <meta name="author" content="Juan Campo">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)">
 
   <!-- ===================== CANONICAL & HREFLANG ===================== -->
@@ -49,6 +49,7 @@
   <link rel="preload" href="/fonts/geist-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  <noscript><style>[data-motion-state="ready"] :is(.doc-row,.doc-foot,.mini-row,.bubble,.ok-pill,.bar,.act-row,tbody tr,.import-row,.mail-row,.extract-head,.iso-badge,.pull p){opacity:1!important}</style></noscript>
 </head>
 
 <body data-wa="general">
@@ -127,6 +128,7 @@
   </header>
 
   <main id="main">
+  <div class="aurora is-paused" aria-hidden="true" data-motion="aurora" data-motion-kind="loop"><i></i><i></i><i></i></div>
 
     <!-- ============================================================
          HERO
@@ -144,20 +146,21 @@
               Escríbenos por WhatsApp
             </a>
           </div>
-          <p class="trust"><img src="/avatar-juan-v1-224.jpg" alt="" width="28" height="28" decoding="async">Hablas directamente con Juan, el fundador.</p>
           <ul class="assure">
-            <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Proyectos entregados y operando</li>
+            <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Hablas directamente con el fundador</li>
             <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Primera conversación sin costo</li>
             <li><svg class="ico-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Lo ves funcionando antes del pago final</li>
           </ul>
         </div>
 
-        <div class="hero-visual">
-          <div class="hero-glow" aria-hidden="true"></div>
+        <!-- An event travels from its source (WhatsApp, agenda, payments) into the activity card: one choreography with the feed. -->
+        <div class="hero-visual" data-motion="flow" data-motion-kind="loop">
+          <svg class="flow" aria-hidden="true" focusable="false"></svg>
           <div class="mock-card feed-card" id="feedCard" data-mock>
             <div class="feed-head">
               <span class="feed-title">Actividad del sistema</span>
               <span class="feed-sample"><i aria-hidden="true"></i>Vista de ejemplo</span>
+              <button type="button" class="motion-toggle" id="motionToggle" aria-label="Pausar animación"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1.5" width="2.6" height="9" rx=".8"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".8"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z"/></svg></button>
             </div>
             <!-- First rows are in the HTML so the card is complete without JS; the script rotates them. -->
             <div class="feed-list" id="feedList" aria-live="off">
@@ -174,18 +177,19 @@
     <!-- ============================================================
          EL PROBLEMA
     ============================================================ -->
-    <section id="problema" class="soft tier-chapter">
+    <section id="problema" class="has-panel">
+      <div class="panel-mint">
       <div class="container">
-        <p class="eyebrow reveal">El problema</p>
         <div class="grid12">
           <div class="problem-copy reveal">
+            <p class="eyebrow">El problema</p>
             <h2>Tus mejores horas se van en tareas que <em class="accent">no te necesitan.</em></h2>
             <p class="lead">Confirmar citas una por una, responder las mismas preguntas, perseguir clientes que no contestaron. Y fuera de horario, nadie responde y la venta se pierde.</p>
-            <p class="lead">Un sistema puede hacer ese trabajo por ti. Prueba el interruptor.</p>
+            <p class="lead">Un sistema puede hacer ese trabajo por ti. Prueba el&nbsp;interruptor.</p>
           </div>
 
           <div class="problem-visual reveal">
-            <div class="mock-card day-card" id="dayCard" data-mock>
+            <div class="mock-card day-card" id="dayCard" data-mock data-motion="interruptor" data-motion-kind="once">
               <div class="ctl">
                 <span class="ctl-label is-on" id="ctlOff">Modo manual</span>
                 <button type="button" class="switch" id="ctlSwitch" role="switch" aria-checked="false" aria-label="Con Automa">
@@ -208,12 +212,13 @@
           </div>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- ============================================================
          TRES CAMINOS — typographic rows, no icons
     ============================================================ -->
-    <section id="caminos">
+    <section id="caminos" class="band-sand">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Cómo podemos ayudarte</p>
@@ -222,7 +227,7 @@
 
         <div class="routes">
           <a class="route reveal" href="/asesoria#diagnostico"><span class="route-title">Diagnóstico</span><span class="route-line">¿No sabes por dónde empezar? Revisamos tu operación y te decimos qué vale la pena automatizar y cómo.</span><span class="route-arrow" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></a>
-          <a class="route reveal" href="/soluciones"><span class="route-title">Implementación</span><span class="route-line">¿Ya sabes qué necesitas? Lo construimos, lo probamos con tus datos y te lo entregamos funcionando.</span><span class="route-arrow" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></a>
+          <a class="route reveal" href="/soluciones"><span class="route-title">Implementación</span><span class="route-line">¿Ya sabes qué necesitas? Lo construimos, lo probamos con tus datos y te lo entregamos&nbsp;funcionando.</span><span class="route-arrow" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></a>
           <a class="route reveal" href="/asesoria#acompanamiento"><span class="route-title">Acompañamiento con IA</span><span class="route-line">¿Ya usas inteligencia artificial? Te ayudamos a usarla mejor en tu negocio.</span><span class="route-arrow" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></a>
         </div>
       </div>
@@ -231,7 +236,8 @@
     <!-- ============================================================
          PRUEBA — light, copy left, collage of the mockups right
     ============================================================ -->
-    <section id="casos" class="soft proof">
+    <section id="casos" class="proof has-panel">
+      <div class="panel-mint">
       <div class="container grid12">
         <div class="proof-copy reveal">
           <p class="eyebrow">Proyectos entregados</p>
@@ -243,10 +249,10 @@
             <li><a href="/casos#case3">Nueve socios, cada fondo con sus datos aparte<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
             <li><a href="/casos#case4">Análisis de importaciones que llega solo por correo<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
           </ul>
-          <a class="link" href="/casos">Ver los proyectos<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          <a class="link" href="/casos"><span>Ver los <span class="nw">proyectos<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></span></a>
         </div>
         <div class="collage-wrap proof-visual reveal">
-          <div class="collage" aria-hidden="true">
+          <div class="collage" aria-hidden="true" data-motion="tilt" data-motion-kind="hover">
             <div class="collage-stage">
               <div class="collage-item c-fund"><div class="dash" data-mock role="img" aria-label="Plataforma del fondo de inversión inmobiliario: estado del fondo, 5 socios y actividad reciente">
   <div class="dash-top" aria-hidden="true">
@@ -328,27 +334,6 @@
           <p class="caption">Recreaciones ilustrativas</p>
         </div>
       </div>
-    </section>
-
-    <!-- ============================================================
-         FUNDADOR — quiet strip
-    ============================================================ -->
-    <section id="nosotros" class="founder-strip">
-      <div class="container">
-        <div class="strip reveal">
-          <div class="avatar avatar--cv">
-              <!-- To swap: point src at a head-and-shoulders photo (about 1200×1500px) and remove the avatar--cv class. -->
-              <picture>
-                <source media="(max-width: 1023px)" srcset="/avatar-juan-v1-224.jpg 224w, /avatar-juan-v1-336.jpg 336w" sizes="(max-width: 767px) 112px, 144px">
-                <img src="/Foto_CV.jpg" alt="Juan Campo, fundador de Automa" width="1224" height="1848" loading="lazy" decoding="async">
-              </picture>
-            </div>
-          <div class="strip-text">
-            <p class="strip-name">Juan Campo</p>
-            <p class="body">Une tres cosas que pocas veces van juntas: ingeniería de procesos, atracción de clientes y automatización con IA.</p>
-          </div>
-          <a class="link" href="/nosotros">Conoce a Juan<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-        </div>
       </div>
     </section>
 
@@ -358,12 +343,19 @@
     ============================================================ -->
     <section id="contacto" class="band-wrap">
       <div class="band">
-        <div class="band-glow" aria-hidden="true" style="left:50%;top:-360px;margin-left:-360px"></div>
+        <!-- Emerald flow lines, drawn by site.js around the content (decorative). -->
+        <svg class="cflow" aria-hidden="true" focusable="false" data-motion="contacto" data-motion-kind="loop"></svg>
         <div class="container">
           <div class="contact-inner reveal">
             <p class="eyebrow">Contacto</p>
             <h2>Cuéntanos qué te está <em class="accent">quitando tiempo.</em></h2>
             <p class="lead">En la misma conversación te decimos si lo podemos automatizar, cuánto cuesta y cómo lo haríamos. Sin formularios y sin compromiso.</p>
+
+            <div class="contact-founder">
+              <img src="/avatar-juan-v1-224.jpg" alt="" width="48" height="48" loading="lazy" decoding="async">
+              <p>Te responde Juan, el fundador.</p>
+              <a class="link" href="/nosotros">Conoce a Juan<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            </div>
 
             <p class="small chip-label" id="sectorLabel">¿En qué sector estás? (opcional)</p>
             <div class="chip-row" role="group" aria-labelledby="sectorLabel">
@@ -402,7 +394,6 @@
         <div class="footer-brand">
           <p class="wordmark"><svg class="logo" viewBox="0 0 169.23 37.44" width="135.6" height="30" role="img" aria-label="Automa"><use href="#logo-automa"/></svg></p>
           <p class="small">Automatización con inteligencia artificial para negocios reales. Bogotá, Colombia.</p>
-          <a class="footer-wa js-wa" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
         </div>
         <nav class="footer-nav" aria-label="Navegación del pie de página">
           <p class="footer-h">Navegación</p>

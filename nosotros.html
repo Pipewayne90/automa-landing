@@ -10,7 +10,7 @@
   <meta name="description" content="Ingeniero Industrial de la Javeriana con Máster en Dirección de Marketing y Gestión Comercial de ESIC. Pasó por Omnicom Media Group y Mars Inc. antes de fundar Automa en Bogotá.">
   <meta name="author" content="Juan Campo">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)">
 
   <!-- ===================== CANONICAL & HREFLANG ===================== -->
@@ -48,6 +48,7 @@
   <link rel="preload" href="/fonts/geist-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  <noscript><style>[data-motion-state="ready"] :is(.doc-row,.doc-foot,.mini-row,.bubble,.ok-pill,.bar,.act-row,tbody tr,.import-row,.mail-row,.extract-head,.iso-badge,.pull p){opacity:1!important}</style></noscript>
 </head>
 
 <body data-wa="general">
@@ -97,7 +98,7 @@
           <a href="/soluciones">Soluciones</a>
           <a href="/casos">Casos</a>
           <a href="/precios">Precios</a>
-          <a href="/nosotros" class="active" aria-current="page">Nosotros</a>
+          <a href="/nosotros" class="active" aria-current="page">Nosotros<span class="nav-ind" aria-hidden="true"></span></a>
         </div>
 
         <div class="nav-right">
@@ -126,6 +127,7 @@
   </header>
 
   <main id="main" class="ruled">
+  <div class="aurora is-paused" aria-hidden="true" data-motion="aurora" data-motion-kind="loop"><i></i><i></i><i></i></div>
 
     <!-- ============================================================
          NOSOTROS — photo, name, role, bio
@@ -138,13 +140,13 @@
         </div>
 
         <div class="about-grid">
-          <figure class="portrait portrait--crop" style="--portrait-w:320px">
-            <img src="/Foto_CV.jpg" alt="Juan Campo, fundador de Automa" width="1224" height="1848" loading="eager" decoding="async" style="width:382.500%;left:-155.625%;top:-86.500%">
+          <figure class="portrait portrait--crop" style="--portrait-w:320px" data-motion="parallax" data-motion-kind="scroll">
+            <img src="/foto-juan-v1.jpg" alt="Juan Campo, fundador de Automa" width="400" height="500" loading="eager" fetchpriority="high" decoding="async" style="width:125.000%;left:-12.500%;top:-12.500%">
           </figure>
           <div class="about-text reveal">
             <h2 class="about-name">Juan Campo</h2>
             <p class="about-role">Fundador de Automa · Ingeniero Industrial</p>
-            <p class="body">Ingeniero Industrial de la Javeriana, con un Máster en Dirección de Marketing y Gestión Comercial de ESIC Business School, en Barcelona.</p>
+            <p class="body">Ingeniero Industrial de la Javeriana, con un Máster en Dirección de Marketing y Gestión Comercial de ESIC Business School, en&nbsp;Barcelona.</p>
             <p class="body">Gestioné pauta digital para Frito Lay, Gatorade y Kaiser Permanente en Omnicom Media Group. Después lideré las operaciones de ecommerce en Amazon para mercados europeos en Mars Inc.</p>
             <p class="body">Al volver a Colombia vi el mismo patrón en todos lados: gente muy capaz perdiendo sus mejores horas en tareas que no la necesitaban. Automa nació ahí.</p>
             <p class="body">Por eso Automa une tres cosas que pocas veces van juntas: ingeniería de procesos para entender cómo opera tu negocio, atracción de clientes para traer más ventas y automatización con IA para que la operación no dependa de hacerlo todo a mano.</p>
@@ -156,27 +158,11 @@
     <!-- ============================================================
          CITA
     ============================================================ -->
-    <section class="about-quote">
+    <section class="about-quote band-sand">
       <div class="container">
-        <blockquote class="pull reveal">
+        <blockquote class="pull" data-motion="cita" data-motion-kind="once" data-motion-state="ready">
           <p>«No construimos tecnología por construirla. Construimos sistemas que liberan tiempo real para personas reales.»</p>
         </blockquote>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         TRAYECTORIA — timeline, no dates
-    ============================================================ -->
-    <section class="about-track soft">
-      <div class="container">
-        <p class="eyebrow reveal">Trayectoria</p>
-        <ol class="timeline reveal">
-          <li><p class="tl-what">Ingeniería Industrial</p><p class="tl-where">Javeriana</p></li>
-          <li><p class="tl-what">Máster en Dirección de Marketing y Gestión Comercial</p><p class="tl-where">ESIC Barcelona</p></li>
-          <li><p class="tl-what">Pauta digital</p><p class="tl-where">Omnicom Media Group</p></li>
-          <li><p class="tl-what">Ecommerce Europa</p><p class="tl-where">Mars Inc.</p></li>
-          <li><p class="tl-what">Fundador</p><p class="tl-where">Automa</p></li>
-        </ol>
       </div>
     </section>
 
@@ -209,7 +195,6 @@
         <div class="footer-brand">
           <p class="wordmark"><svg class="logo" viewBox="0 0 169.23 37.44" width="135.6" height="30" role="img" aria-label="Automa"><use href="#logo-automa"/></svg></p>
           <p class="small">Automatización con inteligencia artificial para negocios reales. Bogotá, Colombia.</p>
-          <a class="footer-wa js-wa" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
         </div>
         <nav class="footer-nav" aria-label="Navegación del pie de página">
           <p class="footer-h">Navegación</p>

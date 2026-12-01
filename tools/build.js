@@ -9,7 +9,7 @@ const read = f => fs.readFileSync(path.join(SRC, f), 'utf8').replace(/\r\n/g, '\
 
 /* ---------------- assets ---------------- */
 fs.mkdirSync(path.join(REPO, 'assets'), { recursive: true });
-fs.writeFileSync(path.join(REPO, 'assets/site.css'), read('site.base.css') + read('site.add.css') + read('site.v3.css') + read('site.v4.css'));
+fs.writeFileSync(path.join(REPO, 'assets/site.css'), read('site.base.css') + read('site.add.css') + read('site.v3.css') + read('site.v4.css') + read('site.v5.css') + read('site.type.css') + read('site.v6.css'));
 
 /* ---------------- sprite ---------------- */
 const NEW_ICONS = [
@@ -23,6 +23,11 @@ const SPRITE = read('sprite.base.html').replace(/\n  <\/svg>\n$/, '\n' + NEW_ICO
 /* ---------------- shared partials ---------------- */
 const NAV = [['/asesoria', 'Asesoría'], ['/soluciones', 'Soluciones'], ['/casos', 'Casos'], ['/precios', 'Precios'], ['/nosotros', 'Nosotros']];
 const cur = (href, active) => href === active ? ' class="active" aria-current="page"' : '';
+// The active item carries the indicator; it slides to the hovered item and, between pages, to the new item (View Transitions).
+const navInd = (href, active) => href === active ? '<span class="nav-ind" aria-hidden="true"></span>' : '';
+// Header aurora: three soft shapes behind the first screen of every page (site.v6.css). Paused until site.js runs it.
+const AURORA = '  <div class="aurora is-paused" aria-hidden="true" data-motion="aurora" data-motion-kind="loop"><i></i><i></i><i></i></div>';
+const withAurora = html => html.replace(/(<main id="main"[^>]*>)/, '$1\n' + AURORA);
 const curM = (href, active) => href === active ? ' aria-current="page"' : '';
 
 const header = active => `  <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -36,7 +41,7 @@ const header = active => `  <a class="skip-link" href="#main">Saltar al contenid
         <a href="/" class="wordmark" aria-label="Automa, inicio"><svg class="logo" viewBox="0 0 168.57 37.44" width="117.1" height="26" aria-hidden="true" focusable="false"><use href="#logo-automa-pequeno"/></svg></a>
 
         <div class="nav-links" id="navLinks">
-${NAV.map(([h, t]) => `          <a href="${h}"${cur(h, active)}>${t}</a>`).join('\n')}
+${NAV.map(([h, t]) => `          <a href="${h}"${cur(h, active)}>${t}${navInd(h, active)}</a>`).join('\n')}
         </div>
 
         <div class="nav-right">
@@ -72,7 +77,6 @@ const FOOTER = `  <!-- =========================================================
         <div class="footer-brand">
           <p class="wordmark"><svg class="logo" viewBox="0 0 169.23 37.44" width="135.6" height="30" role="img" aria-label="Automa"><use href="#logo-automa"/></svg></p>
           <p class="small">Automatización con inteligencia artificial para negocios reales. Bogotá, Colombia.</p>
-          <a class="footer-wa js-wa" href="https://wa.me/573178878200" ${ext}>Escríbenos por WhatsApp</a>
         </div>
         <nav class="footer-nav" aria-label="Navegación del pie de página">
           <p class="footer-h">Navegación</p>
@@ -139,7 +143,7 @@ ${p.preHead || ''}
   <meta name="description" content="${p.desc}">
   <meta name="author" content="Juan Campo">
   <meta name="robots" content="${p.noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large'}">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)">
 ${p.noindex ? '' : `
   <!-- ===================== CANONICAL & HREFLANG ===================== -->
@@ -177,6 +181,7 @@ ${p.noindex ? '' : `
   <link rel="preload" href="/fonts/geist-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  <noscript><style>[data-motion-state="ready"] :is(.doc-row,.doc-foot,.mini-row,.bubble,.ok-pill,.bar,.act-row,tbody tr,.import-row,.mail-row,.extract-head,.iso-badge,.pull p){opacity:1!important}</style></noscript>
 ${p.extraHead || ''}</head>
 `;
 }
@@ -186,7 +191,7 @@ function page(p) {
 <body data-wa="${p.wa}">
   <!-- Icon sprite. Lucide icons (ISC License, lucide.dev) plus the WhatsApp mark. -->
 ${SPRITE}${header(p.active)}
-${p.main}
+${withAurora(p.main)}
 ${FOOTER}${p.jsonld ? `
   <!-- ============================================================
        JSON-LD
@@ -207,7 +212,13 @@ const waBtn = (cls, label, attrs = '') => `<a class="btn ${cls} js-wa"${attrs} h
               ${label}
             </a>`;
 const arrow = '<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>';
-const link = (href, text) => `<a class="link" href="${href}">${text}${arrow}</a>`;
+// Text link. The last word and the arrow are kept together, so when the link wraps the arrow
+// follows the last word instead of being pushed to the right edge.
+const link = (href, text) => {
+  const i = text.lastIndexOf(' ');
+  const head = i < 0 ? '' : text.slice(0, i + 1), last = i < 0 ? text : text.slice(i + 1);
+  return `<a class="link" href="${href}"><span>${head}<span class="nw">${last}${arrow}</span></span></a>`;
+};
 
 function contactBand(lead) {
   return `    <!-- ============================================================
@@ -215,12 +226,19 @@ function contactBand(lead) {
     ============================================================ -->
     <section id="contacto" class="band-wrap">
       <div class="band">
-        <div class="band-glow" aria-hidden="true" style="left:50%;top:-360px;margin-left:-360px"></div>
+        <!-- Emerald flow lines, drawn by site.js around the content (decorative). -->
+        <svg class="cflow" aria-hidden="true" focusable="false" data-motion="contacto" data-motion-kind="loop"></svg>
         <div class="container">
           <div class="contact-inner reveal">
             <p class="eyebrow">Contacto</p>
             <h2>Cuéntanos qué te está <em class="accent">quitando tiempo.</em></h2>
             <p class="lead">${lead || 'En la misma conversación te decimos si lo podemos automatizar, cuánto cuesta y cómo lo haríamos. Sin formularios y sin compromiso.'}</p>
+
+            <div class="contact-founder">
+              <img src="/avatar-juan-v1-224.jpg" alt="" width="48" height="48" loading="lazy" decoding="async">
+              <p>Te responde Juan, el fundador.</p>
+              <a class="link" href="/nosotros">Conoce a Juan${arrow}</a>
+            </div>
 
             <p class="small chip-label" id="sectorLabel">¿En qué sector estás? (opcional)</p>
             <div class="chip-row" role="group" aria-labelledby="sectorLabel">
@@ -250,7 +268,8 @@ function contactBand(lead) {
 `;
 }
 
-function faqBlock(qa, soft, title) {
+// surface: extra section class (e.g. 'band-sand'), empty to stay on the canvas.
+function faqBlock(qa, surface, title) {
   const items = qa.map(([q, aHtml], i) => {
     const k = i + 1, open = i === 0;
     return `          <div class="faq-item${open ? ' open' : ''}">
@@ -264,37 +283,38 @@ function faqBlock(qa, soft, title) {
           </div>`;
   }).join('\n\n');
   return `    <!-- ============================================================
-         FAQ — one centered column
+         FAQ — 4/8: heading column stays in view, questions on the right
     ============================================================ -->
-    <section id="faq"${soft ? ' class="soft"' : ''}>
-      <div class="container">
-        <div class="faq-center">
+    <section id="faq"${surface ? ` class="${surface}"` : ''}>
+      <div class="container faq-split">
+        <div class="faq-aside">
           <div class="faq-head reveal">
             <p class="eyebrow">Preguntas frecuentes</p>
             <h2>${title || 'Lo que siempre <em class="accent">nos preguntan.</em>'}</h2>
-            <p class="lead">Si tu duda no está aquí, escríbenos por WhatsApp.</p>
+            <p class="lead">Si tu duda no está aquí, <a class="js-wa" href="https://wa.me/573178878200" ${ext}>escríbenos por&nbsp;WhatsApp</a>.</p>
           </div>
+        </div>
 
-          <div class="faq-list" id="faqList">
+        <div class="faq-list" id="faqList">
 ${items}
-          </div>
         </div>
       </div>
     </section>
 `;
 }
 
-/* Light closing strip: top hairline, one serif line, one WhatsApp button (page prefill). */
-function closing(line) {
+/* Page ending: a contextual next step. Eyebrow + one large serif sentence that is the link,
+   with an inline arrow kept on the same line as the last words. */
+const nextArrow = '<svg class="next-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>';
+const nextLine = line => /<\/em>$/.test(line) ? line.replace(/<\/em>$/, nextArrow + '</em>') : line + nextArrow;
+function nextStep(line, href) {
   return `    <!-- ============================================================
-         CIERRE — light strip
+         SIGUIENTE PASO
     ============================================================ -->
-    <section class="closing">
-      <div class="container">
-        <div class="closing-inner reveal">
-          <p class="closing-line">${line}</p>
-          ${waBtn('btn-primary', 'Escríbenos por WhatsApp', ' data-wa-inline')}
-        </div>
+    <section class="next-step" aria-label="Siguiente paso">
+      <div class="container next-grid">
+        <p class="eyebrow reveal">Siguiente paso</p>
+        <a class="next-link reveal" href="${href}">${nextLine(line)}</a>
       </div>
     </section>
 `;
@@ -307,7 +327,7 @@ const faqLd = (path, qa) => ({
 const ld = graph => ({ '@context': 'https://schema.org', '@graph': graph });
 
 /* ---------------- content ---------------- */
-const C = require('./content.js')({ waBtn, link, arrow, ext, contactBand, faqBlock, closing });
+const C = require('./content.js')({ waBtn, link, arrow, ext, contactBand, faqBlock, nextStep });
 
 const PAGES = [
   { file: 'index.html', path: '/', active: '/', wa: 'general', ...C.inicio },
@@ -319,6 +339,25 @@ const PAGES = [
   { file: '404.html', path: '/404', active: '', wa: 'general', noindex: true, ...C.notFound }
 ];
 
+/* No single word on a last line: the last space of each block's text becomes a non-breaking
+   space (spaces inside tags are skipped; the words do not change). Used for the legal pages,
+   whose source text is never edited. */
+function noWidow(html) {
+  return html.replace(/<(p|li|h1|h2|h3|td)(\s[^>]*)?>([\s\S]*?)<\/\1>/g, (m, tag, attrs, inner) => {
+    if (/<(p|li|ul|ol|div|table)\b/.test(inner)) return m;
+    let inTag = false, last = -1;
+    for (let i = 0; i < inner.length; i++) {
+      const c = inner[i];
+      if (c === '<') inTag = true;
+      else if (c === '>') inTag = false;
+      else if (!inTag && c === ' ' && /\S/.test(inner.slice(i + 1).replace(/<[^>]*>/g, ''))) last = i;
+    }
+    const words = inner.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length;
+    if (last < 0 || words < 3) return m;
+    return '<' + tag + (attrs || '') + '>' + inner.slice(0, last) + '&nbsp;' + inner.slice(last + 1) + '</' + tag + '>';
+  });
+}
+
 /* Legal pages: keep the legal body markup and its own CSS; swap the shell. */
 function legal(file) {
   const src = fs.readFileSync(path.join(SRC, 'legal', file), 'utf8').replace(/\r\n/g, '\n');
@@ -328,7 +367,24 @@ function legal(file) {
   if (wrapStart < 0 || wrapEnd < 0) throw new Error('legal markers missing in ' + file);
   const body = src.slice(wrapStart, wrapEnd).trimEnd().replace(/href="index\.html"/g, 'href="/"').replace(/href="(privacidad|terminos)\.html/g, 'href="/$1');
   const legalCss = read('legal.css');
-  const bodyMail = body.replace(/flowautomainfo@gmail[.]com/g, EMAIL);
+  // Grid: the header across the container, then 4/8 — an index of the sections that stays in view |
+  // the text. Headings only get ids for the index; the legal text is unchanged.
+  let n = 0; const toc = [];
+  let laid = body
+    .replace(/<h2>([^<]*)<\/h2>/g, (m, t) => { n++; toc.push(`          <li><a href="#s${n}">${t}</a></li>`); return `<h2 id="s${n}">${t}</h2>`; })
+    .replace('  <div class="legal-wrapper">', '  <div class="legal-wrapper container">');
+  laid = laid.replace('    <!-- CONTENT -->\n', `    <div class="legal-layout">
+      <nav class="legal-toc" aria-label="Contenido">
+        <ol>
+${toc.join('\n')}
+        </ol>
+      </nav>
+
+    <!-- CONTENT -->
+`);
+  if (!/ {4}<\/div>\n {2}<\/div>$/.test(laid) || !n) throw new Error('legal layout markers in ' + file);
+  laid = laid.replace(/ {4}<\/div>\n {2}<\/div>$/, '    </div>\n    </div>\n  </div>');
+  const bodyMail = noWidow(laid).replace(/flowautomainfo@gmail[.]com/g, EMAIL);
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -338,7 +394,7 @@ function legal(file) {
 
   ${keepHead.replace(/https:\/\/www\.flowautoma\.com\/(privacidad|terminos)\.html/g, SITE + '/$1')}
 
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -348,10 +404,7 @@ function legal(file) {
   <link rel="preload" href="/fonts/geist-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
-  <!-- Geist Mono: only for the legal meta chips and table headers. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+  <noscript><style>[data-motion-state="ready"] :is(.doc-row,.doc-foot,.mini-row,.bubble,.ok-pill,.bar,.act-row,tbody tr,.import-row,.mail-row,.extract-head,.iso-badge,.pull p){opacity:1!important}</style></noscript>
 
   <style>
 ${legalCss}  </style>
@@ -361,6 +414,7 @@ ${legalCss}  </style>
   <!-- Icon sprite. Lucide icons (ISC License, lucide.dev) plus the WhatsApp mark. -->
 ${SPRITE}${header('')}
   <main id="main" class="ruled">
+${AURORA}
 ${bodyMail}
   </main>
 
