@@ -8,7 +8,8 @@
 //   motion   <= 2 autonomous animations per viewport, pauses (off-screen, hidden tab, button),
 //            reduced motion final states, layout shift while everything plays
 //   surface  canvas / sand / mint / dark: adjacent sections never share a surface, at most ~900px
-//            of plain canvas in a row at 1440 (hero aside), grain only on the body and the sand
+//            of plain canvas in a row at 1440 (hero, page close and footer aside; the Soluciones
+//            journey is a documented exception), grain only on the body and the sand
 //            bands, dot grid only on one Sequence section, AA text on sand, bands full-bleed on phones
 // Exit code 1 if anything is flagged.
 const { launch, newPage, serve, sleep } = require('./cdp.js');
@@ -301,8 +302,15 @@ function QA_LIB() {
 
   /* ---- Surfaces: canvas (body + grain), sand (.band-sand), mint (.panel-mint), dark (Contacto band) ---- */
   Q.Y = e => { const r = e.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; };
+  // Page close: the "Siguiente paso" / "Hablemos" sections and the footer end the page; they are not
+  // a surface of their own, so they are left out of the adjacency check and of the canvas run.
+  Q.CLOSE = 'main > section.next-step, main > section.closing';
+  // Documented exception: the Soluciones stages journey (#recorrido) is the page's main content and
+  // stays on the canvas by design (brief 16.x); it does not count towards the canvas run.
+  Q.RUN_EXEMPT = '#recorrido';
   Q.surfaces = () => {
-    const secs = [...document.querySelectorAll('main > section')];
+    const all = [...document.querySelectorAll('main > section')];
+    const close = all.filter(sec => sec.matches(Q.CLOSE)), secs = all.filter(sec => !sec.matches(Q.CLOSE));
     const kind = sec => {
       if (sec.querySelector('.band')) return 'dark';
       if (sec.classList.contains('band-sand')) return 'sand';
@@ -311,18 +319,20 @@ function QA_LIB() {
     };
     const name = sec => sec.id ? '#' + sec.id : '.' + sec.className.trim().split(/\s+/)[0];
     const list = secs.map(sec => ({ name: name(sec), kind: kind(sec) }));
-    // Longest run of plain canvas from the end of the hero to the end of the page (footer included).
+    // Longest run of plain canvas from the end of the hero to the page close (or the footer).
     const first = secs[0];
     let heroEnd;
     if (!first) { const h = document.querySelector('.legal-hero'); heroEnd = h ? Q.Y(h)[1] : 0; }
     else if (first.classList.contains('hero')) heroEnd = Q.Y(first)[1];
     else heroEnd = Q.Y(first.querySelector('.container > *') || first)[1];
-    const solid = [...document.querySelectorAll('main > section.band-sand, .panel-mint, main .band')].map(Q.Y).sort((a, b) => a[0] - b[0]);
+    const solid = [...document.querySelectorAll('main > section.band-sand, .panel-mint, main .band, ' + Q.RUN_EXEMPT)].map(Q.Y).sort((a, b) => a[0] - b[0]);
+    const exempt = [...document.querySelectorAll(Q.RUN_EXEMPT)].map(e => '#' + e.id);
     let y = heroEnd, run = 0, at = heroEnd;
     for (const [t, bt] of solid) { if (bt <= y) continue; if (t - y > run) { run = t - y; at = y; } y = Math.max(y, bt); }
-    const end = document.documentElement.scrollHeight;
+    const foot = document.querySelector('body > footer, .footer');
+    const end = close.length ? Q.Y(close[0])[0] : foot ? Q.Y(foot)[0] : document.documentElement.scrollHeight;
     if (end - y > run) { run = end - y; at = y; }
-    return { list, run: Math.round(run), at: Math.round(at), doc: !first };
+    return { list, close: close.map(name), exempt, run: Math.round(run), at: Math.round(at), doc: !first };
   };
   Q.surfaceRules = () => {
     const out = [];
@@ -562,7 +572,7 @@ async function surface(b) {
     const pg = await open(b, p, { width: 1440, height: 900 });
     await pg.eval('__qa.prep({ still: true })'); await sleep(150);
     const s = await pg.eval('__qa.surfaces()');
-    console.log('  ' + p.padEnd(12) + (s.list.map(x => x.name + ' ' + x.kind).join(' · ') || '(document)') + '   ·  longest canvas ' + s.run + 'px');
+    console.log('  ' + p.padEnd(12) + (s.list.map(x => x.name + ' ' + x.kind).join(' · ') || '(document)') + (s.close.length ? ' | close: ' + s.close.join(', ') + ' + footer' : '') + '   ·  longest canvas ' + s.run + 'px' + (s.exempt.length ? ' (exception: ' + s.exempt.join(', ') + ')' : ''));
     for (let i = 1; i < s.list.length; i++) {
       if (s.list[i].kind === s.list[i - 1].kind) flag(p + ' adjacent sections share the ' + s.list[i].kind + ' surface: ' + s.list[i - 1].name + ' + ' + s.list[i].name);
     }
