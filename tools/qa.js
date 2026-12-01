@@ -1,5 +1,5 @@
 // Design QA. Node built-ins only: drives the installed Chrome through the DevTools protocol (cdp.js).
-// Usage (from the repo root): node tools/qa.js [balance|type|widows|rhythm|taps|motion|all]
+// Usage (from the repo root): node tools/qa.js [balance|type|widows|rhythm|taps|motion|surface|all]
 //   balance  rule 1 (12-column grid, compositions, left edges, orphan shapes) at 1024/1280/1440
 //   type     every text maps to a type token (main + footer, outside mockups) at 1440 and 390
 //   widows   no single word on a last line, FAQs open, every case/format selected, 7 widths
@@ -7,6 +7,9 @@
 //   taps     links/buttons >= 44px and no horizontal overflow at 360/390/768
 //   motion   <= 2 autonomous animations per viewport, pauses (off-screen, hidden tab, button),
 //            reduced motion final states, layout shift while everything plays
+//   surface  canvas / sand / mint / dark: adjacent sections never share a surface, at most ~900px
+//            of plain canvas in a row at 1440 (hero aside), grain only on the body and the sand
+//            bands, dot grid only on one Sequence section, AA text on sand, bands full-bleed on phones
 // Exit code 1 if anything is flagged.
 const { launch, newPage, serve, sleep } = require('./cdp.js');
 
@@ -295,6 +298,79 @@ function QA_LIB() {
     return { inView: [...roots].filter(([, v]) => v.inView).map(([k]) => k), all: [...roots.keys()], stray: [...new Set(stray)] };
   };
   Q.cls = () => window.__cls || 0;
+
+  /* ---- Surfaces: canvas (body + grain), sand (.band-sand), mint (.panel-mint), dark (Contacto band) ---- */
+  Q.Y = e => { const r = e.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; };
+  Q.surfaces = () => {
+    const secs = [...document.querySelectorAll('main > section')];
+    const kind = sec => {
+      if (sec.querySelector('.band')) return 'dark';
+      if (sec.classList.contains('band-sand')) return 'sand';
+      const p = sec.querySelector('.panel-mint');
+      return p && p.getBoundingClientRect().height >= sec.getBoundingClientRect().height / 2 ? 'mint' : 'canvas';
+    };
+    const name = sec => sec.id ? '#' + sec.id : '.' + sec.className.trim().split(/\s+/)[0];
+    const list = secs.map(sec => ({ name: name(sec), kind: kind(sec) }));
+    // Longest run of plain canvas from the end of the hero to the end of the page (footer included).
+    const first = secs[0];
+    let heroEnd;
+    if (!first) { const h = document.querySelector('.legal-hero'); heroEnd = h ? Q.Y(h)[1] : 0; }
+    else if (first.classList.contains('hero')) heroEnd = Q.Y(first)[1];
+    else heroEnd = Q.Y(first.querySelector('.container > *') || first)[1];
+    const solid = [...document.querySelectorAll('main > section.band-sand, .panel-mint, main .band')].map(Q.Y).sort((a, b) => a[0] - b[0]);
+    let y = heroEnd, run = 0, at = heroEnd;
+    for (const [t, bt] of solid) { if (bt <= y) continue; if (t - y > run) { run = t - y; at = y; } y = Math.max(y, bt); }
+    const end = document.documentElement.scrollHeight;
+    if (end - y > run) { run = end - y; at = y; }
+    return { list, run: Math.round(run), at: Math.round(at), doc: !first };
+  };
+  Q.surfaceRules = () => {
+    const out = [];
+    // Grain: only the body (canvas) and the sand bands paint it.
+    for (const e of document.querySelectorAll('*')) {
+      if (e === document.body || e.matches('main > section.band-sand')) continue;
+      if (getComputedStyle(e).backgroundImage.includes('feTurbulence')) out.push('grain painted on ' + Q.label(e));
+    }
+    if (!getComputedStyle(document.body).backgroundImage.includes('feTurbulence')) out.push('body has no grain');
+    // White cards, mockups and the dark band stay opaque, so the grain never shows on them.
+    for (const e of document.querySelectorAll('.card-w,.fstep,.rules-card,.price-table,.ficha-card,.mock-card,.mock-panel,main .band')) {
+      const a = (getComputedStyle(e).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+      if (!a.length || (a.length === 4 && a[3] < 1)) out.push('not opaque: ' + Q.label(e));
+    }
+    // Dot grid: at most one per page, only on a Sequence section.
+    const dots = [...document.querySelectorAll('.grid-dots')];
+    if (dots.length > 1) out.push(dots.length + ' dot grids (max 1)');
+    dots.forEach(d => { if (!d.querySelector('.steps-wrap')) out.push('dot grid outside a Sequence section: ' + Q.label(d)); });
+    return out;
+  };
+  // Text set directly on a sand band (not inside a white card): contrast against the sand and
+  // against the sand under a dense grain speck (5% ink). AA: 4.5, or 3 for large text.
+  Q.sandContrast = () => {
+    const nums = c => (c.match(/[\d.]+/g) || []).map(Number);
+    const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+    const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+    const out = [];
+    for (const band of document.querySelectorAll('main > section.band-sand')) {
+      const sand = nums(getComputedStyle(band).backgroundColor).slice(0, 3);
+      const speck = sand.map((v, i) => v * .95 + [11, 18, 32][i] * .05);
+      for (const e of band.querySelectorAll('*')) {
+        if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || !Q.vis(e)) continue;
+        let bg = null;
+        for (let a = e; a; a = a.parentElement) { const c = nums(getComputedStyle(a).backgroundColor); if (c.length === 3 || c[3] > 0) { bg = a; break; } }
+        if (bg !== band) continue;
+        const cs = getComputedStyle(e), col = nums(cs.color), al = col.length === 4 ? col[3] : 1;
+        const fg = col.slice(0, 3).map((v, i) => v * al + speck[i] * (1 - al));
+        const size = parseFloat(cs.fontSize), large = size >= 24 || (size >= 18.66 && +cs.fontWeight >= 700);
+        const kind = e.closest('.eyebrow') ? 'eyebrow' : cs.color.replace(/\s/g, '') === 'rgb(71,85,105)' ? 'muted' : 'text';
+        out.push({ kind, color: cs.color, label: Q.label(e), sand: +ratio(fg, sand).toFixed(2), speck: +ratio(fg, speck).toFixed(2), need: large ? 3 : 4.5 });
+      }
+    }
+    return out;
+  };
+  Q.bleed = () => [...document.querySelectorAll('main > section.band-sand')].map(b => {
+    const r = b.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    return Math.abs(r.left) < .5 && Math.abs(r.width - W) < .5 ? null : 'band ' + Q.label(b).slice(0, 40) + ' spans ' + Math.round(r.left) + '..' + Math.round(r.right) + ' of ' + W;
+  }).filter(Boolean);
   return true;
 }
 
@@ -478,11 +554,45 @@ async function motion(b) {
   }
 }
 
+/* Surfaces: one surface per section, no long stretch of plain canvas, grain and dots where allowed. */
+async function surface(b) {
+  console.log('\n=== g) surfaces (canvas / sand / mint / dark) ===');
+  const worst = {};
+  for (const p of pages) {
+    const pg = await open(b, p, { width: 1440, height: 900 });
+    await pg.eval('__qa.prep({ still: true })'); await sleep(150);
+    const s = await pg.eval('__qa.surfaces()');
+    console.log('  ' + p.padEnd(12) + (s.list.map(x => x.name + ' ' + x.kind).join(' · ') || '(document)') + '   ·  longest canvas ' + s.run + 'px');
+    for (let i = 1; i < s.list.length; i++) {
+      if (s.list[i].kind === s.list[i - 1].kind) flag(p + ' adjacent sections share the ' + s.list[i].kind + ' surface: ' + s.list[i - 1].name + ' + ' + s.list[i].name);
+    }
+    if (s.doc) console.log('    canvas-run rule not applied: legal document (plain text type)');
+    else if (s.run > 900) flag(p + ' ' + s.run + 'px of plain canvas in a row at 1440 (from y=' + s.at + '), max ~900');
+    (await pg.eval('__qa.surfaceRules()')).forEach(m => flag(p + ' ' + m));
+    for (const c of await pg.eval('__qa.sandContrast()')) {
+      if (!worst[c.kind] || c.speck < worst[c.kind].speck) worst[c.kind] = { ...c, p };
+      if (c.speck < c.need) flag(p + ' contrast on sand ' + c.speck + ' < ' + c.need + ': ' + c.label);
+    }
+    await pg.close();
+  }
+  console.log('  text on sand (lowest per kind, AA):');
+  for (const [k, c] of Object.entries(worst)) console.log('    ' + k.padEnd(8) + c.color.padEnd(20) + c.sand + ':1 on sand · ' + c.speck + ':1 on a grain speck (needs ' + c.need + ')  ' + c.p + ' ' + c.label);
+  for (const w of [360, 390]) {
+    let n = 0;
+    for (const p of pages) {
+      const pg = await open(b, p, { width: w, height: 844, mobile: true });
+      const r = await pg.eval('__qa.bleed()'); r.forEach(m => flag(p + ' @' + w + ' ' + m)); n += r.length;
+      await pg.close();
+    }
+    console.log('  bands full-bleed @' + w + ': ' + (n ? n + ' off' : 'ok'));
+  }
+}
+
 (async () => {
   const server = serve(PORT); await sleep(400);
   const b = await launch();
   try {
-    const run = { balance, type, widows, rhythm, taps, motion };
+    const run = { balance, type, widows, rhythm, taps, motion, surface };
     for (const k of Object.keys(run)) if (which === 'all' || which === k) await run[k](b);
   } catch (e) { console.log('ERROR', e.message); flags++; }
   finally { await b.close(); server.kill(); }
