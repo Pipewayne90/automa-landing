@@ -331,11 +331,11 @@ const C = require('./content.js')({ waBtn, link, arrow, ext, contactBand, faqBlo
 
 const PAGES = [
   { file: 'index.html', path: '/', active: '/', wa: 'general', ...C.inicio },
-  { file: 'asesoria.html', path: '/asesoria', active: '/asesoria', wa: 'asesoria', ...C.asesoria, jsonld: ld([faqLd('/asesoria', C.asesoria.faq)]) },
-  { file: 'soluciones.html', path: '/soluciones', active: '/soluciones', wa: 'soluciones', ...C.soluciones },
-  { file: 'casos.html', path: '/casos', active: '/casos', wa: 'casos', ...C.casos },
-  { file: 'precios.html', path: '/precios', active: '/precios', wa: 'precios', ...C.precios, jsonld: ld([faqLd('/precios', C.precios.faq)]) },
-  { file: 'nosotros.html', path: '/nosotros', active: '/nosotros', wa: 'general', ...C.nosotros },
+  { file: 'asesoria.html', path: '/asesoria', active: '/asesoria', wa: 'asesoria', ...C.asesoria, jsonld: ld([C.ORG, faqLd('/asesoria', C.asesoria.faq)]) },
+  { file: 'soluciones.html', path: '/soluciones', active: '/soluciones', wa: 'soluciones', ...C.soluciones, jsonld: ld([C.ORG]) },
+  { file: 'casos.html', path: '/casos', active: '/casos', wa: 'casos', ...C.casos, jsonld: ld([C.ORG]) },
+  { file: 'precios.html', path: '/precios', active: '/precios', wa: 'precios', ...C.precios, jsonld: ld([C.ORG, faqLd('/precios', C.precios.faq)]) },
+  { file: 'nosotros.html', path: '/nosotros', active: '/nosotros', wa: 'general', ...C.nosotros, jsonld: ld([C.ORG]) },
   { file: '404.html', path: '/404', active: '', wa: 'general', noindex: true, ...C.notFound }
 ];
 
@@ -419,6 +419,9 @@ ${bodyMail}
   </main>
 
 ${FOOTER}
+  <script type="application/ld+json">
+${JSON.stringify(ld([C.ORG]), null, 2).replace(/^/gm, '  ')}
+  </script>
   <script src="/assets/site.js"></script>
 </body>
 </html>

@@ -495,24 +495,30 @@ ${contactBand()}
     jsonld: null
   };
 
+  // Organization node: on every indexable page. Same @id everywhere, so search engines read it as one entity.
+  const ORG = {
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': 'https://www.flowautoma.com/#organization',
+    name: 'Automa',
+    alternateName: ['flowautoma', 'Automa Flow', 'automaflow'],
+    legalName: 'C&L RDM SAS',
+    taxID: '901713525',
+    url: 'https://www.flowautoma.com/',
+    logo: 'https://www.flowautoma.com/icon-512.png',
+    description: inicio.desc,
+    telephone: '+57 317 887 8200',
+    email: EMAIL,
+    foundingDate: '2026',
+    areaServed: 'Colombia',
+    address: { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' },
+    founder: { '@type': 'Person', name: 'Juan Campo', jobTitle: 'Fundador', url: 'https://www.flowautoma.com/nosotros' },
+    sameAs: ['https://www.linkedin.com/company/flowautoma/', 'https://www.instagram.com/automaflow.col/']
+  };
+
   inicio.jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization',
-        logo: 'https://www.flowautoma.com/icon-512.png',
-        '@id': 'https://www.flowautoma.com/#organization',
-        name: 'Automa',
-        legalName: 'C&L RDM SAS',
-        taxID: '901713525',
-        url: 'https://www.flowautoma.com/',
-        email: EMAIL,
-        telephone: '+573178878200',
-        foundingDate: '2026',
-        address: { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' },
-        founder: { '@type': 'Person', name: 'Juan Campo', jobTitle: 'Fundador', sameAs: 'https://www.linkedin.com/in/juancampoher/' },
-        sameAs: ['https://www.linkedin.com/company/flowautoma/', 'https://www.instagram.com/automaflow.col/']
-      },
+      ORG,
       {
         '@type': 'WebSite',
         '@id': 'https://www.flowautoma.com/#website',
@@ -888,6 +894,6 @@ ${nextStep('Conoce a quien <em class="accent">está detrás.</em>', '/nosotros')
 `
   };
 
-  return { inicio, asesoria, soluciones, casos, precios, nosotros, notFound };
+  return { inicio, asesoria, soluciones, casos, precios, nosotros, notFound, ORG };
 };
 module.exports.EMAIL = EMAIL;
