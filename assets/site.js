@@ -41,30 +41,37 @@
   top.addEventListener('focusout', function (e) { if (!menu.hidden && e.relatedTarget && !top.contains(e.relatedTarget)) setMenu(false); });
   matchMedia('(min-width: 901px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
 
-  /* ---------- un día: cuatro momentos que pasan una sola vez, se pausan y se pueden tocar ---------- */
-  var scene = $('scene');
-  if (scene) (function () {
-    var D = JSON.parse($('sceneData').textContent), stops = all('.line button', scene), btn = $('sceneBtn');
-    var t = scene.querySelector('.scene-t'), l = scene.querySelector('.scene-l'), msgs = all('.msg', scene), bar = scene.querySelector('.line');
-    var cur = 0, timer = 0, swap = 0;
-    function show(i) {
-      cur = i; clearTimeout(swap); scene.classList.add('swap');
-      stops.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); b.classList.toggle('past', k <= i); });
-      bar.style.setProperty('--p', i / (D.length - 1));
-      swap = setTimeout(function () {
-        scene.setAttribute('data-i', i); t.textContent = D[i][0]; l.textContent = D[i][1];
-        D[i][2].forEach(function (m, k) { msgs[k].className = 'msg ' + m[0]; msgs[k].textContent = m[1]; });
-        scene.classList.remove('swap');
-      }, still ? 0 : 280);
+  /* ---------- demostración: corre una vez al verla; se puede adelantar, repetir o cambiar de negocio ---------- */
+  var demo = $('demo');
+  if (demo) (function () {
+    var D = JSON.parse($('demoData').textContent), tabs = all('.tabs button', demo), msgs = all('.msg', demo), al = $('dAlert'), btn = $('demoBtn');
+    var parts = msgs.concat(al), T = [], busy = false;
+    function finish() { T.forEach(clearTimeout); T = []; busy = false; parts.forEach(function (e) { e.classList.add('on'); }); btn.textContent = 'Repetir'; }
+    function play() {
+      T.forEach(clearTimeout); T = []; if (still) return finish();
+      parts.forEach(function (e) { e.classList.remove('on'); }); void demo.offsetWidth; busy = true; btn.textContent = 'Ver completo';
+      [150, 1000, 1900, 2700, 3500].forEach(function (ms, i) { T.push(setTimeout(function () { parts[i].classList.add('on'); }, ms)); });
+      T.push(setTimeout(finish, 3950));
     }
-    function stop() { clearInterval(timer); timer = 0; btn.textContent = cur === D.length - 1 ? 'Repetir' : 'Continuar'; }
-    function play() { clearInterval(timer); btn.textContent = 'Pausar'; timer = setInterval(function () { show(cur + 1); if (cur === D.length - 1) stop(); }, 4200); }
-    stops.forEach(function (b, i) { b.onclick = function () { show(i); stop(); }; });
-    btn.onclick = function () { if (timer) return stop(); if (cur === D.length - 1) show(0); play(); };
-    stops[0].classList.add('past'); btn.hidden = false;
-    if (still || !io) return stop();
-    var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { o.disconnect(); play(); } }, { threshold: .5 }); o.observe(scene);
+    function show(i) {
+      var d = D[i]; tabs.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); });
+      $('dName').textContent = d[0]; $('dTime').textContent = d[2]; msgs.forEach(function (m, k) { m.textContent = d[3][k]; });
+      al.querySelector('strong').textContent = d[4][0]; al.querySelector('em').textContent = d[4][1]; play();
+    }
+    tabs.forEach(function (b, i) { b.onclick = function () { show(i); }; });
+    btn.hidden = still; btn.onclick = function () { busy ? finish() : play(); };
+    if (io && !still) { var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { o.disconnect(); play(); } }, { threshold: .3 }); o.observe(demo); }
   })();
+
+  /* ---------- la cuenta: horas al día x 24 días de trabajo ---------- */
+  var cR = $('cR');
+  if (cR) cR.oninput = function () {
+    var v = +cR.value, h = v * 24, d = h / 8, t = String(v).replace('.', ',') + (v <= 1 ? ' hora al día' : ' horas al día');
+    if (v === .5) t = 'Media hora al día';
+    cR.style.setProperty('--v', (v - .5) / 5.5 * 100 + '%'); cR.setAttribute('aria-valuetext', t); $('cO').textContent = t; $('cH').textContent = h;
+    $('cD').textContent = 'Son ' + String(d).replace('.', ',') + ' días de trabajo de 8 horas.';
+    $('cA').href = wa('Hola Juan, hice la cuenta en la página: se me van unas ' + h + ' horas al mes en tareas repetitivas. Quiero ver qué se puede automatizar.');
+  };
   var stuck = function () { top.classList.toggle('stuck', scrollY > 8); };
   addEventListener('scroll', stuck, { passive: true }); stuck();
 })();

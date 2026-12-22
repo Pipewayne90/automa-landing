@@ -83,7 +83,7 @@ function page(p) {
 <body${PIXEL_ID ? ` data-pixel="${PIXEL_ID}"` : ''}>
 ${SPRITE}${header(p.path, p.msg)}
 <main id="main">
-${p.main}
+${p.main.replace(/(\d) ([ap])\. m\./g, '$1\u00a0$2.\u00a0m.')}
 </main>
 ${footer(p.msg)}${tail(p.msg)}
   <script type="application/ld+json">

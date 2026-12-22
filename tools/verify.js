@@ -1,5 +1,5 @@
 // Guardas del sitio: estado, desbordes, errores, enlaces y anclas, mensajes de WhatsApp,
-// escena del día, redirecciones, menú y anclas antiguas. Solo Node + Chrome instalado.
+// demostración, la cuenta, redirecciones, menú y anclas antiguas. Solo Node + Chrome instalado.
 // Uso (desde la raíz): node tools/verify.js      CHROME=<ruta> cambia el navegador.
 const path = require('path');
 const { spawn } = require('child_process');
@@ -22,7 +22,7 @@ const text = href => new URL(href).searchParams.get('text');
       const st = await pg.goto(BASE + p);
       check(st === (p === '/no-existe' ? 404 : 200), `${p} estado ${st}`);
       const d = await pg.eval(() => ({ sw: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length,
-        wide: [...document.querySelectorAll('main *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && !e.closest('.table-wrap,.about figure'); }).slice(0, 3).map(e => e.className || e.tagName),
+        wide: [...document.querySelectorAll('main *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && !e.closest('.table-wrap,figure,.tabs,.shelf'); }).slice(0, 3).map(e => e.className || e.tagName),
         a: [...document.querySelectorAll('a[href]')].map(a => ({ h: a.href, t: a.target, r: a.rel, top: !!a.closest('.top') })) }));
       check(d.sw <= w && !d.wide.length, `${p} @${w} desborda ${d.sw} ${d.wide}`);
       check(d.h1 === 1, `${p} tiene ${d.h1} h1`);
@@ -36,7 +36,7 @@ const text = href => new URL(href).searchParams.get('text');
     }
     const pg = await newPage(b, { width: 1280, height: 900 });
     for (const l of links) { if (l.startsWith('/no-existe')) continue; const [u, h] = l.split('#'); check(await pg.goto(BASE + (u || '/')) === 200, 'enlace ' + l); if (h) check(await pg.eval(i => !!document.getElementById(i), h), 'ancla ' + l); }
-    for (const [h, want] of Object.entries({ '#servicios': '/#que-hacemos', '#proceso': '/precios', '#confianza': '/precios#faq', '#nosotros': '/nosotros', '#inversion': '/precios', '#faq': '/precios#faq', '#casos': '/#casos', '#contacto': '/#contacto' })) {
+    for (const [h, want] of Object.entries({ '#servicios': '/#que-hacemos', '#proceso': '/precios#proceso', '#confianza': '/precios#faq', '#nosotros': '/nosotros', '#inversion': '/precios', '#faq': '/precios#faq', '#casos': '/#casos', '#contacto': '/#contacto' })) {
       const q = await newPage(b, { width: 1280, height: 900 }); await q.goto(BASE + '/' + h); await sleep(300);
       const got = (await q.eval(() => location.href)).replace(BASE, ''); check(got === want, `ancla antigua ${h} -> ${got}`); await q.close();
     }
@@ -47,10 +47,12 @@ const text = href => new URL(href).searchParams.get('text');
     for (const r of redirects) { const [u, h] = r.destination.split('#'); await pg.goto(BASE + u); check(await pg.eval(i => !!document.getElementById(i), h), 'destino ' + r.destination); }
 
     await pg.goto(BASE + '/');
-    const scene = await pg.eval(() => { const b = document.querySelectorAll('.line button'), h = document.getElementById('scene').offsetHeight; b[3].click(); return new Promise(r => setTimeout(() => r([document.querySelector('.scene-t').textContent, document.querySelectorAll('.line .past').length, document.getElementById('sceneBtn').textContent, document.getElementById('scene').offsetHeight - h]), 600)); });
-    check(scene.join() === '8:25 p. m.,4,Repetir,0', 'escena ' + scene);
+    const demo = await pg.eval(() => { const e = document.getElementById('demo'), h = e.offsetHeight, out = []; document.querySelectorAll('.tabs button').forEach(b => { b.click(); document.getElementById('demoBtn').click(); out.push(e.offsetHeight - h); }); return [out.join('/'), document.getElementById('dName').textContent, e.querySelectorAll('.on').length]; });
+    check(demo.join() === '0/0/0/0,Restaurante,5', 'demostración ' + demo);
+    const calc = await pg.eval(() => { const r = document.getElementById('cR'); r.value = 6; r.dispatchEvent(new Event('input')); return [document.getElementById('cH').textContent, document.getElementById('cD').textContent, document.getElementById('cA').href]; });
+    check(calc[0] === '144' && /18 días/.test(calc[1]) && /unas 144 horas/.test(text(calc[2])), 'cuenta ' + calc);
     const red = await newPage(b, { width: 1280, height: 900, reduced: true }); await red.goto(BASE + '/');
-    check(await red.eval(() => document.getElementById('sceneBtn').textContent === 'Continuar'), 'movimiento reducido');
+    check(await red.eval(() => document.querySelectorAll('#demo .on').length === 5), 'movimiento reducido');
     const mob = await newPage(b, { width: 390, height: 844, mobile: true }); await mob.goto(BASE + '/');
     const menu = await mob.eval(() => { const b = document.getElementById('burger'), m = document.getElementById('menu'); b.click(); const o = !m.hidden; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return o && m.hidden; });
     check(menu, 'menú de celular');

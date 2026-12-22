@@ -1,5 +1,5 @@
-// Textos y estructura del sitio (v7). Una sola fuente de verdad para contacto, mensajes, proyectos y precios.
-// Regla de la v7: si un dueño de negocio no lo necesita para decidir si escribe, no va.
+// Textos y estructura del sitio (v8). Una sola fuente de verdad para contacto, mensajes, proyectos y precios.
+// Regla: si un dueño de negocio no lo necesita para decidir si escribe, no va.
 const EMAIL = 'flowautomainfo@gmail.com';
 const PHONE = '573178878200', PHONE_TXT = '+57 317 887 8200';
 // Píxel de Meta. Vacío = no se carga nada y no hay aviso de cookies.
@@ -47,56 +47,53 @@ const footer = msg => `<footer class="foot">
 const tail = () => '';
 
 const pageHead = (h1, lead) => `<section class="head"><div class="wrap"><h1>${h1}</h1><p class="lead">${lead}</p></div></section>`;
-const closing = (msg, h2, text) => `<section class="sec" id="contacto"><div class="wrap"><div class="close">
-  <img src="/avatar-juan-v1-336.jpg" alt="Juan Campo, fundador de Automa" width="336" height="336" loading="lazy" decoding="async">
-  <div><h2>${h2}</h2><p class="lead">${text}</p>${waBtn(msg, 'Escríbele a Juan')}</div>
+const closing = (msg, h2, photo = true) => `<section class="sec close-sec" id="contacto"><div class="wrap"><div class="close${photo ? '' : ' close-t'}">
+  <div><h2>${h2}</h2><p>${photo ? 'Cuéntame qué te quita tiempo y te digo' : 'Me cuentas y te digo'} si se puede automatizar, cómo y cuánto costaría.</p>${waBtn(msg, 'Escríbele a Juan', 'btn-w')}</div>
+  ${photo ? `<figure><img src="${PHOTO}" alt="Juan Campo, fundador de Automa" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>Juan Campo</strong>Fundador de Automa</figcaption></figure>` : ''}
 </div></div></section>`;
-const JUAN = 'Soy Juan Campo, ingeniero industrial y fundador de Automa. Cuéntame qué te quita tiempo y te digo si se puede automatizar, cómo y cuánto costaría.';
 const faqLd = (url, qa) => ({ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
 
 /* ============================ ilustraciones ============================ */
 const sk = w => `<i class="sk" style="width:${w}%"></i>`;
-const row = (a, b) => `<p class="v-row"><span>${a}</span><b>${b}</b></p>`;
-const v = inner => `<div class="v" aria-hidden="true"><div class="v-card">${inner}</div></div>`;
+const row = (a, b) => `<p class="k-row"><span>${a}</span><b>${b}</b></p>`;
+const card = (inner, cls = '') => `<div class="k ${cls}">${inner}</div>`;
+const vis = (inner, cls = '') => `<div class="vis ${cls}" aria-hidden="true">${inner}</div>`;
+const bars = a => `<div class="bars">${a.map((h, i) => `<i style="height:${h}%;--i:${i}"></i>`).join('')}</div>`;
 const V = {
-  chat: v('<p class="msg in">¿Todavía hay domicilios?</p><p class="msg out">Sí, hasta las 10:00 p. m. ¿Qué te enviamos?</p>'),
-  agenda: v(row('9:00 a. m.', 'Confirmada') + row('10:30 a. m.', 'Confirmada') + row('2:00 p. m.', 'Recordatorio')),
-  panel: v(`<div class="bars">${[46, 58, 52, 70, 78, 92].map(h => `<i style="height:${h}%"></i>`).join('')}</div>${row('Reporte del día', 'Enviado')}`),
-  fondo: v(`<div class="bars">${[52, 60, 57, 71, 78, 92].map(h => `<i style="height:${h}%"></i>`).join('')}</div>${row('Socios', '5')}`),
-  dos: v(`<div class="v-two">${['Subfondo A', 'Subfondo B'].map((n, k) => `<div><b>${n}</b>${[78, 56, 84].map(w => sk(k ? 130 - w : w)).join('')}</div>`).join('')}</div>`),
-  excel: v(`<p class="v-file">${ico('i-sheet')}importaciones.xlsx</p>${row('Análisis', 'Enviado')}`),
-  pedido: v('<p class="msg in">Ya te mandé el comprobante</p><p class="msg out">Pago verificado. Tu pedido ya está en cocina.</p>')
+  fondo: card(`<p class="k-t">Fondo inmobiliario</p>${bars([48, 58, 54, 70, 79, 94])}${row('Socios', '5')}${row('Reporte', 'Al día')}`),
+  excel: card(`<p class="k-file">${ico('i-sheet')}<span>importaciones.xlsx<small>Llegó por correo</small></span></p>`, 'k-back') + card(`<p class="k-t">Análisis</p>${[[70, 46], [54, 62], [64, 38]].map(r => `<p class="k-cells">${sk(r[0])}${sk(r[1])}</p>`).join('')}${row('Respuesta', 'Enviada')}`, 'k-front'),
+  pedido: card(`<p class="msg in">Quiero 2 bandejas paisas</p><p class="msg out">Son $61.000 con domicilio. ¿A la dirección de siempre?</p>`, 'k-chat') + card(`<p class="k-ok">${ico('i-check')}Pago verificado</p>`, 'k-float'),
+  dos: `<div class="k-two">${['Subfondo A', 'Subfondo B'].map((n, k) => card(`<p class="k-t">${ico('i-lock')}${n}</p>${[78, 56, 84].map(w => sk(k ? 130 - w : w)).join('')}`)).join('')}</div>`
 };
 
 /* ============================ proyectos ============================ */
+// id, sector, título, antes, qué hace, ilustración, color de fondo
 const CASES = [
-  ['case2', 'Fondo de inversión inmobiliario', 'Cada socio ve su posición al día', 'La información vivía en archivos de Excel que se desactualizaban. Hicimos una plataforma donde los cinco socios consultan lo mismo.', V.fondo],
-  ['case4', 'Distribuidor de repuestos diésel', 'El análisis de importaciones llega por correo', 'Revisar cada archivo y sacar las columnas necesarias se hacía a mano. Ahora se envía el archivo y vuelve el análisis listo.', V.excel],
-  ['case1', 'Restaurante', 'Pedidos por WhatsApp, de principio a fin', 'Una persona tomaba cada pedido, uno por uno. Construimos un asistente que lo toma, calcula el total, verifica el pago y envía la comanda.', V.pedido],
-  ['case3', 'Fondo de inversión', 'Nueve socios y cada fondo por separado', 'Necesitaban su propia plataforma con los datos totalmente aparte. Importa desde Excel y mantiene cada fondo aislado.', V.dos]
+  ['case2', 'Fondo de inversión inmobiliario', 'Cada socio ve su posición al día', 'Archivos de Excel que se desactualizaban.', 'Una plataforma donde los cinco socios consultan lo mismo.', V.fondo, 'c-green'],
+  ['case4', 'Distribuidor de repuestos diésel', 'El análisis llega solo por correo', 'Revisar cada archivo de importaciones a mano.', 'Recibe el archivo por correo y devuelve el análisis listo.', V.excel, 'c-mint'],
+  ['case1', 'Restaurante', 'Pedidos por WhatsApp de principio a fin', 'Una persona tomaba cada pedido, uno por uno.', 'Toma el pedido, verifica el pago y envía la comanda.', V.pedido, 'c-sand'],
+  ['case3', 'Fondo de inversión', 'Nueve socios, cada fondo por separado', 'Necesitaban sus datos totalmente aparte.', 'Importa desde Excel y mantiene cada fondo aislado.', V.dos, 'c-ink']
 ];
 
 /* ============================ inicio ============================ */
-// Un día en un consultorio: cuatro momentos, dos mensajes cada uno. 'in' = cliente, 'out' = sistema, 'me' = el dueño.
-const DAY = [
-  ['8:00 a. m.', 'Te manda el resumen del día', [['out', 'Buenos días. Hoy tienes 8 citas confirmadas y 1 por confirmar.'], ['me', 'Gracias. Avísame si esa confirma.']]],
-  ['11:20 a. m.', 'Agenda una cita', [['in', 'Hola, ¿tienen cita para el jueves?'], ['out', 'Sí, a las 10:00 a. m. ¿Te la aparto?']]],
-  ['4:00 p. m.', 'Confirma las citas de mañana', [['out', 'Hola, ¿confirmas tu cita de mañana a las 9:00 a. m.?'], ['in', 'Sí, allá estaré.']]],
-  ['8:25 p. m.', 'Responde cuando ya cerraste', [['in', 'Buenas noches, ¿atienden los sábados?'], ['out', 'Sí, de 8:00 a. m. a 1:00 p. m. ¿Quieres una cita?']]]
+// Demostración: [negocio, «mi…» para WhatsApp, hora, mensajes (cliente, sistema, cliente, sistema), aviso al dueño]
+const DEMO = [
+  ['Consultorio', 'mi consultorio', '8:25 p. m.', ['Buenas noches, ¿tienen cita esta semana?', 'Sí. Jueves 10:00 a. m. o viernes 3:30 p. m. ¿Cuál te sirve?', 'El jueves', 'Listo, quedaste para el jueves. Te escribo un día antes.'], ['Cita nueva', 'Jueves, 10:00 a. m.']],
+  ['Concesionario', 'mi concesionario', '1:10 p. m.', ['¿Todavía tienen la moto del anuncio?', 'Sí, está disponible. ¿La buscas de contado o financiada?', 'Financiada', 'Perfecto. Un asesor te llama hoy con las opciones.'], ['Interesado para llamar', 'Busca financiación']],
+  ['Inmobiliaria', 'mi inmobiliaria', '7:40 p. m.', ['Busco arriendo de dos habitaciones en Cedritos', 'Claro. ¿Cuál es tu presupuesto mensual?', 'Hasta 2.500.000', 'Hay tres que cumplen. Te los envío y agendamos visita.'], ['Cliente calificado', 'Quiere visitar']],
+  ['Restaurante', 'mi restaurante', '9:05 p. m.', ['Quiero 2 bandejas paisas a domicilio', 'Son $61.000 con domicilio. ¿A la dirección de siempre?', 'Sí, ya te mando el comprobante', 'Pago verificado. Tu pedido ya está en cocina.'], ['Pedido pagado', '$61.000, en cocina']]
 ];
-const scene = `<div class="scene" id="scene" data-i="0">
-  <div class="scene-top"><p class="scene-t">${DAY[0][0]}</p><p class="scene-l">${DAY[0][1]}</p></div>
-  <div class="scene-chat">${DAY[0][2].map(([w, t]) => `<p class="msg ${w}">${t}</p>`).join('')}</div>
-  <div class="line" role="group" aria-label="Momentos del día"><i aria-hidden="true"></i>${DAY.map(([t], i) => `<button type="button" aria-pressed="${!i}"><span>${t}</span></button>`).join('')}</div>
-  <div class="scene-foot"><span>Ejemplo de un día en un consultorio</span><button type="button" id="sceneBtn" hidden>Pausar</button></div>
-  <script type="application/json" id="sceneData">${JSON.stringify(DAY)}</script>
+const d0 = DEMO[0];
+const demo = `<div class="demo" id="demo">
+  <div class="tabs" role="group" aria-label="Elige un negocio">${DEMO.map((d, i) => `<button type="button" aria-pressed="${!i}">${d[0]}</button>`).join('')}</div>
+  <div class="phone"><p class="phone-h"><span class="dot">${ico('i-wa')}</span><strong id="dName">${d0[0]}</strong><span id="dTime">${d0[2]}</span></p>
+    <div class="chat">${d0[3].map((t, i) => `<p class="msg ${i % 2 ? 'out' : 'in'} on">${t}</p>`).join('')}</div></div>
+  <div class="alert on" id="dAlert"><span>${ico('i-check')}</span><p><small>Te avisa a ti</small><strong>${d0[4][0]}</strong><em>${d0[4][1]}</em></p></div>
+  <p class="demo-foot"><span>Ejemplo ilustrativo</span><button type="button" id="demoBtn" hidden>Repetir</button></p>
+  <script type="application/json" id="demoData">${JSON.stringify(DEMO)}</script>
 </div>`;
 
-const DO = [
-  ['Responder por WhatsApp', 'Contesta precios, horarios y pedidos a cualquier hora. Si algo necesita tu criterio, te pasa la conversación.', V.chat],
-  ['Agendar y hacer seguimiento', 'Aparta citas, envía recordatorios y le escribe a quien preguntó y no volvió.', V.agenda],
-  ['Ordenar tu operación', 'Pedidos, clientes y números en una plataforma hecha a tu medida, con reportes automáticos.', V.panel]
-];
+const calcMsg = h => `Hola Juan, hice la cuenta en la página: se me van unas ${h} horas al mes en tareas repetitivas. Quiero ver qué se puede automatizar.`;
 
 const inicio = {
   file: 'index.html', path: '/', msg: MSG.general,
@@ -104,24 +101,34 @@ const inicio = {
   desc: 'Asistentes de WhatsApp, agendas y plataformas a la medida para negocios en Colombia. La inteligencia artificial hace lo repetitivo y tú sigues al mando.',
   ogTitle: 'Automa — Automatización con IA para negocios',
   // Anclas de versiones anteriores que ya se compartieron.
-  preHead: `  <script>(function(){var m={'#servicios':'/#que-hacemos','#confianza':'/precios#faq','#inversion':'/precios','#nosotros':'/nosotros','#proceso':'/precios','#faq':'/precios#faq'};function go(){var t=m[location.hash];if(t)location.replace(t);}go();addEventListener('hashchange',go);})();</script>\n`,
+  preHead: `  <script>(function(){var m={'#servicios':'/#que-hacemos','#confianza':'/precios#faq','#inversion':'/precios','#nosotros':'/nosotros','#proceso':'/precios#proceso','#faq':'/precios#faq'};function go(){var t=m[location.hash];if(t)location.replace(t);}go();addEventListener('hashchange',go);})();</script>\n`,
   main: `<section class="hero" id="top"><div class="wrap hero-grid">
   <div><h1><span>La IA hace lo repetitivo.</span> <span>Tú sigues al mando.</span></h1>
     <p class="lead">Creamos asistentes de WhatsApp, agendas y plataformas a la medida para negocios en Colombia.</p>
-    ${waBtn(MSG.general, 'Escríbenos por WhatsApp')}
+    ${waBtn(MSG.general, 'Escríbenos por WhatsApp', 'btn-l')}
     <p class="note">Te responde Juan, el fundador. La primera conversación no tiene costo.</p></div>
-  ${scene}
+  ${demo}
 </div></section>
 <section class="sec" id="que-hacemos"><div class="wrap">
   <h2>Lo que dejas de hacer a mano</h2>
-  <div class="three">${DO.map(([t, b, m]) => `<article>${m}<h3>${t}</h3><p>${b}</p></article>`).join('')}</div>
+  <div class="bento">
+    <article class="b-main c-green"><div><h3>Responder por WhatsApp</h3><p>Precios, horarios y pedidos, a cualquier hora. Si algo necesita tu criterio, te pasa la conversación.</p></div>
+      ${vis(card('<p class="msg in">¿Atienden los sábados?</p><p class="msg out">Sí, de 8:00 a. m. a 1:00 p. m. ¿Te aparto un espacio?</p>', 'k-chat') + card(`<p class="k-ok">${ico('i-user-check')}Pasó una conversación a tu equipo</p>`, 'k-float'))}</article>
+    <article class="c-mint"><div><h3>Agendar y hacer seguimiento</h3><p>Aparta citas, las recuerda y retoma a quien no volvió.</p></div>${vis(card(row('9:00 a. m.', 'Confirmada') + row('10:30 a. m.', 'Confirmada') + row('2:00 p. m.', 'Recordatorio')))}</article>
+    <article class="c-sand"><div><h3>Ordenar tu operación</h3><p>Clientes, pedidos y números en una plataforma a tu medida.</p></div>${vis(card(bars([46, 58, 52, 70, 80, 94]) + row('Reporte del día', 'Enviado')))}</article>
+  </div>
   <p class="from">Implementación desde $1.200.000 COP. ${more('/precios', 'Ver precios')}</p>
 </div></section>
-<section class="sec tint" id="casos"><div class="wrap split">
-  <div><h2>Proyectos que ya entregamos</h2>${more('/casos', 'Ver los proyectos')}</div>
-  <ul class="rows">${CASES.map(([id, s, t]) => `<li><a href="/casos#${id}"><span>${s}</span><strong>${t}</strong>${ico('i-arrow')}</a></li>`).join('')}</ul>
+<section class="sec sec-t" id="cuenta"><div class="wrap"><div class="calc">
+  <div><h2 id="cL">¿Cuántas horas al día se te van en tareas repetitivas?</h2>
+    <div class="range"><input type="range" id="cR" min="0.5" max="6" step="0.5" value="2" aria-labelledby="cL" aria-valuetext="2 horas al día" style="--v:27.3%"><output id="cO" for="cR">2 horas al día</output></div></div>
+  <div class="calc-n"><p><strong id="cH">48</strong> horas al mes</p><p id="cD">Son 6 días de trabajo de 8 horas.</p><a class="more" id="cA" data-wa href="${wa(calcMsg(48))}" ${ext}>Ver qué se puede automatizar${ico('i-arrow')}</a></div>
+</div></div></section>
+<section class="sec sec-t" id="casos"><div class="wrap">
+  <div class="sec-head"><h2>Proyectos que ya entregamos</h2>${more('/casos', 'Ver los proyectos')}</div>
+  <ul class="shelf" tabindex="0" aria-label="Proyectos entregados">${CASES.map(([id, s, t, , , m, c]) => `<li><a href="/casos#${id}">${vis(m, c)}<span>${s}</span><strong>${t}</strong></a></li>`).join('')}</ul>
 </div></section>
-${closing(MSG.general, 'Hablas con quien lo construye', JUAN)}`,
+${closing(MSG.general, 'Hablas con quien lo construye')}`,
   graph: [{ '@type': 'WebSite', '@id': 'https://www.flowautoma.com/#website', url: 'https://www.flowautoma.com/', name: 'Automa', inLanguage: 'es-CO', publisher: { '@id': 'https://www.flowautoma.com/#organization' } }]
 };
 
@@ -141,8 +148,8 @@ const casos = {
   desc: 'Un restaurante, dos fondos de inversión y un distribuidor de repuestos diésel. Algunos de los sistemas que hemos entregado.',
   ogTitle: 'Automa — Proyectos entregados',
   main: `${pageHead('Algunos de los proyectos que hemos entregado', 'Los clientes aparecen sin nombre y las imágenes son recreaciones.')}
-<section class="cases"><div class="wrap">${CASES.map(([id, s, t, b, m]) => `<article id="${id}">${m}<div><p class="kind">${s}</p><h2>${t}</h2><p>${b}</p></div></article>`).join('')}</div></section>
-${closing(MSG.casos, '¿Quieres algo así para tu negocio?', JUAN)}`
+<section class="cases"><div class="wrap">${CASES.map(([id, s, t, b, d, m, c]) => `<article id="${id}">${vis(m, c)}<div><p class="kind">${s}</p><h2>${t}</h2><dl><div><dt>Antes</dt><dd>${b}</dd></div><div><dt>Solución</dt><dd>${d}</dd></div></dl></div></article>`).join('')}</div></section>
+${closing(MSG.casos, '¿Quieres algo así para tu negocio?')}`
 };
 
 const precios = {
@@ -179,11 +186,12 @@ const precios = {
 };
 precios.main = `${pageHead('Sabes cuánto cuesta antes de empezar', 'El valor final depende de tu proceso y de las herramientas que haya que conectar. Queda escrito en la propuesta.')}
 <section class="prices" id="inversion"><div class="wrap"><div class="plans">
-  <article><h2>Implementación</h2><p class="price"><small>desde</small>$1.200.000</p><p>COP, pago único</p>${list(['Análisis, diseño y construcción', 'Pruebas con datos reales de tu negocio', 'Entrega con documentación y capacitación'])}</article>
+  <article class="p-main"><h2>Implementación</h2><p class="price"><small>desde</small>$1.200.000</p><p>COP, pago único</p>${list(['Análisis, diseño y construcción', 'Pruebas con datos reales de tu negocio', 'Entrega con documentación y capacitación'])}</article>
   <article><h2>Mantenimiento</h2><p class="price"><small>desde</small>$400.000</p><p>COP al mes, sin permanencia</p>${list(['Monitoreo y corrección de fallas', 'Ajustes menores e infraestructura incluida', 'Cancelas con 30 días de aviso'])}</article>
   <article id="asesoria"><h2>Asesoría</h2><p class="price price-t">Se cotiza según tu operación</p><p>Si aún no sabes qué automatizar</p>${list(['Diagnóstico: qué vale la pena automatizar y qué no', 'Acompañamiento, si ya usas IA y quieres aprovecharla mejor', 'Sin compromiso de implementar'])}</article>
 </div>
 <div class="after">${waBtn(MSG.precios, 'Preguntar por mi caso')}<p>La pauta se cotiza aparte y el presupuesto publicitario lo pagas directamente a Meta o Google.</p></div></div></section>
+<section class="sec sec-t" id="proceso"><div class="wrap"><h2>Así empieza</h2><ol class="path">${[['Conversamos', 'Nos cuentas qué te consume el día. No tiene costo.'], ['Recibes la propuesta', 'Qué se automatiza, cómo y cuánto cuesta.'], ['Lo ves funcionando', 'Con datos reales, antes del pago final.'], ['Lo entregamos', 'Con capacitación y soporte.']].map(([t, b]) => `<li><h3>${t}</h3><p>${b}</p></li>`).join('')}</ol></div></section>
 <section class="sec tint" id="faq"><div class="wrap split"><h2>Preguntas frecuentes</h2><div class="faq">${precios.faq.map(([q, a]) => `<details name="faq"><summary><span>${q}</span>${ico('i-plus')}</summary><p>${a}</p></details>`).join('')}</div></div></section>`;
 
 const nosotros = {
@@ -192,14 +200,17 @@ const nosotros = {
   desc: 'Ingeniero Industrial de la Javeriana con Máster en Dirección de Marketing y Gestión Comercial de ESIC. Pasó por Omnicom Media Group y Mars Inc. antes de fundar Automa en Bogotá.',
   ogTitle: 'Automa — Quién está detrás',
   main: `<section class="about" id="perfil"><div class="wrap about-grid">
-  <figure><img src="${PHOTO}" alt="Juan Campo, fundador de Automa" width="400" height="500" fetchpriority="high" decoding="async"></figure>
   <div><h1>Detrás de cada sistema hay una persona</h1>
-  <p class="lead">Soy Juan Campo, fundador de Automa.</p>
-  <p>Soy Ingeniero Industrial de la Javeriana, con un Máster en Dirección de Marketing y Gestión Comercial de ESIC, en Barcelona. Trabajé en pauta digital en Omnicom Media Group y lideré operaciones de ecommerce en Amazon para mercados europeos en Mars Inc.</p>
-  <p>Al volver a Colombia vi el mismo patrón en todos lados: gente muy capaz perdiendo sus mejores horas en tareas que no la necesitaban. Automa nació ahí.</p>
-  <p>Por eso junto tres cosas: entender cómo opera tu negocio, traerte clientes y automatizar lo que se repite.</p>
-  <div class="after">${waBtn(MSG.general, 'Escríbeme por WhatsApp')}${more('https://www.linkedin.com/in/juancampoher/', 'Mi LinkedIn', ' ' + ext)}</div></div>
-</div></section>`
+  <p class="lead">Soy Juan Campo, fundador de Automa. Vi a gente muy capaz perder sus mejores horas en tareas que no la necesitaban. Por eso existe Automa.</p>
+  <div class="after">${waBtn(MSG.general, 'Escríbeme por WhatsApp', 'btn-l')}${more('https://www.linkedin.com/in/juancampoher/', 'Mi LinkedIn', ' ' + ext)}</div></div>
+  <figure><img src="${PHOTO}" alt="Juan Campo, fundador de Automa" width="400" height="500" fetchpriority="high" decoding="async"></figure>
+</div></section>
+<section class="sec sec-t"><div class="wrap"><h2>De dónde vengo</h2><ul class="cv">${[['Mars Inc.', 'Operaciones de ecommerce en Amazon para mercados europeos.'], ['Omnicom Media Group', 'Pauta digital para Frito Lay, Gatorade y Kaiser Permanente.'], ['ESIC, Barcelona', 'Máster en Dirección de Marketing y Gestión Comercial.'], ['Universidad Javeriana', 'Ingeniería Industrial.']].map(([t, b]) => `<li><strong>${t}</strong><p>${b}</p></li>`).join('')}</ul></div></section>
+<section class="sec sec-t"><div class="wrap"><h2>Lo que junto en Automa</h2><div class="trio">
+  <article class="c-sand"><h3>Procesos</h3><p>Entiendo cómo opera tu negocio antes de tocar nada.</p></article>
+  <article class="c-mint"><h3>Clientes</h3><p>Hago que lleguen personas con interés real en comprarte.</p></article>
+  <article class="c-green"><h3>Automatización</h3><p>Lo que se repite deja de depender de ti.</p></article></div></div></section>
+${closing(MSG.general, '¿Qué te está quitando tiempo?', false)}`
 };
 
 const notFound = {
