@@ -60,14 +60,14 @@ ${p.noindex ? '' : `
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Automa — Procesos que funcionan solos.">
+  <meta property="og:image:alt" content="Automa. La IA hace lo repetitivo. Tú sigues al mando.">
 
   <!-- ===================== TWITTER ===================== -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${p.ogTitle}">
   <meta name="twitter:description" content="${p.ogDesc || p.desc}">
   <meta name="twitter:image" content="${SITE}/og-image-1200x630.png">
-  <meta name="twitter:image:alt" content="Automa — Procesos que funcionan solos.">
+  <meta name="twitter:image:alt" content="Automa. La IA hace lo repetitivo. Tú sigues al mando.">
 
   <!-- ===================== FONTS & STYLES ===================== -->
   <link rel="preload" href="/fonts/geist-latin-v5.woff2" as="font" type="font/woff2" crossorigin>

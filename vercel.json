@@ -1,5 +1,17 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/soluciones",
+      "destination": "/#que-hacemos",
+      "permanent": true
+    },
+    {
+      "source": "/asesoria",
+      "destination": "/precios#asesoria",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/",
