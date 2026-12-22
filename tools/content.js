@@ -1,4 +1,4 @@
-// Textos y estructura del sitio (v8). Una sola fuente de verdad para contacto, mensajes, proyectos y precios.
+// Textos y estructura del sitio (v9). Una sola fuente de verdad para contacto, mensajes, proyectos y precios.
 // Regla: si un dueño de negocio no lo necesita para decidir si escribe, no va.
 const EMAIL = 'flowautomainfo@gmail.com';
 const PHONE = '573178878200', PHONE_TXT = '+57 317 887 8200';
@@ -46,11 +46,8 @@ const footer = msg => `<footer class="foot">
 `;
 const tail = () => '';
 
-const pageHead = (h1, lead) => `<section class="head"><div class="wrap"><h1>${h1}</h1><p class="lead">${lead}</p></div></section>`;
-const closing = (msg, h2, photo = true) => `<section class="sec close-sec" id="contacto"><div class="wrap"><div class="close${photo ? '' : ' close-t'}">
-  <div><h2>${h2}</h2><p>${photo ? 'Cuéntame qué te quita tiempo y te digo' : 'Me cuentas y te digo'} si se puede automatizar, cómo y cuánto costaría.</p>${waBtn(msg, 'Escríbele a Juan', 'btn-w')}</div>
-  ${photo ? `<figure><img src="${PHOTO}" alt="Juan Campo, fundador de Automa" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>Juan Campo</strong>Fundador de Automa</figcaption></figure>` : ''}
-</div></div></section>`;
+const pageHead = (h1, lead) => `<section class="head paper glow"><div class="wrap"><h1>${h1}</h1><p class="lead">${lead}</p></div></section>`;
+const closing = (msg, h2 = '¿Quieres algo así para tu negocio?') => `<section class="close-sec paper" id="contacto"><div class="wrap"><div class="close"><div><h2>${h2}</h2><p>Cuéntame qué te quita tiempo.</p></div>${waBtn(msg, 'Escríbele a Juan', 'btn-w')}</div></div></section>`;
 const faqLd = (url, qa) => ({ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
 
 /* ============================ ilustraciones ============================ */
@@ -102,14 +99,14 @@ const inicio = {
   ogTitle: 'Automa — Automatización con IA para negocios',
   // Anclas de versiones anteriores que ya se compartieron.
   preHead: `  <script>(function(){var m={'#servicios':'/#que-hacemos','#confianza':'/precios#faq','#inversion':'/precios','#nosotros':'/nosotros','#proceso':'/precios#proceso','#faq':'/precios#faq'};function go(){var t=m[location.hash];if(t)location.replace(t);}go();addEventListener('hashchange',go);})();</script>\n`,
-  main: `<section class="hero" id="top"><div class="wrap hero-grid">
+  main: `<section class="hero paper glow" id="top"><div class="wrap hero-grid">
   <div><h1><span>La IA hace lo repetitivo.</span> <span>Tú sigues al mando.</span></h1>
     <p class="lead">Creamos asistentes de WhatsApp, agendas y plataformas a la medida para negocios en Colombia.</p>
     ${waBtn(MSG.general, 'Escríbenos por WhatsApp', 'btn-l')}
     <p class="note">Te responde Juan, el fundador. La primera conversación no tiene costo.</p></div>
   ${demo}
 </div></section>
-<section class="sec" id="que-hacemos"><div class="wrap">
+<section class="sec white" id="que-hacemos"><div class="wrap">
   <h2>Lo que dejas de hacer a mano</h2>
   <div class="bento">
     <article class="b-main c-green"><div><h3>Responder por WhatsApp</h3><p>Precios, horarios y pedidos, a cualquier hora. Si algo necesita tu criterio, te pasa la conversación.</p></div>
@@ -119,16 +116,17 @@ const inicio = {
   </div>
   <p class="from">Implementación desde $1.200.000 COP. ${more('/precios', 'Ver precios')}</p>
 </div></section>
-<section class="sec sec-t" id="cuenta"><div class="wrap"><div class="calc">
+<section class="mint" id="cuenta"><div class="wrap"><div class="calc">
   <div><h2 id="cL">¿Cuántas horas al día se te van en tareas repetitivas?</h2>
     <div class="range"><input type="range" id="cR" min="0.5" max="6" step="0.5" value="2" aria-labelledby="cL" aria-valuetext="2 horas al día" style="--v:27.3%"><output id="cO" for="cR">2 horas al día</output></div></div>
   <div class="calc-n"><p><strong id="cH">48</strong> horas al mes</p><p id="cD">Son 6 días de trabajo de 8 horas.</p><a class="more" id="cA" data-wa href="${wa(calcMsg(48))}" ${ext}>Ver qué se puede automatizar${ico('i-arrow')}</a></div>
 </div></div></section>
-<section class="sec sec-t" id="casos"><div class="wrap">
-  <div class="sec-head"><h2>Proyectos que ya entregamos</h2>${more('/casos', 'Ver los proyectos')}</div>
+<section class="sec paper" id="casos"><div class="wrap">
+  <h2>Proyectos que ya entregamos</h2>
   <ul class="shelf" tabindex="0" aria-label="Proyectos entregados">${CASES.map(([id, s, t, , , m, c]) => `<li><a href="/casos#${id}">${vis(m, c)}<span>${s}</span><strong>${t}</strong></a></li>`).join('')}</ul>
+  <p class="center">${more('/casos', 'Ver los proyectos')}</p>
 </div></section>
-${closing(MSG.general, 'Hablas con quien lo construye')}`,
+${closing(MSG.general, '¿Qué te está quitando tiempo?').replace('Cuéntame qué te quita tiempo.', 'Cuéntame y te digo si se puede automatizar.')}`,
   graph: [{ '@type': 'WebSite', '@id': 'https://www.flowautoma.com/#website', url: 'https://www.flowautoma.com/', name: 'Automa', inLanguage: 'es-CO', publisher: { '@id': 'https://www.flowautoma.com/#organization' } }]
 };
 
@@ -148,8 +146,8 @@ const casos = {
   desc: 'Un restaurante, dos fondos de inversión y un distribuidor de repuestos diésel. Algunos de los sistemas que hemos entregado.',
   ogTitle: 'Automa — Proyectos entregados',
   main: `${pageHead('Algunos de los proyectos que hemos entregado', 'Los clientes aparecen sin nombre y las imágenes son recreaciones.')}
-<section class="cases"><div class="wrap">${CASES.map(([id, s, t, b, d, m, c]) => `<article id="${id}">${vis(m, c)}<div><p class="kind">${s}</p><h2>${t}</h2><dl><div><dt>Antes</dt><dd>${b}</dd></div><div><dt>Solución</dt><dd>${d}</dd></div></dl></div></article>`).join('')}</div></section>
-${closing(MSG.casos, '¿Quieres algo así para tu negocio?')}`
+<section class="cases paper"><div class="wrap">${CASES.map(([id, s, t, b, d, m, c]) => `<article id="${id}">${vis(m, c)}<div><p class="kind">${s}</p><h2>${t}</h2><dl><div><dt>Antes</dt><dd>${b}</dd></div><div><dt>Solución</dt><dd>${d}</dd></div></dl></div></article>`).join('')}</div></section>
+${closing(MSG.casos)}`
 };
 
 const precios = {
@@ -185,38 +183,41 @@ const precios = {
 ]
 };
 precios.main = `${pageHead('Sabes cuánto cuesta antes de empezar', 'El valor final depende de tu proceso y de las herramientas que haya que conectar. Queda escrito en la propuesta.')}
-<section class="prices" id="inversion"><div class="wrap"><div class="plans">
+<section class="prices paper" id="inversion"><div class="wrap"><div class="plans">
   <article class="p-main"><h2>Implementación</h2><p class="price"><small>desde</small>$1.200.000</p><p>COP, pago único</p>${list(['Análisis, diseño y construcción', 'Pruebas con datos reales de tu negocio', 'Entrega con documentación y capacitación'])}</article>
   <article><h2>Mantenimiento</h2><p class="price"><small>desde</small>$400.000</p><p>COP al mes, sin permanencia</p>${list(['Monitoreo y corrección de fallas', 'Ajustes menores e infraestructura incluida', 'Cancelas con 30 días de aviso'])}</article>
   <article id="asesoria"><h2>Asesoría</h2><p class="price price-t">Se cotiza según tu operación</p><p>Si aún no sabes qué automatizar</p>${list(['Diagnóstico: qué vale la pena automatizar y qué no', 'Acompañamiento, si ya usas IA y quieres aprovecharla mejor', 'Sin compromiso de implementar'])}</article>
 </div>
 <div class="after">${waBtn(MSG.precios, 'Preguntar por mi caso')}<p>La pauta se cotiza aparte y el presupuesto publicitario lo pagas directamente a Meta o Google.</p></div></div></section>
-<section class="sec sec-t" id="proceso"><div class="wrap"><h2>Así empieza</h2><ol class="path">${[['Conversamos', 'Nos cuentas qué te consume el día. No tiene costo.'], ['Recibes la propuesta', 'Qué se automatiza, cómo y cuánto cuesta.'], ['Lo ves funcionando', 'Con datos reales, antes del pago final.'], ['Lo entregamos', 'Con capacitación y soporte.']].map(([t, b]) => `<li><h3>${t}</h3><p>${b}</p></li>`).join('')}</ol></div></section>
-<section class="sec tint" id="faq"><div class="wrap split"><h2>Preguntas frecuentes</h2><div class="faq">${precios.faq.map(([q, a]) => `<details name="faq"><summary><span>${q}</span>${ico('i-plus')}</summary><p>${a}</p></details>`).join('')}</div></div></section>`;
+<section class="sec white" id="proceso"><div class="wrap"><h2>Así empieza</h2><ol class="path">${[['Conversamos', 'Nos cuentas qué te consume el día. No tiene costo.'], ['Recibes la propuesta', 'Qué se automatiza, cómo y cuánto cuesta.'], ['Lo ves funcionando', 'Con datos reales, antes del pago final.'], ['Lo entregamos', 'Con capacitación y soporte.']].map(([t, b]) => `<li><h3>${t}</h3><p>${b}</p></li>`).join('')}</ol></div></section>
+<section class="sec paper" id="faq"><div class="wrap"><h2>Preguntas frecuentes</h2><div class="faq">${precios.faq.map(([q, a]) => `<details name="faq"><summary><span>${q}</span>${ico('i-plus')}</summary><p>${a}</p></details>`).join('')}</div></div></section>
+${closing(MSG.precios, '¿Quieres saber cuánto costaría lo tuyo?')}`;
 
 const nosotros = {
   file: 'nosotros.html', path: '/nosotros', msg: MSG.general,
   title: 'Nosotros: Juan Campo, fundador | Automa',
   desc: 'Ingeniero Industrial de la Javeriana con Máster en Dirección de Marketing y Gestión Comercial de ESIC. Pasó por Omnicom Media Group y Mars Inc. antes de fundar Automa en Bogotá.',
   ogTitle: 'Automa — Quién está detrás',
-  main: `<section class="about" id="perfil"><div class="wrap about-grid">
+  main: `<section class="about paper glow" id="perfil"><div class="wrap about-grid">
   <div><h1>Detrás de cada sistema hay una persona</h1>
-  <p class="lead">Soy Juan Campo, fundador de Automa. Vi a gente muy capaz perder sus mejores horas en tareas que no la necesitaban. Por eso existe Automa.</p>
+  <p class="lead">Soy Juan Campo, ingeniero industrial y fundador de Automa.</p>
+  <p>Ayudo a negocios en Colombia a quitarse de encima el trabajo repetitivo. Primero entiendo cómo operan; después diseño y construyo el sistema que lo resuelve.</p>
+  <p>Antes trabajé en pauta digital y ecommerce. Al volver a Colombia vi a gente muy capaz perdiendo sus mejores horas en tareas que no la necesitaban. Por eso existe Automa.</p>
   <div class="after">${waBtn(MSG.general, 'Escríbeme por WhatsApp', 'btn-l')}${more('https://www.linkedin.com/in/juancampoher/', 'Mi LinkedIn', ' ' + ext)}</div></div>
   <figure><img src="${PHOTO}" alt="Juan Campo, fundador de Automa" width="400" height="500" fetchpriority="high" decoding="async"></figure>
 </div></section>
-<section class="sec sec-t"><div class="wrap"><h2>De dónde vengo</h2><ul class="cv">${[['Mars Inc.', 'Operaciones de ecommerce en Amazon para mercados europeos.'], ['Omnicom Media Group', 'Pauta digital para Frito Lay, Gatorade y Kaiser Permanente.'], ['ESIC, Barcelona', 'Máster en Dirección de Marketing y Gestión Comercial.'], ['Universidad Javeriana', 'Ingeniería Industrial.']].map(([t, b]) => `<li><strong>${t}</strong><p>${b}</p></li>`).join('')}</ul></div></section>
-<section class="sec sec-t"><div class="wrap"><h2>Lo que junto en Automa</h2><div class="trio">
+<section class="sec white"><div class="wrap"><h2>De dónde vengo</h2><ul class="cv">${[['Mars Inc.', 'Operaciones de ecommerce en Amazon para mercados europeos.'], ['Omnicom Media Group', 'Pauta digital para Frito Lay, Gatorade y Kaiser Permanente.'], ['ESIC, Barcelona', 'Máster en Dirección de Marketing y Gestión Comercial.'], ['Universidad Javeriana', 'Ingeniería Industrial.']].map(([t, b]) => `<li><strong>${t}</strong><p>${b}</p></li>`).join('')}</ul></div></section>
+<section class="sec paper"><div class="wrap"><h2>Lo que junto en Automa</h2><div class="trio">
   <article class="c-sand"><h3>Procesos</h3><p>Entiendo cómo opera tu negocio antes de tocar nada.</p></article>
   <article class="c-mint"><h3>Clientes</h3><p>Hago que lleguen personas con interés real en comprarte.</p></article>
   <article class="c-green"><h3>Automatización</h3><p>Lo que se repite deja de depender de ti.</p></article></div></div></section>
-${closing(MSG.general, '¿Qué te está quitando tiempo?', false)}`
+${closing(MSG.general, '¿Hablamos de tu negocio?')}`
 };
 
 const notFound = {
   file: '404.html', path: '/404', msg: MSG.general, noindex: true,
   title: 'Página no encontrada | Automa', desc: 'Esta página no existe. Vuelve al inicio de Automa o escríbenos por WhatsApp.', ogTitle: 'Automa — Página no encontrada',
-  main: `<section class="head"><div class="wrap"><h1>Esta página no existe</h1><p class="lead">Es posible que el enlace haya cambiado.</p>${more('/', 'Volver al inicio')}</div></section>`
+  main: `<section class="head paper glow"><div class="wrap"><h1>Esta página no existe</h1><p class="lead">Es posible que el enlace haya cambiado.</p>${more('/', 'Volver al inicio')}</div></section>`
 };
 
 module.exports = { PAGES: [inicio, casos, precios, nosotros, notFound], ORG, MSG, EMAIL, PIXEL_ID, header, footer, tail, faqLd };

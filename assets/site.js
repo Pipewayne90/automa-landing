@@ -72,6 +72,4 @@
     $('cD').textContent = 'Son ' + String(d).replace('.', ',') + ' días de trabajo de 8 horas.';
     $('cA').href = wa('Hola Juan, hice la cuenta en la página: se me van unas ' + h + ' horas al mes en tareas repetitivas. Quiero ver qué se puede automatizar.');
   };
-  var stuck = function () { top.classList.toggle('stuck', scrollY > 8); };
-  addEventListener('scroll', stuck, { passive: true }); stuck();
 })();
