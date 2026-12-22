@@ -196,3 +196,9 @@
     /* Scan list type: index items separated by hairlines. */
     .legal-toc li + li { border-top: 1px solid rgba(11,18,32,.08); }
     .legal-toc a { padding-block: 9px; }
+
+    /* v6: una sola familia de letra, sin mayúsculas espaciadas ni cursiva. */
+    .legal-hero h1, .legal-content h2 { font-weight: 500; letter-spacing: -0.035em; }
+    .legal-hero .accent { font-style: normal; color: inherit; }
+    .legal-content table th, .info-card .info-label { letter-spacing: 0; text-transform: none; font-size: 14px; font-weight: 500; }
+    .legal-content h3, .legal-content strong { font-weight: 600; }

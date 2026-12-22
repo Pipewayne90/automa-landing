@@ -1,263 +1,61 @@
-// Guards: status codes, overflow, console errors, links/anchors, WhatsApp prefills,
-// sticky bar on the first screen, legacy anchors and old URLs, forced dark.
-// Node built-ins only: drives the installed Chrome through the DevTools protocol.
-// Usage (from the repo root): node tools/verify.js [--shots <dir>]
-//   CHROME=<path to chrome.exe> overrides the browser path.
-const fs = require('fs'), os = require('os'), path = require('path'), zlib = require('zlib');
+// Guardas del sitio: estado, desbordes, errores, enlaces y anclas, mensajes de WhatsApp,
+// demostración, calculadora, reloj del día, menú y anclas antiguas. Solo Node + Chrome instalado.
+// Uso (desde la raíz): node tools/verify.js      CHROME=<ruta> cambia el navegador.
+const path = require('path');
 const { spawn } = require('child_process');
-
-const PORT = 5199;
-const BASE = 'http://localhost:' + PORT;
-const SHOTS = process.argv.includes('--shots') ? process.argv[process.argv.indexOf('--shots') + 1] : null;
-const PAGES = ['/', '/asesoria', '/soluciones', '/casos', '/precios', '/nosotros', '/privacidad', '/terminos', '/no-existe'];
-const WIDTHS = [360, 390, 768, 1024, 1440];
-const MSG = {
-  general: 'Hola Juan, vi la página de Automa y quiero automatizar un proceso de mi negocio.',
-  asesoria: 'Hola Juan, quiero información sobre la asesoría de Automa.',
-  soluciones: 'Hola Juan, vi las soluciones de Automa y quiero automatizar un proceso de mi negocio.',
-  casos: 'Hola Juan, vi los casos de Automa y quiero algo así para mi negocio.',
-  precios: 'Hola Juan, quiero saber cuánto costaría automatizar un proceso de mi negocio.',
-  diagnostico: 'Hola Juan, quiero un diagnóstico para mi negocio.',
-  acompanamiento: 'Hola Juan, quiero información sobre el acompañamiento con IA.'
-};
-const EXPECT_WA = { '/': 'general', '/asesoria': 'asesoria', '/soluciones': 'soluciones', '/casos': 'casos', '/precios': 'precios', '/nosotros': 'general', '/privacidad': 'general', '/terminos': 'general', '/no-existe': 'general' };
-// Pages with an inline WhatsApp CTA on the first screen: the mobile sticky bar must start hidden.
-const BAR_HIDDEN_ON_LOAD = ['/', '/asesoria', '/casos'];
-
-let fails = 0;
-const fail = m => { fails++; console.log('FAIL', m); };
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-
 const { launch, newPage } = require('./cdp.js');
+const { MSG } = require('./content.js');
+const PORT = 5198, BASE = 'http://localhost:' + PORT;
+const PAGES = { '/': 'general', '/asesoria': 'asesoria', '/soluciones': 'soluciones', '/casos': 'casos', '/precios': 'precios', '/nosotros': 'general', '/privacidad': 'general', '/terminos': 'general', '/no-existe': 'general' };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let fails = 0;
+const check = (ok, m) => { if (!ok) { fails++; console.log('FALLA', m); } };
+const text = href => new URL(href).searchParams.get('text');
 
-/* ---------------- PNG mean brightness (zlib only) ---------------- */
-function meanBrightness(buf) {
-  let pos = 8, w, h, bpp; const idat = [];
-  while (pos < buf.length) {
-    const len = buf.readUInt32BE(pos), type = buf.toString('ascii', pos + 4, pos + 8), data = buf.subarray(pos + 8, pos + 8 + len);
-    if (type === 'IHDR') {
-      w = data.readUInt32BE(0); h = data.readUInt32BE(4);
-      if (data[8] !== 8 || data[12] !== 0) throw new Error('unsupported PNG');
-      bpp = { 2: 3, 6: 4 }[data[9]]; if (!bpp) throw new Error('unsupported PNG color type');
-    } else if (type === 'IDAT') idat.push(data);
-    pos += 12 + len;
-  }
-  const raw = zlib.inflateSync(Buffer.concat(idat)), stride = w * bpp, px = Buffer.alloc(stride * h);
-  for (let y = 0; y < h; y++) {
-    const f = raw[y * (stride + 1)], src = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1)), o = y * stride;
-    for (let x = 0; x < stride; x++) {
-      const a = x >= bpp ? px[o + x - bpp] : 0, up = y ? px[o - stride + x] : 0, c = y && x >= bpp ? px[o - stride + x - bpp] : 0;
-      let v = src[x];
-      if (f === 1) v += a; else if (f === 2) v += up; else if (f === 3) v += (a + up) >> 1;
-      else if (f === 4) { const p = a + up - c, pa = Math.abs(p - a), pb = Math.abs(p - up), pc = Math.abs(p - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? up : c; }
-      px[o + x] = v & 255;
-    }
-  }
-  let s = 0, n = 0;
-  for (let y = 100; y < h; y += 37) for (let x = 0; x < w; x += 29) { const i = y * stride + x * bpp; s += (px[i] + px[i + 1] + px[i + 2]) / 3; n++; }
-  return Math.round(s / n);
-}
-
-/* ---------------- guards ---------------- */
 (async () => {
   const server = spawn(process.execPath, [path.join(__dirname, 'serve.js'), path.join(__dirname, '..'), String(PORT)], { stdio: 'ignore' });
-  await sleep(400);
-  const b = await launch();
-  const links = new Set();
+  await sleep(500);
+  const b = await launch(), links = new Set();
   try {
-    // 1. status, overflow and console errors at every width; prefills at 1440; sticky bar at 390
-    for (const w of WIDTHS) {
-      const mobile = w < 768;
-      for (const p of PAGES) {
-        let page;
-        try {
-        page = await newPage(b, { width: w, height: mobile ? 800 : 900, mobile });
-        console.log('checking', p, w);
-        const status = await page.goto(BASE + p);
-        if (p !== '/no-existe' && status !== 200) fail(`${p} status ${status}`);
-        if (p === '/no-existe' && status !== 404) fail(`404 page status ${status}`);
-        if (w === 390 && BAR_HIDDEN_ON_LOAD.includes(p)) {
-          await sleep(500);
-          const bar = await page.eval(() => document.querySelector('.m-bar').classList.contains('show'));
-          if (bar) fail(`sticky bar visible on first screen ${p} @390`);
-        }
-        const H = await page.eval(() => document.documentElement.scrollHeight);
-        for (let y = 0; y < H; y += 500) { await page.eval(v => scrollTo(0, v), y); await sleep(30); }
-        const ov = await page.eval(() => {
-          const W = document.documentElement.clientWidth, bad = [];
-          if (document.documentElement.scrollWidth > W) bad.push('doc ' + document.documentElement.scrollWidth);
-          document.querySelectorAll('main *, header *, footer *').forEach(el => {
-            const r = el.getBoundingClientRect();
-            const cls = typeof el.className === 'string' ? el.className : '';
-            if (r.width && (r.right > W + 1 || r.left < -1) && getComputedStyle(el).position !== 'fixed' && !el.closest('.table-wrap, .mobile-panel, .skip-link, .band-glow, .hero-glow, .aurora, .rec-sheen, .portrait, .avatar') && !/glow/.test(cls)) bad.push((cls || el.tagName) + ' ' + Math.round(r.right));
-          });
-          return bad.slice(0, 5);
-        });
-        if (ov.length) fail(`overflow ${p} @${w}: ${ov.join('; ')}`);
-        if (page.errors.length) fail(`console ${p} @${w}: ${page.errors.join(' | ')}`);
-        if (w === 1440) {
-          const data = await page.eval(() => [...document.querySelectorAll('a[href]')].map(a => ({ href: a.getAttribute('href'), abs: a.href, target: a.target, rel: a.rel, id: a.id, waMsg: a.getAttribute('data-wa-msg') })));
-          const want = MSG[EXPECT_WA[p]];
-          for (const a of data) {
-            if (a.abs.startsWith('https://wa.me/')) {
-              const u = new URL(a.abs), t = u.searchParams.get('text');
-              const exp = a.id === 'ctaPricing' ? MSG.precios : a.waMsg ? MSG[a.waMsg] : want;
-              if (u.pathname !== '/573178878200' || t !== exp) fail(`wa ${p} #${a.id}: ${t}`);
-            } else if (/^https?:/.test(a.href) && !a.abs.startsWith(BASE)) {
-              if (a.target !== '_blank' || !/noopener/.test(a.rel)) fail(`external without new tab/noopener ${p}: ${a.href}`);
-              links.add(a.href);
-            } else if (a.href.startsWith('/') || a.href.startsWith('#')) {
-              links.add(new URL(a.href, BASE + p).href.replace(BASE, ''));
-            }
-          }
-          // sector chips append the sector to the contact prefill
-          if (await page.eval(() => !!document.querySelector('.js-chip'))) {
-            await page.eval(() => document.querySelector('.js-chip').click());
-            const t = new URL(await page.eval(() => document.querySelector('#ctaContact').href)).searchParams.get('text');
-            if (t !== want + '\n\nSector: Restaurante') fail(`chip prefill ${p}: ${t}`);
-          }
-        }
-        } catch (e) { fail(p + ' @' + w + ': ' + e.message); }
-        if (page) await page.close().catch(() => {});
+    for (const w of [360, 390, 768, 1024, 1440]) for (const p of Object.keys(PAGES)) {
+      const pg = await newPage(b, { width: w, height: 844, mobile: w < 768 });
+      const st = await pg.goto(BASE + p);
+      check(st === (p === '/no-existe' ? 404 : 200), `${p} estado ${st}`);
+      const d = await pg.eval(() => ({ sw: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length,
+        wide: [...document.querySelectorAll('main *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && !e.closest('.tabs,.table-wrap,.photo'); }).slice(0, 3).map(e => e.className || e.tagName),
+        a: [...document.querySelectorAll('a[href]')].map(a => ({ h: a.href, t: a.target, r: a.rel, top: !!a.closest('.top') })) }));
+      check(d.sw <= w && !d.wide.length, `${p} @${w} desborda ${d.sw} ${d.wide}`);
+      check(d.h1 === 1, `${p} tiene ${d.h1} h1`);
+      check(!pg.errors.length, `${p} @${w} consola: ${pg.errors.join(' | ')}`);
+      if (w === 1440) for (const a of d.a) {
+        if (a.h.startsWith(BASE)) links.add(a.h.slice(BASE.length) || '/');
+        else if (/^http/.test(a.h)) check(a.t === '_blank' && /noopener/.test(a.r), `${p} externo sin noopener ${a.h}`);
+        if (a.h.includes('wa.me')) { check(a.h.includes('/573178878200?text=Hola%20Juan'), `${p} WhatsApp ${a.h}`); if (a.top) check(text(a.h) === MSG[PAGES[p]], `${p} mensaje ${text(a.h)}`); }
       }
-      console.log('widths done', w);
+      await pg.close();
     }
-
-    // 2. internal links and anchors resolve
-    const page = await newPage(b, { width: 1280, height: 900 });
-    let n = 0;
-    for (const l of [...links].sort()) {
-      if (/^https?:|^mailto:|^tel:/.test(l) || l === '/no-existe#main') continue;
-      const [pathPart, hash] = l.split('#');
-      const st = await page.goto(BASE + pathPart); n++;
-      if (st !== 200) { fail(`link ${l} -> ${st}`); continue; }
-      if (hash && !(await page.eval(h => !!document.getElementById(h), hash))) fail(`anchor missing ${l}`);
+    const pg = await newPage(b, { width: 1280, height: 900 });
+    for (const l of links) { if (l.startsWith('/no-existe')) continue; const [u, h] = l.split('#'); check(await pg.goto(BASE + (u || '/')) === 200, 'enlace ' + l); if (h) check(await pg.eval(i => !!document.getElementById(i), h), 'ancla ' + l); }
+    for (const [h, want] of Object.entries({ '#servicios': '/soluciones', '#proceso': '/soluciones#proceso', '#confianza': '/soluciones#confianza', '#nosotros': '/nosotros', '#inversion': '/precios', '#faq': '/precios#faq', '#casos': '/#casos', '#contacto': '/#contacto' })) {
+      const q = await newPage(b, { width: 1280, height: 900 }); await q.goto(BASE + '/' + h); await sleep(300);
+      const got = (await q.eval(() => location.href)).replace(BASE, ''); check(got === want, `ancla antigua ${h} -> ${got}`); await q.close();
     }
-    console.log('internal links checked:', n);
-    console.log('external links:', [...links].filter(l => /^https?:/.test(l)).join(', '));
+    for (const n of [1, 2, 3, 4]) { await pg.goto(BASE + '/casos'); check(await pg.eval(i => !!document.getElementById('case' + i), n), 'case' + n); }
 
-    // 3. legacy one-page anchors and old .html URLs
-    const legacy = { '#top': '/#top', '#problema': '/#problema', '#servicios': '/soluciones', '#proceso': '/soluciones#proceso', '#confianza': '/soluciones#confianza', '#nosotros': '/nosotros', '#casos': '/#casos', '#inversion': '/precios', '#faq': '/precios#faq', '#contacto': '/#contacto' };
-    for (const [h, want] of Object.entries(legacy)) {
-      const lp = await newPage(b, { width: 1280, height: 900 });
-      await lp.goto(BASE + '/' + h);
-      await sleep(400);
-      const got = (await lp.eval(() => location.href)).replace(BASE, '');
-      const id = want.split('#')[1];
-      if (got !== want) fail(`legacy ${h} -> ${got} (want ${want})`);
-      else if (id && !(await lp.eval(i => !!document.getElementById(i), id))) fail(`legacy ${h} target missing`);
-      await lp.close();
-    }
-    for (const [old, want] of [['/index.html', '/'], ['/privacidad.html', '/privacidad'], ['/terminos.html', '/terminos']]) {
-      await page.goto(BASE + old);
-      const got = (await page.eval(() => location.href)).replace(BASE, '');
-      if (got !== want) fail(`old url ${old} -> ${got}`);
-    }
-    console.log('legacy anchors and old URLs checked');
-    await page.close();
-
-    // 4. Behavior: Casos selector, Asesoría segmented control, Soluciones journey
-    const casosState = () => ({
-      sel: document.querySelector('.ci-row[aria-selected="true"]')?.id,
-      roles: document.getElementById('caseIndex').getAttribute('role') + '/' + document.getElementById('tabCase1').getAttribute('role'),
-      vis: [...document.querySelectorAll('.case-row')].filter(e => { const c = getComputedStyle(e); return c.display !== 'none' && c.visibility !== 'hidden'; }).map(e => e.id).join(','),
-      hash: location.hash, focus: document.activeElement?.id,
-      below: Math.round(document.querySelector('.next-step').getBoundingClientRect().top + scrollY)
-    });
-    for (const w of [1440, 390]) {
-      const cp = await newPage(b, { width: w, height: w < 768 ? 844 : 900, mobile: w < 768 });
-      await cp.goto(BASE + '/casos#case3'); await sleep(500);
-      const expect = async (label, sel, hash, extra) => {
-        const st = await cp.eval(casosState);
-        if (st.sel !== sel || st.vis !== sel.replace('tabCase', 'case') || st.hash !== hash || st.roles !== 'tablist/tab' || (extra && !extra(st))) fail(`casos @${w} ${label}: ${JSON.stringify(st)}`);
-        return st;
-      };
-      const s0 = await expect('hash #case3', 'tabCase3', '#case3');
-      await cp.eval(() => document.getElementById('tabCase2').click()); await sleep(400);
-      const s1 = await expect('click case 2', 'tabCase2', '#case2');
-      await cp.eval(() => { document.getElementById('tabCase2').focus(); document.getElementById('caseIndex').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); }); await sleep(400);
-      await expect('ArrowRight', 'tabCase3', '#case3', st => st.focus === 'tabCase3');
-      await cp.eval(() => history.back()); await sleep(500);
-      await expect('back', 'tabCase2', '#case2');
-      await cp.eval(() => history.back()); await sleep(500);
-      await expect('back again', 'tabCase3', '#case3');
-      await cp.eval(() => history.forward()); await sleep(500);
-      await expect('forward', 'tabCase2', '#case2');
-      if (w >= 1024 && s0.below !== s1.below) fail(`casos @${w}: content below moved (${s0.below} -> ${s1.below})`);
-      // Anterior / Siguiente
-      await cp.eval(() => document.getElementById('caseNext').click()); await sleep(400);
-      await expect('Siguiente', 'tabCase3', '#case3');
-      await cp.eval(() => { document.getElementById('caseNext').click(); }); await sleep(400);
-      await expect('Siguiente to the end', 'tabCase4', '#case4', () => true);
-      const ends = await cp.eval(() => [document.getElementById('caseNext').disabled, document.getElementById('casePrev').disabled]);
-      if (!ends[0] || ends[1]) fail(`casos @${w}: Siguiente should be disabled at the last case, Anterior enabled (${ends})`);
-      await cp.eval(() => { document.getElementById('casePrev').click(); }); await sleep(400);
-      await expect('Anterior', 'tabCase3', '#case3');
-      await cp.close();
-    }
-    console.log('casos selector checked (hash, click, keyboard, back/forward)');
-
-    const ap = await newPage(b, { width: 390, height: 844, mobile: true });
-    await ap.goto(BASE + '/asesoria'); await sleep(400);
-    const cmpState = () => ({
-      sw: getComputedStyle(document.querySelector('.compare-switch')).display,
-      vis: [...document.querySelectorAll('.cmp-col')].filter(e => getComputedStyle(e).display !== 'none').map(e => e.id).join(','),
-      sel: document.querySelector('.cmp-tab[aria-selected="true"]')?.id
-    });
-    let cs = await ap.eval(cmpState);
-    if (cs.sw === 'none' || cs.vis !== 'diagnostico' || cs.sel !== 'cmpTab1') fail(`asesoria 390 initial: ${JSON.stringify(cs)}`);
-    await ap.eval(() => document.getElementById('cmpTab2').click()); await sleep(300);
-    cs = await ap.eval(cmpState);
-    if (cs.vis !== 'acompanamiento' || cs.sel !== 'cmpTab2') fail(`asesoria 390 switch: ${JSON.stringify(cs)}`);
-    await ap.goto(BASE + '/asesoria#diagnostico'); await sleep(600);
-    cs = await ap.eval(cmpState);
-    if (cs.vis !== 'diagnostico' || cs.sel !== 'cmpTab1') fail(`asesoria 390 hash: ${JSON.stringify(cs)}`);
-    await ap.close();
-    const ad = await newPage(b, { width: 1440, height: 900 });
-    await ad.goto(BASE + '/asesoria'); await sleep(400);
-    cs = await ad.eval(cmpState);
-    if (cs.sw !== 'none' || cs.vis !== 'diagnostico,acompanamiento') fail(`asesoria 1440 both columns: ${JSON.stringify(cs)}`);
-    await ad.close();
-    console.log('asesoria segmented control checked');
-
-    for (const reduced of [false, true]) {
-      const jp = await newPage(b, { width: 1440, height: 900, reduced });
-      await jp.goto(BASE + '/soluciones'); await sleep(400);
-      await jp.eval(() => { const e = document.getElementById('etapa-5'); scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight / 2 + 60); });
-      await sleep(900);
-      const js = await jp.eval(() => {
-        const j = document.getElementById('recorrido');
-        return { live: j.classList.contains('is-live'), jp: getComputedStyle(j).getPropertyValue('--jp').trim(), active: document.querySelector('.stage.is-active')?.id,
-          panel: document.querySelector('.jp-item.is-on')?.className, line: getComputedStyle(j.querySelector('.journey-track i')).transform };
-      });
-      // Line fully drawn: no transform, or scaleY within 1% of 1 (the tail of its 0.5 s transition).
-      const sy = js.line === 'none' ? 1 : parseFloat(((js.line.match(/^matrix\(([^)]*)\)/) || [])[1] || '0,0,0,0').split(',')[3]);
-      const full = sy >= 0.99;
-      if (js.active !== 'etapa-5' || !/jp-fund/.test(js.panel || '') || !full) fail(`journey reduced=${reduced}: ${JSON.stringify(js)}`);
-      if (!reduced && (!js.live || js.jp !== '1.000')) fail(`journey not live: ${JSON.stringify(js)}`);
-      if (reduced && js.live) fail(`journey animates under reduced motion: ${JSON.stringify(js)}`);
-      await jp.close();
-    }
-    console.log('journey checked (normal and reduced motion)');
-  } finally { await b.close(); }
-
-  // 4. forced dark: Chromium auto-dark must leave the pages light
-  const bd = await launch(['--force-dark-mode', '--enable-features=WebContentsForceDark']);
-  try {
-    if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
-    for (const p of PAGES) {
-      const pd = await newPage(bd, { width: 390, height: 844, mobile: true, dark: true });
-      await pd.goto(BASE + p);
-      await sleep(300);
-      const buf = await pd.screenshot();
-      if (SHOTS) fs.writeFileSync(path.join(SHOTS, `forcedark-${p === '/' ? 'inicio' : p.slice(1)}-390.png`), buf);
-      const bright = meanBrightness(buf);
-      if (bright < 150) fail(`forced dark ${p}: mean brightness ${bright}`);
-      console.log('forced dark', p, 'brightness', bright);
-      await pd.close();
-    }
-  } finally { await bd.close(); server.kill(); }
-
-  console.log(fails ? `\n${fails} FAILURES` : '\nALL GUARDS PASSED');
-  process.exit(fails ? 1 : 0);
+    await pg.goto(BASE + '/');
+    await pg.eval(() => { document.querySelectorAll('.tabs button')[1].click(); document.getElementById('demoBtn').click(); });
+    const demo = await pg.eval(() => ({ say: document.getElementById('sayBtn').href, all: document.querySelectorAll('.demo .msg.on').length, m: document.querySelector('.demo .msg').textContent }));
+    check(/moto/.test(demo.m) && demo.all === 4 && text(demo.say) === 'Hola Juan, tengo un concesionario y quiero dejar de perseguir clientes.', 'demostración ' + JSON.stringify(demo));
+    await pg.eval(() => { document.querySelectorAll('.sl input').forEach(i => { i.value = 120; i.dispatchEvent(new Event('input')); }); }); await sleep(900);
+    const calc = await pg.eval(() => [document.getElementById('cH').textContent, document.querySelectorAll('#cal .on').length, document.getElementById('calcBtn').href]);
+    check(calc[0] === '192' && calc[1] === 24 && /unas 192 horas/.test(text(calc[2])), 'calculadora ' + calc);
+    const at = f => pg.eval(k => { const d = document.getElementById('dia'); scrollTo({ top: d.offsetTop + (d.offsetHeight - innerHeight) * k, behavior: 'instant' }); return new Promise(r => setTimeout(() => r([d.classList.contains('night'), document.getElementById('clock').textContent]), 200)); }, f);
+    const m = await at(0), n = await at(1); check(!m[0] && m[1] === '8:00' && n[0] && n[1] === '11:10', 'reloj ' + m + n);
+    const red = await newPage(b, { width: 1280, height: 900, reduced: true }); await red.goto(BASE + '/');
+    check(await red.eval(() => !document.querySelector('.day.live,.wait-in') && document.querySelectorAll('.demo .msg.on').length === 4), 'movimiento reducido');
+    const mob = await newPage(b, { width: 390, height: 844, mobile: true }); await mob.goto(BASE + '/');
+    const menu = await mob.eval(() => { const b = document.getElementById('burger'), m = document.getElementById('menu'); b.click(); const o = !m.hidden; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return o && m.hidden && !document.getElementById('bar').classList.contains('show'); });
+    check(menu, 'menú de celular o barra en la primera pantalla');
+  } finally { await b.close(); server.kill(); }
+  console.log(fails ? `\n${fails} FALLAS` : '\nTODO EN ORDEN'); process.exit(fails ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

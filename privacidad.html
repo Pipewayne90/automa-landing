@@ -44,9 +44,7 @@
   <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preload" href="/fonts/geist-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/instrument-serif-latin-v5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
-  <noscript><style>[data-motion-state="ready"] :is(.doc-row,.doc-foot,.mini-row,.bubble,.ok-pill,.bar,.act-row,tbody tr,.import-row,.mail-row,.extract-head,.iso-badge,.pull p){opacity:1!important}</style></noscript>
 
   <style>
     /* Legal body styles, unchanged from the one-page version. Nav, footer,
@@ -247,10 +245,16 @@
     /* Scan list type: index items separated by hairlines. */
     .legal-toc li + li { border-top: 1px solid rgba(11,18,32,.08); }
     .legal-toc a { padding-block: 9px; }
+
+    /* v6: una sola familia de letra, sin mayúsculas espaciadas ni cursiva. */
+    .legal-hero h1, .legal-content h2 { font-weight: 500; letter-spacing: -0.035em; }
+    .legal-hero .accent { font-style: normal; color: inherit; }
+    .legal-content table th, .info-card .info-label { letter-spacing: 0; text-transform: none; font-size: 14px; font-weight: 500; }
+    .legal-content h3, .legal-content strong { font-weight: 600; }
   </style>
 </head>
 
-<body data-wa="general">
+<body>
   <!-- Icon sprite. Lucide icons (ISC License, lucide.dev) plus the WhatsApp mark. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <!-- Logo de Automa (brand/svg/automa-horizontal-color.svg) -->
@@ -282,51 +286,18 @@
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
     <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></symbol>
   </svg>
-  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <a class="skip" href="#main">Saltar al contenido</a>
+<header class="top" id="top-bar">
+  <nav class="wrap" aria-label="Navegación principal">
+    <a class="logo" href="/" aria-label="Automa, inicio"><svg viewBox="0 0 168.57 37.44" width="122" height="27" aria-hidden="true" focusable="false"><use href="#logo-automa-pequeno"/></svg></a>
+    <div class="links"><a href="/soluciones">Soluciones</a><a href="/casos">Casos</a><a href="/asesoria">Asesoría</a><a href="/precios">Precios</a><a href="/nosotros">Nosotros</a></div>
+    <a class="btn btn-s" data-wa href="https://wa.me/573178878200?text=Hola%20Juan%2C%20vi%20la%20p%C3%A1gina%20de%20Automa%20y%20quiero%20automatizar%20un%20proceso%20de%20mi%20negocio." target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span>Escríbenos</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </nav>
+  <div class="menu" id="menu" hidden><a href="/soluciones">Soluciones</a><a href="/casos">Casos</a><a href="/asesoria">Asesoría</a><a href="/precios">Precios</a><a href="/nosotros">Nosotros</a></div>
+</header>
 
-  <!-- ============================================================
-       NAVBAR (shared: identical on every page except the active link)
-  ============================================================ -->
-  <header>
-    <nav class="nav" id="nav" aria-label="Navegación principal">
-      <div class="nav-inner">
-        <a href="/" class="wordmark" aria-label="Automa, inicio"><svg class="logo" viewBox="0 0 168.57 37.44" width="117.1" height="26" aria-hidden="true" focusable="false"><use href="#logo-automa-pequeno"/></svg></a>
-
-        <div class="nav-links" id="navLinks">
-          <a href="/asesoria">Asesoría</a>
-          <a href="/soluciones">Soluciones</a>
-          <a href="/casos">Casos</a>
-          <a href="/precios">Precios</a>
-          <a href="/nosotros">Nosotros</a>
-        </div>
-
-        <div class="nav-right">
-          <button class="burger" id="burger" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobilePanel">
-            <svg viewBox="0 0 20 14" aria-hidden="true" focusable="false"><path d="M0 1h20"/><path d="M0 7h20"/><path d="M0 13h20"/></svg>
-          </button>
-          <a class="btn btn-primary nav-cta js-wa" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp">
-            <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
-            <span>Escríbenos</span>
-          </a>
-        </div>
-      </div>
-    </nav>
-
-    <div class="mobile-panel" id="mobilePanel">
-      <a class="m-link" href="/asesoria">Asesoría</a>
-      <a class="m-link" href="/soluciones">Soluciones</a>
-      <a class="m-link" href="/casos">Casos</a>
-      <a class="m-link" href="/precios">Precios</a>
-      <a class="m-link" href="/nosotros">Nosotros</a>
-      <a class="btn btn-primary m-cta js-wa" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">
-        <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
-        Escríbenos por WhatsApp
-      </a>
-    </div>
-  </header>
-
-  <main id="main" class="ruled">
-  <div class="aurora is-paused" aria-hidden="true" data-motion="aurora" data-motion-kind="loop"><i></i><i></i><i></i></div>
+  <main id="main" class="legal">
   <div class="legal-wrapper container">
 
     <!-- HERO -->
@@ -410,7 +381,7 @@
       <h2 id="s4">4. Datos Personales que&nbsp;Tratamos</h2>
 
       <h3>4.1 Datos de clientes&nbsp;empresariales</h3>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla 1">
         <table>
           <thead>
             <tr>
@@ -429,7 +400,7 @@
 
       <h3>4.2 Datos de usuarios finales (tratados como&nbsp;Encargado)</h3>
       <p>Estos datos son recopilados a través de los sistemas que construimos para nuestros clientes. El cliente es el responsable del Tratamiento; Automa actúa como&nbsp;Encargado.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla 2">
         <table>
           <thead>
             <tr>
@@ -470,7 +441,7 @@
       <p>Automa no utilizará los datos de usuarios finales para fines propios, distintos a los instruidos por el cliente&nbsp;responsable.</p>
 
       <h2 id="s6">6. Base Legal del&nbsp;Tratamiento</h2>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla 3">
         <table>
           <thead>
             <tr>
@@ -511,7 +482,7 @@
 
       <h2 id="s7">7. Transferencia de Datos a Terceros y&nbsp;Subprocesadores</h2>
       <p>Para prestar nuestros servicios, Automa utiliza herramientas de terceros que actúan como subencargados o procesadores de datos. Al contratar con Automa o interactuar con sus sistemas, usted reconoce que sus datos podrán ser transferidos&nbsp;a:</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla 4">
         <table>
           <thead>
             <tr>
@@ -554,7 +525,7 @@
 
       <h2 id="s8">8. Derechos de los&nbsp;Titulares</h2>
       <p>Conforme a la Ley 1581 de 2012 y al GDPR (para titulares europeos), usted tiene los siguientes&nbsp;derechos:</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla 5">
         <table>
           <thead>
             <tr>
@@ -600,7 +571,7 @@
       </ul>
 
       <h2 id="s10">10. Conservación y Eliminación de&nbsp;Datos</h2>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla 6">
         <table>
           <thead>
             <tr>
@@ -663,64 +634,17 @@
   </div>
   </main>
 
-  <!-- ============================================================
-       FOOTER (shared: byte-identical on every page)
-  ============================================================ -->
-  <footer id="footer" class="footer">
-    <div class="container">
-      <div class="footer-grid grid12">
-        <div class="footer-brand">
-          <p class="wordmark"><svg class="logo" viewBox="0 0 169.23 37.44" width="135.6" height="30" role="img" aria-label="Automa"><use href="#logo-automa"/></svg></p>
-          <p class="small">Automatización con inteligencia artificial para negocios reales. Bogotá, Colombia.</p>
-        </div>
-        <nav class="footer-nav" aria-label="Navegación del pie de página">
-          <p class="footer-h">Navegación</p>
-          <div class="footer-links two">
-            <a href="/">Inicio</a>
-            <a href="/asesoria">Asesoría</a>
-            <a href="/soluciones">Soluciones</a>
-            <a href="/casos">Casos</a>
-            <a href="/precios">Precios</a>
-            <a href="/nosotros">Nosotros</a>
-            <a href="/precios#faq">Preguntas frecuentes</a>
-          </div>
-        </nav>
-        <div class="footer-contact">
-          <p class="footer-h">Contacto</p>
-          <div class="footer-links">
-            <a href="mailto:flowautomainfo@gmail.com">flowautomainfo@gmail.com</a>
-            <a class="js-wa" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp al +57 317 887 8200">+57 317 887 8200</a>
-          </div>
-          <p class="footer-h">Síguenos</p>
-          <div class="footer-links">
-            <a href="https://www.linkedin.com/company/flowautoma/" target="_blank" rel="noopener noreferrer">LinkedIn de Automa</a>
-            <a href="https://www.linkedin.com/in/juancampoher/" target="_blank" rel="noopener noreferrer">LinkedIn de Juan Campo</a>
-            <a href="https://www.instagram.com/automaflow.col/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 Automa — C&amp;L RDM SAS · NIT 901713525</p>
-        <div class="footer-legal">
-          <a href="/privacidad">Política de Privacidad</a>
-          <a href="/terminos">Términos y Condiciones</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ============================================================
-       WHATSAPP — floating circle (≥768px) / sticky bar (<768px)
-  ============================================================ -->
-  <a class="wa-float js-wa" id="waFloat" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp">
-    <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
-  </a>
-  <div class="m-bar" id="mBar">
-    <a class="btn btn-primary js-wa" href="https://wa.me/573178878200" target="_blank" rel="noopener noreferrer">
-      <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
-      Escríbenos por WhatsApp
-    </a>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><svg viewBox="0 0 169.23 37.44" width="136" height="30" role="img" aria-label="Automa"><use href="#logo-automa"/></svg>
+      <p>Automatización con inteligencia artificial para negocios reales. Bogotá, Colombia.</p></div>
+    <nav aria-label="Navegación del pie de página"><a href="/">Inicio</a><a href="/soluciones">Soluciones</a><a href="/casos">Casos</a><a href="/asesoria">Asesoría</a><a href="/precios">Precios</a><a href="/nosotros">Nosotros</a><a href="/precios#faq">Preguntas frecuentes</a></nav>
+    <div class="foot-contact"><a data-wa href="https://wa.me/573178878200?text=Hola%20Juan%2C%20vi%20la%20p%C3%A1gina%20de%20Automa%20y%20quiero%20automatizar%20un%20proceso%20de%20mi%20negocio." target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp al +57 317 887 8200">+57 317 887 8200</a><a href="mailto:flowautomainfo@gmail.com">flowautomainfo@gmail.com</a>
+      <a href="https://www.instagram.com/automaflow.col/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/company/flowautoma/" target="_blank" rel="noopener noreferrer">LinkedIn de Automa</a><a href="https://www.linkedin.com/in/juancampoher/" target="_blank" rel="noopener noreferrer">LinkedIn de Juan Campo</a></div>
   </div>
+  <div class="wrap foot-legal"><p>© 2026 Automa — C&amp;L RDM SAS · NIT 901713525</p><p><a href="/privacidad">Política de Privacidad</a><a href="/terminos">Términos y Condiciones</a></p></div>
+</footer>
+<div class="bar" id="bar" role="region" aria-label="Contacto rápido"><a class="btn " data-wa href="https://wa.me/573178878200?text=Hola%20Juan%2C%20vi%20la%20p%C3%A1gina%20de%20Automa%20y%20quiero%20automatizar%20un%20proceso%20de%20mi%20negocio." target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span>Escríbenos por WhatsApp</span></a></div>
 
   <script type="application/ld+json">
   {
@@ -742,7 +666,7 @@
         "taxID": "901713525",
         "url": "https://www.flowautoma.com/",
         "logo": "https://www.flowautoma.com/icon-512.png",
-        "description": "Te ayudamos a decidir qué automatizar y construimos sistemas con inteligencia artificial que atienden clientes, toman pedidos y arman reportes. Proyectos entregados y operando.",
+        "description": "Te ayudamos a decidir qué automatizar y construimos sistemas con inteligencia artificial que atienden clientes, toman pedidos y arman reportes.",
         "telephone": "+57 317 887 8200",
         "email": "flowautomainfo@gmail.com",
         "foundingDate": "2026",
