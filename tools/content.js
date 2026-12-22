@@ -9,6 +9,7 @@ const PHOTO = '/foto-juan-v1.jpg';
 
 const MSG = {
   general: 'Hola Juan, vi la página de Automa y quiero automatizar un proceso de mi negocio.',
+  servicios: 'Hola Juan, vi los servicios de Automa y quiero saber cuál le sirve a mi negocio.',
   casos: 'Hola Juan, vi los proyectos de Automa y quiero algo así para mi negocio.',
   precios: 'Hola Juan, quiero saber cuánto costaría automatizar un proceso de mi negocio.',
   asesoria: 'Hola Juan, quiero información sobre la asesoría de Automa.'
@@ -21,7 +22,7 @@ const more = (href, t, attrs = '') => `<a class="more" href="${href}"${attrs}>${
 const list = a => `<ul class="ticks">${a.map(t => `<li>${ico('i-check')}<span>${t}</span></li>`).join('')}</ul>`;
 
 /* ============================ piezas compartidas ============================ */
-const NAV = [['/casos', 'Proyectos'], ['/precios', 'Precios'], ['/nosotros', 'Nosotros']];
+const NAV = [['/servicios', 'Servicios'], ['/casos', 'Proyectos'], ['/precios', 'Precios'], ['/nosotros', 'Nosotros']];
 const navLinks = active => NAV.map(([h, t]) => `<a href="${h}"${h === active ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 
 const header = (active, msg) => `  <a class="skip" href="#main">Saltar al contenido</a>
@@ -98,7 +99,7 @@ const inicio = {
   desc: 'Asistentes de WhatsApp, agendas y plataformas a la medida para negocios en Colombia. La inteligencia artificial hace lo repetitivo y tú sigues al mando.',
   ogTitle: 'Automa — Automatización con IA para negocios',
   // Anclas de versiones anteriores que ya se compartieron.
-  preHead: `  <script>(function(){var m={'#servicios':'/#que-hacemos','#confianza':'/precios#faq','#inversion':'/precios','#nosotros':'/nosotros','#proceso':'/precios#proceso','#faq':'/precios#faq'};function go(){var t=m[location.hash];if(t)location.replace(t);}go();addEventListener('hashchange',go);})();</script>\n`,
+  preHead: `  <script>(function(){var m={'#servicios':'/servicios','#confianza':'/precios#faq','#inversion':'/precios','#nosotros':'/nosotros','#proceso':'/precios#proceso','#faq':'/precios#faq'};function go(){var t=m[location.hash];if(t)location.replace(t);}go();addEventListener('hashchange',go);})();</script>\n`,
   main: `<section class="hero paper glow" id="top"><div class="wrap hero-grid">
   <div><h1><span>La IA hace lo repetitivo.</span> <span>Tú sigues al mando.</span></h1>
     <p class="lead">Creamos asistentes de WhatsApp, agendas y plataformas a la medida para negocios en Colombia.</p>
@@ -114,7 +115,7 @@ const inicio = {
     <article class="c-mint"><div><h3>Agendar y hacer seguimiento</h3><p>Aparta citas, las recuerda y retoma a quien no volvió.</p></div>${vis(card(row('9:00 a. m.', 'Confirmada') + row('10:30 a. m.', 'Confirmada') + row('2:00 p. m.', 'Recordatorio')))}</article>
     <article class="c-sand"><div><h3>Ordenar tu operación</h3><p>Clientes, pedidos y números en una plataforma a tu medida.</p></div>${vis(card(bars([46, 58, 52, 70, 80, 94]) + row('Reporte del día', 'Enviado')))}</article>
   </div>
-  <p class="from">Implementación desde $1.200.000 COP. ${more('/precios', 'Ver precios')}</p>
+  <p class="from">${more('/servicios', 'Ver todos los servicios')}<span>Implementación desde $1.200.000 COP. <a href="/precios">Ver precios</a></span></p>
 </div></section>
 <section class="mint" id="cuenta"><div class="wrap"><div class="calc">
   <div><h2 id="cL">¿Cuántas horas al día se te van en tareas repetitivas?</h2>
@@ -138,6 +139,42 @@ const ORG = {
   address: { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' },
   founder: { '@type': 'Person', name: 'Juan Campo', jobTitle: 'Fundador', url: 'https://www.flowautoma.com/nosotros' },
   sameAs: ['https://www.linkedin.com/company/flowautoma/', 'https://www.instagram.com/automaflow.col/']
+};
+
+/* ============================ servicios ============================ */
+const steps = a => card(a.map(([i, t, s]) => `<p class="k-file">${ico(i)}<span>${t}<small>${s}</small></span></p>`).join(''), 'k-steps');
+// id, título, qué es, ejemplos, ilustración, color, mensaje de WhatsApp
+const SERVICES = [
+  ['asistentes', 'Asistentes de WhatsApp con IA', 'Atienden a tus clientes a cualquier hora, con las reglas de tu negocio.', ['Responden precios, horarios y dudas', 'Toman pedidos y agendan citas', 'Te pasan la conversación si hace falta criterio'],
+    card('<p class="msg in">¿Instalan a domicilio?</p><p class="msg out">Sí. ¿En qué barrio estás y qué día te sirve?</p>', 'k-chat') + card(`<p class="k-ok">${ico('i-check')}Visita agendada</p>`, 'k-float'), 'c-green', 'un asistente de WhatsApp con IA'],
+  ['procesos', 'Automatización de procesos', 'Lo que hoy haces copiando, revisando y reenviando pasa a hacerse solo.', ['Correos y archivos de Excel que se procesan solos', 'Seguimiento a quien preguntó y no compró', 'Reportes que llegan listos a tu correo'],
+    steps([['i-sheet', 'Llega el archivo', 'Por correo'], ['i-sparkles', 'Se revisa y se ordena', 'Con tus reglas'], ['i-check', 'Recibes el reporte', 'Sin tocar nada']]), 'c-sand', 'automatizar un proceso'],
+  ['plataformas', 'Plataformas a la medida', 'Una aplicación propia para dejar de depender de archivos sueltos.', ['Clientes, pedidos o inventario en un solo lugar', 'Cada persona ve solo lo que le corresponde', 'Números al día para decidir'],
+    card(`<p class="k-t">Procesos de hoy</p>${row('Cotizaciones', '12')}${row('En proceso', '7')}${row('Por entregar', '3')}`), 'c-mint', 'una plataforma a la medida'],
+  ['pauta', 'Pauta digital con seguimiento', 'Campañas en Meta y Google, conectadas a un sistema que atiende a quien responde.', ['Creamos y manejamos las campañas', 'Cada interesado queda registrado', 'Sabes a quién atender primero'],
+    card(`<p class="k-t">Interesados</p>${row('Llegó por Meta', 'Calificado')}${row('Llegó por Google', 'Calificado')}${row('Llegó por Meta', 'Por revisar')}`), 'c-ink', 'pauta digital con seguimiento']
+];
+const ADVICE = [
+  ['Diagnóstico', 'Si no sabes qué automatizar', 'Revisamos cómo trabajas y te decimos qué vale la pena y qué no.', ['Un mapa de lo que más tiempo te quita', 'Qué hacer primero, con qué herramientas y a qué costo', 'Un documento claro, sin tecnicismos'], 'un diagnóstico de mi negocio', 'Quiero un diagnóstico'],
+  ['Acompañamiento con IA', 'Si ya usas IA y quieres aprovecharla mejor', 'Sesiones de trabajo contigo o con tu equipo, sobre tus casos reales.', ['Cómo organizar tu trabajo con IA', 'Qué herramientas te sirven según lo que haces', 'Cómo cuidar la información sensible'], 'acompañamiento para usar mejor la IA', 'Quiero acompañamiento']
+];
+const ask = t => `Hola Juan, me interesa ${t}.`;
+const waMore = (t, label) => `<a class="more" data-wa href="${wa(ask(t))}" ${ext} aria-label="${label}: ${t}">${label}${ico('i-arrow')}</a>`;
+const servicios = {
+  file: 'servicios.html', path: '/servicios', msg: MSG.servicios,
+  title: 'Servicios de automatización con IA y asesoría | Automa',
+  desc: 'Asistentes de WhatsApp con IA, automatización de procesos, plataformas a la medida, pauta digital y asesoría en inteligencia artificial para negocios en Colombia.',
+  ogTitle: 'Automa — Servicios de automatización con IA y asesoría',
+  main: `<section class="head paper glow"><div class="wrap"><h1>Lo construimos por ti o te decimos por dónde empezar</h1><p class="lead">Dos formas de trabajar con Automa, según lo claro que tengas lo que necesitas.</p>
+  <nav class="jump" aria-label="Tipos de servicio"><a href="#creacion"><strong>Ya sé qué quiero resolver</strong><span>Creación y automatización</span>${ico('i-arrow')}</a><a href="#asesoria"><strong>No sé por dónde empezar</strong><span>Asesoría y consultoría</span>${ico('i-arrow')}</a></nav></div></section>
+<section class="sec white" id="creacion"><div class="wrap"><h2>Creación y automatización</h2><p class="sub">Lo diseñamos, lo construimos y lo dejamos funcionando en tu negocio.</p>
+  <div class="serv">${SERVICES.map(([id, t, d, l, m, c, q]) => `<article id="${id}">${vis(m, c)}<div><h3>${t}</h3><p>${d}</p>${list(l)}${waMore(q, 'Preguntar por este servicio')}</div></article>`).join('')}</div>
+  <p class="from">Implementación desde $1.200.000 COP. ${more('/precios', 'Ver precios')}</p></div></section>
+<section class="sec mint" id="asesoria"><div class="wrap"><h2>Asesoría y consultoría</h2><p class="sub">Para decidir bien antes de invertir. No te compromete a implementar con nosotros.</p>
+  <div class="adv">${ADVICE.map(([t, w, d, l, q, b]) => `<article><p class="kind">${w}</p><h3>${t}</h3><p>${d}</p>${list(l)}${waMore(q, b)}</article>`).join('')}</div>
+  <p class="center">Se cotiza según el tamaño de tu operación.</p></div></section>
+${closing(MSG.servicios, '¿No sabes cuál necesitas?').replace('Cuéntame qué te quita tiempo.', 'Cuéntame qué te quita tiempo y te digo cuál te sirve.').replace('close-sec paper', 'close-sec paper pad')}`,
+  graph: [{ '@type': 'OfferCatalog', '@id': 'https://www.flowautoma.com/servicios#catalogo', name: 'Servicios de Automa', itemListElement: [...SERVICES.map(s => [s[1], s[2]]), ...ADVICE.map(a => [a[0], a[2]])].map(([name, description]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description, areaServed: 'Colombia', provider: { '@id': 'https://www.flowautoma.com/#organization' } } })) }]
 };
 
 const casos = {
@@ -186,7 +223,7 @@ precios.main = `${pageHead('Sabes cuánto cuesta antes de empezar', 'El valor fi
 <section class="prices paper" id="inversion"><div class="wrap"><div class="plans">
   <article class="p-main"><h2>Implementación</h2><p class="price"><small>desde</small>$1.200.000</p><p>COP, pago único</p>${list(['Análisis, diseño y construcción', 'Pruebas con datos reales de tu negocio', 'Entrega con documentación y capacitación'])}</article>
   <article><h2>Mantenimiento</h2><p class="price"><small>desde</small>$400.000</p><p>COP al mes, sin permanencia</p>${list(['Monitoreo y corrección de fallas', 'Ajustes menores e infraestructura incluida', 'Cancelas con 30 días de aviso'])}</article>
-  <article id="asesoria"><h2>Asesoría</h2><p class="price price-t">Se cotiza según tu operación</p><p>Si aún no sabes qué automatizar</p>${list(['Diagnóstico: qué vale la pena automatizar y qué no', 'Acompañamiento, si ya usas IA y quieres aprovecharla mejor', 'Sin compromiso de implementar'])}</article>
+  <article id="asesoria"><h2>Asesoría</h2><p class="price price-t">Se cotiza según tu operación</p><p>Si aún no sabes qué automatizar</p>${list(['Diagnóstico: qué vale la pena automatizar y qué no', 'Acompañamiento, si ya usas IA y quieres aprovecharla mejor', 'Sin compromiso de implementar'])}${more('/servicios#asesoria', 'Ver en qué consiste')}</article>
 </div>
 <div class="after">${waBtn(MSG.precios, 'Preguntar por mi caso')}<p>La pauta se cotiza aparte y el presupuesto publicitario lo pagas directamente a Meta o Google.</p></div></div></section>
 <section class="sec white" id="proceso"><div class="wrap"><h2>Así empieza</h2><ol class="path">${[['Conversamos', 'Nos cuentas qué te consume el día. No tiene costo.'], ['Recibes la propuesta', 'Qué se automatiza, cómo y cuánto cuesta.'], ['Lo ves funcionando', 'Con datos reales, antes del pago final.'], ['Lo entregamos', 'Con capacitación y soporte.']].map(([t, b]) => `<li><h3>${t}</h3><p>${b}</p></li>`).join('')}</ol></div></section>
@@ -220,4 +257,4 @@ const notFound = {
   main: `<section class="head paper glow"><div class="wrap"><h1>Esta página no existe</h1><p class="lead">Es posible que el enlace haya cambiado.</p>${more('/', 'Volver al inicio')}</div></section>`
 };
 
-module.exports = { PAGES: [inicio, casos, precios, nosotros, notFound], ORG, MSG, EMAIL, PIXEL_ID, header, footer, tail, faqLd };
+module.exports = { PAGES: [inicio, servicios, casos, precios, nosotros, notFound], ORG, MSG, EMAIL, PIXEL_ID, header, footer, tail, faqLd };

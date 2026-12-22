@@ -3,12 +3,12 @@
   "redirects": [
     {
       "source": "/soluciones",
-      "destination": "/#que-hacemos",
+      "destination": "/servicios",
       "permanent": true
     },
     {
       "source": "/asesoria",
-      "destination": "/precios#asesoria",
+      "destination": "/servicios#asesoria",
       "permanent": true
     }
   ],

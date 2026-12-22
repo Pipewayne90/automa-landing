@@ -6,7 +6,7 @@ const { spawn } = require('child_process');
 const { launch, newPage } = require('./cdp.js');
 const { MSG } = require('./content.js');
 const PORT = 5198, BASE = 'http://localhost:' + PORT;
-const PAGES = { '/': 'general', '/casos': 'casos', '/precios': 'precios', '/nosotros': 'general', '/privacidad': 'general', '/terminos': 'general', '/no-existe': 'general' };
+const PAGES = { '/': 'general', '/servicios': 'servicios', '/casos': 'casos', '/precios': 'precios', '/nosotros': 'general', '/privacidad': 'general', '/terminos': 'general', '/no-existe': 'general' };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let fails = 0;
 const check = (ok, m) => { if (!ok) { fails++; console.log('FALLA', m); } };
@@ -36,7 +36,7 @@ const text = href => new URL(href).searchParams.get('text');
     }
     const pg = await newPage(b, { width: 1280, height: 900 });
     for (const l of links) { if (l.startsWith('/no-existe')) continue; const [u, h] = l.split('#'); check(await pg.goto(BASE + (u || '/')) === 200, 'enlace ' + l); if (h) check(await pg.eval(i => !!document.getElementById(i), h), 'ancla ' + l); }
-    for (const [h, want] of Object.entries({ '#servicios': '/#que-hacemos', '#proceso': '/precios#proceso', '#confianza': '/precios#faq', '#nosotros': '/nosotros', '#inversion': '/precios', '#faq': '/precios#faq', '#casos': '/#casos', '#contacto': '/#contacto' })) {
+    for (const [h, want] of Object.entries({ '#servicios': '/servicios', '#proceso': '/precios#proceso', '#confianza': '/precios#faq', '#nosotros': '/nosotros', '#inversion': '/precios', '#faq': '/precios#faq', '#casos': '/#casos', '#contacto': '/#contacto' })) {
       const q = await newPage(b, { width: 1280, height: 900 }); await q.goto(BASE + '/' + h); await sleep(300);
       const got = (await q.eval(() => location.href)).replace(BASE, ''); check(got === want, `ancla antigua ${h} -> ${got}`); await q.close();
     }
@@ -44,7 +44,7 @@ const text = href => new URL(href).searchParams.get('text');
 
     const redirects = require('../vercel.json').redirects;
     check(redirects.length === 2 && redirects.every(r => r.permanent), 'redirecciones');
-    for (const r of redirects) { const [u, h] = r.destination.split('#'); await pg.goto(BASE + u); check(await pg.eval(i => !!document.getElementById(i), h), 'destino ' + r.destination); }
+    for (const r of redirects) { const [u, h] = r.destination.split('#'); await pg.goto(BASE + u); if (h) check(await pg.eval(i => !!document.getElementById(i), h), 'destino ' + r.destination); }
 
     await pg.goto(BASE + '/');
     const demo = await pg.eval(() => { const e = document.getElementById('demo'), h = e.offsetHeight, out = []; document.querySelectorAll('.tabs button').forEach(b => { b.click(); document.getElementById('demoBtn').click(); out.push(e.offsetHeight - h); }); return [out.join('/'), document.getElementById('dName').textContent, e.querySelectorAll('.on').length]; });
