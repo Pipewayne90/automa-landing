@@ -79,9 +79,9 @@ input[type=range]{appearance:none;width:100%;height:44px;background:none;cursor:
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.trio article{border-radius:28px;padding:28px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}.trio h3{font-size:clamp(25px,2.4vw,32px);letter-spacing:-.03em}
 
 .foot{background:#fff;border-top:1px solid var(--edge);font-size:16px;padding-block:28px}.foot a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}@media(hover:hover){.foot a:hover{color:var(--ink)}}.foot svg{color:var(--ink)}
-.foot-top,.foot-legal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 32px}.foot nav,.foot-legal p+p{display:flex;flex-wrap:wrap;gap:0 26px}.foot-legal{font-size:15px;margin-top:4px}
+.foot-top,.foot-legal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 32px}.foot nav,.foot-legal p+p{display:flex;flex-wrap:wrap;gap:0 26px}.foot-legal{font-size:15px;margin-top:4px}.foot-legal button{min-height:44px}.ck a{color:var(--green)}
 
-.ck{position:fixed;z-index:40;left:16px;bottom:16px;max-width:min(400px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 16px 40px -12px rgba(11,18,32,.25);font-size:15px;line-height:1.45}.ck div{display:flex;gap:10px;margin-top:12px}.ck button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--ink);color:var(--ink);font-weight:500}
+.ck{position:fixed;z-index:40;left:16px;bottom:16px;max-width:min(400px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 16px 40px -12px rgba(11,18,32,.25);font-size:15px;line-height:1.45}.ck div{display:flex;gap:10px;margin-top:12px}.ck button:last-child{background:var(--ink);color:#fff}.ck button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--ink);color:var(--ink);font-weight:500}
 
 @media(max-width:1100px) and (min-width:901px){.bento article:not(.b-main){grid-template-columns:minmax(0,1fr)}.shelf{grid-template-columns:repeat(2,1fr)}.demo{padding-inline:18px}}
 @media(max-width:900px){

@@ -165,7 +165,7 @@ ${toc.join('\n')}
 ${legalCss}  </style>
 </head>
 
-<body>
+<body${PIXEL_ID ? ` data-pixel="${PIXEL_ID}"` : ''}>
   <!-- Icon sprite. Lucide icons (ISC License, lucide.dev) plus the WhatsApp mark. -->
 ${SPRITE}${header('', MSG.general)}
   <main id="main" class="legal">

@@ -4,7 +4,7 @@ const EMAIL = 'flowautomainfo@gmail.com';
 const PHONE = '573178878200', PHONE_TXT = '+57 317 887 8200';
 // Píxel de Meta. Vacío = no se carga nada y no hay aviso de cookies.
 // Con un ID, el sitio muestra el aviso y solo carga el píxel si la persona acepta.
-const PIXEL_ID = '';
+const PIXEL_ID = '2764807580521357'; // Automa_pixel
 const PHOTO = '/foto-juan-v1.jpg';
 
 const MSG = {
@@ -41,7 +41,7 @@ const footer = msg => `<footer class="foot">
     <svg viewBox="0 0 169.23 37.44" width="117" height="26" role="img" aria-label="Automa"><use href="#logo-automa"/></svg>
     <nav aria-label="Contacto y redes"><a data-wa href="${wa(msg)}" ${ext} aria-label="Escríbenos por WhatsApp al ${PHONE_TXT}">${PHONE_TXT}</a><a href="mailto:${EMAIL}">${EMAIL}</a><a href="https://www.instagram.com/automaflow.col/" ${ext}>Instagram</a><a href="https://www.linkedin.com/company/flowautoma/" ${ext}>LinkedIn</a></nav>
   </div>
-  <div class="wrap foot-legal"><p>© 2026 Automa, Bogotá. C&amp;L RDM SAS · NIT 901713525</p><p><a href="/privacidad">Política de Privacidad</a><a href="/terminos">Términos y Condiciones</a></p></div>
+  <div class="wrap foot-legal"><p>© 2026 Automa, Bogotá. C&amp;L RDM SAS · NIT 901713525</p><p><a href="/privacidad">Política de Privacidad</a><a href="/terminos">Términos y Condiciones</a>${PIXEL_ID ? '<button type="button" id="ckOpen">Cookies</button>' : ''}</p></div>
 </footer>
 `;
 const tail = () => '';

@@ -15,14 +15,24 @@
     window.fbq('init', pixel); window.fbq('track', 'PageView');
   }
   if (pixel) {
-    var ok = null; try { ok = localStorage.getItem('automa-cookies'); } catch (e) {}
-    if (ok === 'si') loadPixel();
-    else if (ok !== 'no') {
-      var ck = document.createElement('div'); ck.className = 'ck'; ck.setAttribute('role', 'region'); ck.setAttribute('aria-label', 'Aviso de cookies');
-      ck.innerHTML = '<p>Usamos una cookie de Meta para saber si nuestros anuncios funcionan. Más detalles en la <a href="/privacidad">Política de Privacidad</a>.</p><div><button type="button">No, gracias</button><button type="button">Aceptar</button></div>';
-      all('button', ck).forEach(function (b, i) { b.onclick = function () { try { localStorage.setItem('automa-cookies', i ? 'si' : 'no'); } catch (e) {} if (i) loadPixel(); ck.remove(); }; });
+    var saved = null; try { saved = localStorage.getItem('automa-cookies'); } catch (e) {}
+    var ck = null;
+    var ask = function () {
+      if (ck) return;
+      ck = document.createElement('div'); ck.className = 'ck'; ck.setAttribute('role', 'region'); ck.setAttribute('aria-label', 'Aviso de cookies');
+      ck.innerHTML = '<p>Usamos cookies de Meta para saber si nuestros anuncios funcionan. <a href="/privacidad#s11">Más información</a>.</p><div><button type="button">No, gracias</button><button type="button">Aceptar</button></div>';
+      all('button', ck).forEach(function (b, k) {
+        b.onclick = function () {
+          var yes = k === 1; try { localStorage.setItem('automa-cookies', yes ? 'si' : 'no'); } catch (e) {}
+          ck.remove(); ck = null;
+          if (yes && !window.fbq) loadPixel();
+          if (!yes && window.fbq) location.reload();
+        };
+      });
       document.body.appendChild(ck);
-    }
+    };
+    if (saved === 'si') loadPixel(); else if (saved !== 'no') ask();
+    if ($('ckOpen')) $('ckOpen').onclick = ask;
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-wa]');
